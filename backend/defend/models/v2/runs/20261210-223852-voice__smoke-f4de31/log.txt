@@ -1,0 +1,69 @@
+[run] 20261210-223852-voice__smoke-f4de31 · smoke · voice__smoke · wavlm-base-plus + layer-weighted MLP
+[change] telephony/modulation augmentation on 50% of training clips: telephone_8k, mulaw, noise, gain, modulation
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/site-packages/torch/nn/functional.py:6876: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+/usr/local/lib/python3.13/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+   [train] embedded 80/1,036 new clips (99s)
+   [train] embedded 160/1,036 new clips (156s)
+   [train] embedded 240/1,036 new clips (187s)
+   [train] embedded 320/1,036 new clips (214s)
+   [train] embedded 400/1,036 new clips (253s)
+   [train] embedded 480/1,036 new clips (329s)
+   [train] embedded 560/1,036 new clips (412s)
+   [train] embedded 640/1,036 new clips (499s)
+   [train] embedded 720/1,036 new clips (582s)
+   [train] embedded 800/1,036 new clips (664s)
+   [train] embedded 880/1,036 new clips (748s)
+   [train] embedded 960/1,036 new clips (831s)
+   [train] embedded 1,036/1,036 new clips (912s)
+[change] embedded 1,036 new train clips with microsoft/wavlm-base-plus (cached for later runs)
+/usr/local/lib/python3.13/site-packages/torch/nn/functional.py:6876: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   [val] embedded 80/320 new clips (84s)
+   [val] embedded 160/320 new clips (169s)
+   [val] embedded 240/320 new clips (254s)
+   [val] embedded 320/320 new clips (334s)
+[change] embedded 320 new val clips with microsoft/wavlm-base-plus (cached for later runs)
+/usr/local/lib/python3.13/site-packages/torch/nn/functional.py:6876: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   [asvspoof_eval] embedded 80/600 new clips (78s)
+   [asvspoof_eval] embedded 160/600 new clips (155s)
+   [asvspoof_eval] embedded 240/600 new clips (233s)
+   [asvspoof_eval] embedded 320/600 new clips (313s)
+   [asvspoof_eval] embedded 400/600 new clips (391s)
+   [asvspoof_eval] embedded 480/600 new clips (469s)
+   [asvspoof_eval] embedded 560/600 new clips (502s)
+   [asvspoof_eval] embedded 600/600 new clips (514s)
+[change] embedded 600 new asvspoof_eval clips with microsoft/wavlm-base-plus (cached for later runs)
+/usr/local/lib/python3.13/site-packages/torch/nn/functional.py:6876: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   [own] embedded 51/51 new clips (15s)
+[change] embedded 51 new own clips with microsoft/wavlm-base-plus (cached for later runs)
+/home/claude/repo/backend/defend/v2/train_voice_v2.py:306: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tot += float(loss) * len(idx)
+   epoch   1  train loss 0.1134  val loss 0.3425  val AUC 0.8703  val EER 0.2065
+   epoch   2  train loss 0.0635  val loss 0.2316  val AUC 0.9426  val EER 0.1154
+   epoch   3  train loss 0.0482  val loss 0.1315  val AUC 0.9566  val EER 0.1111
+   epoch   4  train loss 0.0346  val loss 0.2063  val AUC 0.9688  val EER 0.1032
+   epoch   5  train loss 0.0288  val loss 0.3113  val AUC 0.9744  val EER 0.0953
+   epoch   6  train loss 0.0335  val loss 0.2054  val AUC 0.9663  val EER 0.1176
+   epoch   7  train loss 0.0208  val loss 0.1056  val AUC 0.9783  val EER 0.0602
+   epoch   8  train loss 0.0177  val loss 0.2274  val AUC 0.9749  val EER 0.0867
+   epoch   9  train loss 0.0157  val loss 0.3215  val AUC 0.9820  val EER 0.0688
+   epoch  10  train loss 0.0145  val loss 0.0825  val AUC 0.9844  val EER 0.0588
+   epoch  11  train loss 0.0137  val loss 0.1243  val AUC 0.9765  val EER 0.0789
+   epoch  12  train loss 0.0109  val loss 0.2170  val AUC 0.9782  val EER 0.0831
+   epoch  13  train loss 0.0082  val loss 0.3388  val AUC 0.9811  val EER 0.0867
+   epoch  14  train loss 0.0098  val loss 0.1032  val AUC 0.9738  val EER 0.0910
+   epoch  15  train loss 0.0075  val loss 0.2201  val AUC 0.9705  val EER 0.1032
+   epoch  16  train loss 0.0061  val loss 0.2152  val AUC 0.9809  val EER 0.0789
+   epoch  17  train loss 0.0052  val loss 0.1737  val AUC 0.9794  val EER 0.0810
+   epoch  18  train loss 0.0040  val loss 0.2835  val AUC 0.9820  val EER 0.0688
+[change] head kept epoch 10 (best val EER 0.0588); encoder layers weighted most: L0 0.08, L5 0.08, L6 0.08
+   [asvspoof_eval] n=600 pos=542 roc_auc=0.9434 pr_auc=0.9930 eer=0.1071 recall_at_1pct_fpr=0.7694 fpr_at_val_1pct_threshold=0.0345 recall_at_0.1pct_fpr=0.7694
+   [own] n=51 pos=40 roc_auc=0.9705 pr_auc=0.9922 eer=0.0955 recall_at_1pct_fpr=0.0250 fpr_at_val_1pct_threshold=0.0000 recall_at_0.1pct_fpr=0.0250
+[registry] voice__smoke-20261210-230941-c734: first version for this domain
+[run] 20261210-223852-voice__smoke-f4de31 succeeded in 1847.2s

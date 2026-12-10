@@ -1,0 +1,374 @@
+@import "tailwindcss";
+
+/* FraudShield desktop: Eagle Eye's design system (tokens copied from
+   Emerson-ind/eagle-eye/app/src/index.css, SPEC.md section 1). */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --font-mono: Consolas, ui-monospace, monospace;
+
+    /* result classes: text colour + tinted background (always shown with a text label) */
+    --color-pass: var(--pass);
+    --color-pass-muted: var(--pass-bg);
+    --color-fail: var(--fail);
+    --color-fail-muted: var(--fail-bg);
+    --color-review: var(--review);
+    --color-review-muted: var(--review-bg);
+    --color-notchecked: var(--nc);
+    --color-notchecked-muted: var(--nc-bg);
+    --color-notphoto: var(--retake);
+    --color-notphoto-muted: var(--retake-bg);
+    --color-phys: var(--phys);
+    --color-phys-muted: var(--phys-bg);
+    --color-nc: var(--nc);
+    --color-nc-bg: var(--nc-bg);
+    --color-retake: var(--retake);
+    --color-retake-bg: var(--retake-bg);
+    --color-pass-bg: var(--pass-bg);
+    --color-fail-bg: var(--fail-bg);
+    --color-review-bg: var(--review-bg);
+    --color-phys-bg: var(--phys-bg);
+
+    /* brand + workspaces */
+    --color-blue: var(--blue);
+    --color-blue-2: var(--blue-2);
+    --color-blue-50: var(--blue-50);
+    --color-blue-100: var(--blue-100);
+    --color-line: var(--line);
+    --color-ink: var(--ink);
+    --color-ink-2: var(--ink-2);
+    --color-ink-3: var(--ink-3);
+    --color-ws-overview: var(--ws-overview);
+    --color-ws-setup: var(--ws-setup);
+    --color-ws-rev: var(--ws-rev);
+    --color-ws-close: var(--ws-close);
+    --color-ws-sys: var(--ws-sys);
+    --color-ws-overview-bg: var(--ws-overview-bg);
+    --color-ws-setup-bg: var(--ws-setup-bg);
+    --color-ws-rev-bg: var(--ws-rev-bg);
+    --color-ws-close-bg: var(--ws-close-bg);
+    --color-ws-sys-bg: var(--ws-sys-bg);
+    --color-accent-orange: var(--accent-orange);
+
+    --color-highlight-foreground: var(--highlight-foreground);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+    --shadow-card: var(--shadow);
+}
+
+/* ============================================================================
+   Eagle Eye design tokens (docs/ui-reference/SPEC.md section 1).
+   Light = Emerson reference. Dark = neutral black/grey (Apple-like), mapped onto the SAME token names. Result colours always carry a word, never colour alone.
+   Text tokens that sit on tinted chips are a touch darker than the SPEC hex where the SPEC value
+   is below 4.5:1 (ink-3, review, not checked, not photographed); the dot/graphic colours keep the SPEC hex.
+   ============================================================================ */
+:root {
+    /* brand */
+    --blue: #004B8D;
+    --blue-2: #0066B3;
+    --blue-50: #EAF2FA;
+    --blue-100: #D4E5F5;
+    --accent-orange: #F5A623;
+    --info-text: #333333;
+
+    /* ink / surfaces */
+    --ink: #111111;
+    --ink-2: #4D4D4D;
+    --ink-3: #757575;
+    --line: #ECECEC;
+    --bg: #F0F0F0;
+    --card-bg: #FFFFFF;
+    --sidebar-bg: #F0F0F0;
+    --nav-hover: #F4F4F4;
+    --row-hover: #F7F7F7;
+    --table-head: transparent;
+    --track: #EDEDED;
+    --soft: #F5F5F5;
+    --note-bg: #FFF6E3;
+    --note-border: transparent;
+    --note-text: #7A5300;
+    --info-bg: #F5F5F5;
+    --info-border: transparent;
+
+    /* result classes: text / tint / dot */
+    --pass: #1F7A4D;   --pass-bg: #E6F4EC;   --pass-dot: #1F7A4D;
+    --fail: #C62828;   --fail-bg: #FDECEC;   --fail-dot: #C62828;
+    --review: #A35F00; --review-bg: #FFF4E0; --review-dot: #E69500;
+    --retake: #01689F; --retake-bg: #E3F2FB; --retake-dot: #0277BD;
+    --nc: #5F6A78;     --nc-bg: #EEF0F3;     --nc-dot: #8A94A6;
+    --phys: #5E4BB0;   --phys-bg: #EFECFA;   --phys-dot: #5E4BB0;
+
+    /* workspaces */
+    --ws-overview: #111111; --ws-overview-bg: #F3F3F3;
+    --ws-setup: #004B8D;    --ws-setup-bg: #EAF2FA;
+    --ws-rev: #00796B;      --ws-rev-bg: #E0F2EF;
+    --ws-close: #2E7D32;    --ws-close-bg: #E8F5E9;
+    --ws-sys: #8A8A8A;      --ws-sys-bg: #F0F0F0;
+
+    /* cabinet lifecycle (SPEC 3.1) */
+    --lc-setup: #8A94A6;
+    --lc-ready: #0066B3;
+    --lc-insp: #00897B;
+    --lc-rev: #E69500;
+    --lc-punch: #C62828;
+    --lc-reinsp: #EF6C00;
+    --lc-rel: #1F7A4D;
+
+    /* radii, shadows, spacing (SPEC 1.5-1.7) */
+    --radius: 14px;
+    --radius-card: 26px;
+    --hairline: rgba(0, 0, 0, .05);
+    --shadow: none;
+    --shadow-hover: 0 2px 4px rgba(16, 24, 40, .05), 0 12px 28px rgba(16, 24, 40, .08);
+    --shadow-pop: 0 8px 16px rgba(16, 24, 40, .06), 0 24px 56px rgba(16, 24, 40, .14);
+    --glass-bg: rgba(255, 255, 255, .72);
+    --glass-solid: #FBFBFD;
+    --glass-border: rgba(0, 0, 0, .07);
+    --seg-track: rgba(60, 60, 67, .09);
+    --seg-pill: #FFFFFF;
+    --ease-out: cubic-bezier(.22, .9, .3, 1);
+    --space-card: 26px;
+    --space-grid: 16px;
+    --space-section: 20px;
+    --space-content-x: 32px;
+    --space-content-y: 12px;
+
+    /* shadcn/ui mapping */
+    --background: var(--bg);
+    --foreground: var(--ink);
+    --card: var(--card-bg);
+    --card-foreground: var(--ink);
+    --popover: #FFFFFF;
+    --popover-foreground: var(--ink);
+    --primary: #111111;
+    --primary-foreground: #FFFFFF;
+    --secondary: #FFFFFF;
+    --secondary-foreground: #111111;
+    --muted: #F3F3F3;
+    --muted-foreground: var(--ink-3);
+    --accent: #F3F3F3;
+    --accent-foreground: #111111;
+    --destructive: var(--fail);
+    --border: var(--line);
+    --input: #E4E4E4;
+    --ring: var(--blue-2);
+    --chart-1: #111111;
+    --chart-2: #8A8A8A;
+    --chart-3: #00796B;
+    --chart-4: #E69500;
+    --chart-5: #5E4BB0;
+    --sidebar: var(--sidebar-bg);
+    --sidebar-foreground: var(--ink-2);
+    --sidebar-primary: #111111;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: var(--nav-hover);
+    --sidebar-accent-foreground: var(--ink);
+    --sidebar-border: var(--line);
+    --sidebar-ring: var(--blue-2);
+    --highlight: linear-gradient(#111,#111);
+    --highlight-foreground: #FFFFFF;
+    --app-glow: none;
+}
+
+.dark {
+    --blue: #4D8FD1;
+    --blue-2: #6FA6DC;
+    --blue-50: rgba(77, 143, 209, 0.16);
+    --blue-100: rgba(77, 143, 209, 0.32);
+    --accent-orange: #F5A623;
+    --info-text: #D6E6F7;
+
+    --ink: #F2F2F2;
+    --ink-2: #A1A1A6;
+    --ink-3: #8E8E93;
+    --line: rgba(255, 255, 255, 0.08);
+    --bg: #0B0B0C;
+    --card-bg: #161618;
+    --sidebar-bg: #0B0B0C;
+    --nav-hover: #1F1F22;
+    --row-hover: rgba(255, 255, 255, 0.04);
+    --table-head: #1F1F22;
+    --track: rgba(255, 255, 255, 0.12);
+    --soft: rgba(255,255,255,.05);
+    --note-bg: rgba(251, 191, 36, 0.12);
+    --note-border: rgba(251, 191, 36, 0.35);
+    --note-text: #FCD34D;
+    --info-bg: rgba(77, 143, 209, 0.14);
+    --info-border: rgba(77, 143, 209, 0.40);
+
+    --pass: #4ADE80;   --pass-bg: rgba(74, 222, 128, 0.14);   --pass-dot: #4ADE80;
+    --fail: #FB7185;   --fail-bg: rgba(251, 113, 133, 0.16);  --fail-dot: #FB7185;
+    --review: #FBBF24; --review-bg: rgba(251, 191, 36, 0.14); --review-dot: #FBBF24;
+    --retake: #5BB8F0; --retake-bg: rgba(91, 184, 240, 0.14); --retake-dot: #5BB8F0;
+    --nc: #A1A1A6;     --nc-bg: rgba(161, 161, 166, 0.14);    --nc-dot: #A1A1A6;
+    --phys: #B7A6F5;   --phys-bg: rgba(183, 166, 245, 0.16); --phys-dot: #B7A6F5;
+
+    --ws-overview: #B79CF5; --ws-overview-bg: rgba(183, 156, 245, 0.14);
+    --ws-setup: #5EB0F5;    --ws-setup-bg: rgba(94, 176, 245, 0.14);
+    --ws-rev: #3DCDB9;      --ws-rev-bg: rgba(61, 205, 185, 0.14);
+    --ws-close: #74D67B;    --ws-close-bg: rgba(116, 214, 123, 0.14);
+    --ws-sys: #A7BCC6;      --ws-sys-bg: rgba(167, 188, 198, 0.14);
+
+    --lc-setup: #A1A1A6;
+    --lc-ready: #5EB0F5;
+    --lc-insp: #3DCDB9;
+    --lc-rev: #FBBF24;
+    --lc-punch: #FB7185;
+    --lc-reinsp: #FB923C;
+    --lc-rel: #4ADE80;
+
+    --hairline: rgba(255, 255, 255, .08);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .30), 0 2px 8px rgba(0, 0, 0, .22);
+    --shadow-hover: 0 2px 4px rgba(0, 0, 0, .35), 0 12px 28px rgba(0, 0, 0, .40);
+    --shadow-pop: 0 8px 16px rgba(0, 0, 0, .35), 0 24px 56px rgba(0, 0, 0, .55);
+    --glass-bg: rgba(22, 22, 24, .72);
+    --glass-solid: #161618;
+    --glass-border: rgba(255, 255, 255, .08);
+    --seg-track: rgba(255, 255, 255, .07);
+    --seg-pill: #2A2A2E;
+
+    --background: var(--bg);
+    --foreground: var(--ink);
+    --card: var(--card-bg);
+    --card-foreground: var(--ink);
+    --popover: #1F1F22;
+    --popover-foreground: var(--ink);
+    --primary: #F2F2F2;
+    --primary-foreground: #0B0B0C;
+    --secondary: #1F1F22;
+    --secondary-foreground: #F2F2F2;
+    --muted: #1F1F22;
+    --muted-foreground: var(--ink-3);
+    --accent: #26262A;
+    --accent-foreground: var(--ink);
+    --destructive: #FB7185;
+    --border: var(--line);
+    --input: rgba(255, 255, 255, 0.14);
+    --ring: #4D8FD1;
+    --chart-1: #4D8FD1;
+    --chart-2: #8E8E93;
+    --chart-3: #6FA6DC;
+    --chart-4: #A1A1A6;
+    --chart-5: #F2F2F2;
+    --sidebar: var(--sidebar-bg);
+    --sidebar-foreground: #A1A1A6;
+    --sidebar-primary: #F2F2F2;
+    --sidebar-primary-foreground: #0B0B0C;
+    --sidebar-accent: #1F1F22;
+    --sidebar-accent-foreground: #F2F2F2;
+    --sidebar-border: rgba(255, 255, 255, 0.08);
+    --sidebar-ring: #4D8FD1;
+    --highlight: linear-gradient(#F2F2F2,#F2F2F2);
+    --highlight-foreground: #0B0B0C;
+    --app-glow: none;
+}
+
+
+/* FraudShield semantic colours mapped onto Eagle Eye result classes */
+:root, .dark {
+  --fraud: var(--fail); --fraud-bg: var(--fail-bg); --fraud-dot: var(--fail-dot);
+  --legit: var(--pass); --legit-bg: var(--pass-bg); --legit-dot: var(--pass-dot);
+  --ws-blue: var(--ws-setup); --ws-red: #C62828; --ws-red-bg: #FDECEC;
+}
+.dark { --ws-red: #FB7185; --ws-red-bg: rgba(251,113,133,.14); }
+
+@layer base {
+  * { border-color: var(--line); }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.5;
+         letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; margin: 0; }
+  h1, h2, h3, h4 { font-weight: 500; color: var(--ink); letter-spacing: -0.02em; margin: 0; }
+  table, .tabular-nums { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--blue-2); outline-offset: 2px; }
+  ::selection { background: color-mix(in srgb, var(--blue-2) 22%, transparent); }
+  .overflow-auto, .overflow-y-auto, .overflow-x-auto { overscroll-behavior: contain; }
+}
+
+/* ---- Apple-like surfaces & motion helpers (unlayered so they win over utilities where needed) ---- */
+.ee-glass { background: var(--glass-solid); }
+@supports ((-webkit-backdrop-filter: none) or (backdrop-filter: none)) {
+  .ee-glass {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: saturate(180%) blur(22px);
+    backdrop-filter: saturate(180%) blur(22px);
+  }
+}
+.ee-lift { transition: box-shadow .2s var(--ease-out); }
+.ee-lift:hover { box-shadow: var(--shadow-hover); }
+
+.ee-segmented { background: #FFFFFF; }
+.dark .ee-segmented { background: var(--seg-track); }
+.ee-segmented-pill { background: #111111; }
+.dark .ee-segmented-pill { background: var(--seg-pill); }
+/* hatched remainder for progress bars */
+.ee-hatch { background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.14) 0 2px, transparent 2px 6px); }
+.dark .ee-hatch { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.2) 0 2px, transparent 2px 6px); }
+.ee-soft { background: var(--soft); }
+/* white pills sit on the grey page; inside white cards/dialogs the same controls go soft grey */
+.ee-card [data-slot="button"][data-variant="outline"],
+.ee-card [data-slot="native-select"],
+.ee-card [data-slot="select-trigger"],
+.ee-card [data-slot="filter-chip"][aria-pressed="false"],
+.ee-card .ee-segmented { background: var(--soft); }
+.ee-card [data-slot="button"][data-variant="outline"]:hover { background: var(--muted); }
+.dark .ee-card [data-slot="native-select"], .dark .ee-card [data-slot="select-trigger"] { background: var(--soft); }
+
+.ee-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--muted);
+}
+.ee-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--card-bg) 70%, transparent), transparent);
+  animation: ee-shimmer 1.5s ease-in-out infinite;
+}
+@keyframes ee-shimmer { to { transform: translateX(100%); } }
+
+
+.ee-mono { font-family: var(--font-mono); }
+
+@layer components {
+  .ee-input { height: 2.75rem; border-radius: 9999px; background: var(--soft); padding: 0 1rem; font-size: .875rem; color: var(--foreground); outline: none; }
+  .ee-input:focus-visible { box-shadow: 0 0 0 2px color-mix(in oklab, var(--foreground) 15%, transparent); }
+}

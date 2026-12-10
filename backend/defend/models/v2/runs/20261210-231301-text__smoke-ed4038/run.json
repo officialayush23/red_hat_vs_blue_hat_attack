@@ -1,0 +1,1431 @@
+{
+ "run_id": "20261210-231301-text__smoke-ed4038",
+ "kind": "smoke",
+ "domain": "text__smoke",
+ "name": "tfidf_lr (phishing / scam text)",
+ "model_family": "tfidf_lr",
+ "tags": [
+  "phishing",
+  "sms",
+  "text"
+ ],
+ "status": "succeeded",
+ "started_at": "2026-12-10T23:13:01",
+ "ended_at": "2026-12-10T23:14:04",
+ "duration_s": 61.5,
+ "command": "python3 backend/defend/v2/train_text_v2.py --all-models --max-difraud 3000 --smoke",
+ "git": {
+  "commit": null,
+  "dirty": false
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "machine": "vm",
+  "cpu_count": 2,
+  "gpu": null,
+  "packages": {
+   "numpy": "2.5.3",
+   "pandas": "3.0.5",
+   "scikit-learn": "1.9.1",
+   "lightgbm": "4.7.0",
+   "xgboost": "3.4.1",
+   "catboost": "1.2.10",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.27.0",
+   "librosa": "1.0.1",
+   "fastapi": "0.166.0"
+  },
+  "where": "cloud sandbox (smoke test)"
+ },
+ "params": {
+  "model_family": "tfidf_lr",
+  "own_train": true,
+  "sms_spam": false,
+  "primary": "own",
+  "hp.C": 32.0,
+  "hp.word_ngrams": "1-2",
+  "hp.char_ngrams": "3-5",
+  "hp.class_weight": "balanced"
+ },
+ "data": {
+  "sources": [
+   {
+    "kind": "real",
+    "name": "difraud train",
+    "rows": 3000,
+    "fraud_rows": 965,
+    "fingerprint": "difraud train:3000"
+   },
+   {
+    "kind": "real",
+    "name": "difraud validation",
+    "rows": 2184,
+    "fraud_rows": 734,
+    "fingerprint": "difraud validation:2184"
+   },
+   {
+    "kind": "real",
+    "name": "difraud test",
+    "rows": 2186,
+    "fraud_rows": 736,
+    "fingerprint": "difraud test:2186"
+   },
+   {
+    "kind": "own_generated",
+    "name": "own generated",
+    "rows": 800,
+    "fraud_rows": 600,
+    "fingerprint": "own generated:800"
+   }
+  ],
+  "splits": {
+   "train": {
+    "n": 3373,
+    "n_pos": 1208,
+    "pos_rate": 0.3581381559442633,
+    "by_source": {
+     "difraud/phishing/train": {
+      "count": 2108,
+      "sum": 808
+     },
+     "difraud/sms/train": {
+      "count": 892,
+      "sum": 157
+     },
+     "own:phishing_attacks": {
+      "count": 243,
+      "sum": 243
+     },
+     "own:phishing_bonafide": {
+      "count": 130,
+      "sum": 0
+     }
+    }
+   },
+   "val": {
+    "n": 2272,
+    "n_pos": 791,
+    "pos_rate": 0.34815140845070425,
+    "by_source": {
+     "difraud/phishing/validation": {
+      "count": 1527,
+      "sum": 607
+     },
+     "difraud/sms/validation": {
+      "count": 657,
+      "sum": 127
+     },
+     "own:phishing_attacks": {
+      "count": 57,
+      "sum": 57
+     },
+     "own:phishing_bonafide": {
+      "count": 31,
+      "sum": 0
+     }
+    }
+   },
+   "test: difraud_test": {
+    "n": 2186,
+    "n_pos": 736,
+    "pos_rate": 0.3366880146386093
+   },
+   "test: own": {
+    "n": 339,
+    "n_pos": 300,
+    "pos_rate": 0.8849557522123894
+   }
+  },
+  "features": [],
+  "preview": {},
+  "samples": {
+   "train": [
+    {
+     "id": "difraud:phishing:train:772",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Thanks Paul, That is the way I am doing right now, but I would like to NOT use the mouse for such things. Any other clue? -- Saludos, Ulises Speaking words of wisdom ... > In a message dated: Thu, 22 Aug 2002 13:03:57 CDT > Ulises Ponce said: > > >Thanks Tony, but I think doing it using component files will get a .signature > >by default, but I have many diferent signatures and I want to insert one of > >that signatures using a keyboard command. So for a message I will insert a > >signature, but for another message I will insert a different signature. > > > >Is it possible? I am using sedit for my messages. > > Ahm, if you don't object to using a mouse for such things, exmh has > the ability to insert different sigs on demand. Create a bunch of > different sig files, all beginning with .signature, and at start up, > exmh will load them all. In the Sedit window, you'll see a Sign... > menu item which will allow you to select between each of the listed > .signature files for *that* e-mail. You can actually use several if > you'd like (though I don't remember what Preferences... option allows > for this). > > However, the signature gets added on send, not inserted directly into > the existing Sedit window prior to composition. > > I currently have 6 different sig files I can choose between. > > Additionally, if a .signature file has the execute bit turned on, > exmh will attempt to execute the file and use the stdout of the > script as your signature. > > I hope this helps some. > -- > > Seeya, > Paul > -- > It may look like I'm just sitting here doing nothing, > but I'm really actively waiting for all my problems to go away. > > If you're not having fun, you're not doing it right! > > > > > _______________________________________________ > Exmh-users mailing list > Exmh-users@redhat.com >  _______________________________________________ Exmh-users mailing list Exmh-users@redhat.com"
+    },
+    {
+     "id": "difraud:phishing:train:8887",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Bruno Muschitiello updated #BEK-517-52208 ----------------------------------------- Agent (some modules didn't work) -------------------------------- Ticket ID: BEK-517-52208 URL: Name: Test Wizard 003 Email address: testwizard003@gmail.com Creator: User Department: General Staff (Owner): Bruno Muschitiello Type: Issue Status: In Progress Priority: Normal Template group: Default Created: 03 May 2014 11:35 AM Updated: 08 May 2014 09:55 AM If the target didn't store the credentials of his email accounts on his machine these credentials are not phisically stored on hard disk. In this case RCS can't collect this information. Kind regards Staff CP: --"
+    },
+    {
+     "id": "difraud:phishing:train:7800",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Attached is a revised Credit Watch listing for the week of 10/01/01. Please note that Nevada Power Company, Sierra Pacific Power Company and Upstream Energy Services Company, LLC were all placed on Credit Watch this week for \"CALL CREDIT\". Granite City Steel, a division of National Steel was placed on \"NO TRADES\". If there are any personnel in your group that were not included in this distribution, please insure that they receive a copy of this report. To add additional people to this distribution, or if this report has been sent to you in error, please contact Veronica Espinoza at x6-6002. For other questions, please contact Jason R. Williams at x5-3923, Veronica Espinoza at x6-6002 or Darren Vanek at x3-1436."
+    },
+    {
+     "id": "difraud:phishing:train:11849",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "The report named: CE P/L , published as of 11/01/2001 is now available for viewing on the website."
+    },
+    {
+     "id": "difraud:phishing:train:7918",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Dear All, This has been passed along to me by someone whose identity will remain in confidence. Who knows what trickery has been pulled or selective use of data made. Its clear that \"Energy and Environment\" is being run by the baddies--only a shill for industry would have republished the original Soon and Baliunas paper as submitted to \"Climate Research\" without even editing it. Now apparently they're at it again... My suggested response is: 1) to dismiss this as stunt, appearing in a so-called \"journal\" which is already known to have defied standard practices of peer-review. It is clear, for example, that nobody we know has been asked to \"review\" this so-called paper 2) to point out the claim is nonsense since the same basic result has been obtained by numerous other researchers, using different data, elementary compositing techniques, etc. Who knows what sleight of hand the authors of this thing have pulled. Of course, the usual suspects are going to try to peddle this crap. The important thing is to deny that this has any intellectual credibility whatsoever and, if contacted by any media, to dismiss this for the stunt that it is.. Thanks for your help, mike two people have a forthcoming 'Energy & Environment' paper that's being unveiled tomoro (monday) that -- in the words of one Cato / Marshall/ CEI type -- \"will claim that Mann arbitrarily ignored paleo data within his own record and substituted other data for missing values that dramatically affected his results. When his exact analysis is rerun with all the data and with no data substitutions, two very large warming spikes will appear that are greater than the 20th century. Personally, I'd offer that this was known by most people who understand Mann's methodology: it can be quite sensitive to the input data in the early centuries. Anyway, there's going to be a lot of noise on this one, and knowing Mann's very thin skin I am afraid he will react strongly, unless he has learned (as I hope he has) from the past....\" ______________________________________________________________ Professor Michael E. Mann Department of Environmental Sciences, Clark Hall University of Virginia Charlottesville, VA 22903 _______________________________________________________________________ e-mail: mann@virginia.edu Phone: (434) 924-7770 FAX: (434) 982-2137 [1] References 1."
+    },
+    {
+     "id": "difraud:sms:train:12338",
+     "label": 1,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Congrats! Nokia 3650 video camera phone is your Call 09066382423 Calls cost 150ppm Ave call 3mins vary from mobiles"
+    },
+    {
+     "id": "difraud:sms:train:12544",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Then u going ikea str aft dat?"
+    },
+    {
+     "id": "difraud:phishing:train:11225",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Your password will expire in 3 days. to keep your password. CLICK=HERE to update immediately Thank you, IT-Service Help Desk. This message is intended exclusively for the individual or entity to which it is addressed. This communication may contain information that is proprietary, privileged, confidential or otherwise legally exempt from disclosure. If you are not the named addressee, you are not authorized to read, print, retain, copy or disseminate this message or any part of it. If you have received this message in error, please notify the sender immediately by e-mail and delete all copies of the message."
+    },
+    {
+     "id": "difraud:phishing:train:8087",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Untitled Dear SunTrust Customer, We are happy to inform you that we have switched to a new level of Internet Banking Security. The comprehensive modernization of electronic payments system, implemented by our experts, allows using more advanced data transfer protocols, which combine high speed and absolute security. In the process of testing of new equipment we received several messages from our clients who complained about the corruption of their personal account details. Therefore, SunTrust security systems require that you check the status of your Internet Banking account. Our support service is always at your disposal in case you have any questions. Just sign on to Internet Banking and check the status of your account today. Failure to do so may result in your account being restricted. Thank you for banking with us. SunTrust Customer Service"
+    },
+    {
+     "id": "difraud:phishing:train:12104",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Dear geeks@example.com, It has come to our attention that your PayPal\u00ae account information needs to be updated as part of our continuing commitment to protect your account and to reduce the instance of fraud on our website. If you could please take 5-10 minutes out of your online experience and update your personal records you will not run into any future problems with the online service. However, failure to update your records will result in account suspension. Please update your records on or before January 05, 2007. Once you have updated your account records, your PayPal\u00ae session will not be interrupted and will continue as normal. To update your PayPal\u00ae records click on the following link: Thank You. PayPal\u00ae UPDATE TEAM   Accounts Management As outlined in our User Agreement, PayPal\u00ae will periodically send you information about site changes and enhancements. Visit our Privacy Policy and User Agreement if you have any questions."
+    },
+    {
+     "id": "difraud:sms:train:12414",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Finally the match heading towards draw as your prediction."
+    },
+    {
+     "id": "difraud:sms:train:15471",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Okie\ufffdthat\ufffds nice\ufffd"
+    },
+    {
+     "id": "difraud:sms:train:13188",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "What type of stuff do you sing?"
+    },
+    {
+     "id": "difraud:phishing:train:8201",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Greetings from Amazon.com. We thought you'd like to know that we shipped this portion of your order separately to give you quicker service. You won't be charged any extra shipping fees, and the remainder of your order will follow as soon as those items become available. You can track the status of this order, and all your orders, online by visiting Your Account at  There you can: * Track order and shipment status * Review estimated delivery dates * Cancel unshipped items * Return items * And do much more The following items were included in this shipment: --------------------------------------------------------------------- Qty Item Price Shipped Subtotal --------------------------------------------------------------------- 1 Barbie as the Sugar Plum Princ $17.99 1 $17.99 Toysrus.com, LLC item sold by Amazon.com Kids, Inc. 1 Super Scooter Shannen 27 MHz $39.99 1 $39.99 Toysrus.com, LLC item sold by Amazon.com Kids, Inc. 1 Barbie Nutcracker Kelly 3 Pack $19.99 1 $19.99 Toysrus.com, LLC item sold by Amazon.com Kids, Inc. --------------------------------------------------------------------- Item Subtotal: $77.97 Shipping & Handling: $6.88 Toys Shipping Savings: -$6.88 Total: $77.97 Paid by Amex: $77.97 -------------------------------------------------------------------- You have only been charged for the items sent in this shipment. (Per our policy, you only pay for items when we ship them to you.) The following items will ship separately, as soon as they're available: --------------------------------------------------------------------- Qty Item Price Not Yet Shipped --------------------------------------------------------------------- 1 Barbie in the Nutcracker: Marz $29.99 1 This shipment was sent to: Tracy L. Geaccone 3811 Northwestern Houston Texas 77005 via UPS Ground (3-7 business days). For your reference, the number you can use to track your package is 1ZA41W190345310383. You can refer to our Web site's Help page or: to retrieve current tracking information. Please note that tracking information may not be available immediately. Unless otherwise noted, items are sold by Amazon.com LLC and taxed if shipped to Washington or North Dakota. Please note that your order contains one or more items from an Amazon.com partner and may be subject to state and local sales tax, depending on the state to which the item is being shipped. For more tax and seller information, visit: If you've explored the links on the Your Account page but still need to get in touch with us about your order, you can find an e-mail form in our Help department at  --------------------------------------------------------------------- Please note: This e-mail was sent from a notification-only address that cannot accept incoming e-mail. Please do not reply to this message. Thank you for shopping with us. --------------------------------------------------------------------- Amazon.com Earth's Biggest Selection ---------------------------------------------------------------------"
+    },
+    {
+     "id": "difraud:sms:train:12821",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "He remains a bro amongst bros"
+    },
+    {
+     "id": "difraud:phishing:train:1438",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Notification of Limited Account Access As part of our security measures, we regularly screen activity in the PayPal system. We recently noticed the following issue on your account: Unusual account activity has made it necessary to limit sensitive account features until additional verification information can be collected. We have been notified that a card associated with your account has been reported as lost or stolen, or that there were additional problems with your card. Case ID Number: ER-211-387-002 Click here to verify your account Please understand that this is a security measure intended to help protect you and your account. We apologize for any inconvenience. If you choose to ignore our request, you leave us no choice but to temporary suspend your account. Sincerely, PayPal Account Review Department. Please do not reply to this e-mail. Mail sent to this address cannot be answered. For assistance, log in to your PayPal account and choose the \"Help\" link in the footer of any page. To receive email notifications in plain text instead of HTML, update your preferences here."
+    },
+    {
+     "id": "difraud:sms:train:12481",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Oh k.i think most of wi and nz players unsold."
+    },
+    {
+     "id": "difraud:sms:train:13521",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Anything lar then \u00fc not going home 4 dinner?"
+    },
+    {
+     "id": "difraud:phishing:train:8136",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Hi i'm Rita !!! READ MY LIPStick ! LIVE From Amsterdam ! This mail is NEVER sent unsolicited, Got it by error ?[ CLICK HERE ] to be removed from our subscribers List ! fuclcxlequtkbfuoeseysgfu ------------------------------------------------------- This sf.net email is sponsored by:ThinkGeek Welcome to geek heaven. _______________________________________________ Sitescooper-talk mailing list Sitescooper-talk@lists.sourceforge.net"
+    },
+    {
+     "id": "difraud:phishing:train:7653",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "As part of our security measures, we regularly screen activity in the PayPal systemDuring a recent screening, we noticed an issue regarding your accountFor your protection, we have limited access to your account until additional security measures can be completedWe apologize for any inconvenience this may cause. To review your account and some or all of the information that PayPal used to make its decision to limit your account access, please visit the Resolution Center here Thank you for using PayPal!If, after reviewing your account information, you seek further clarification regarding your account access, please contact PayPal by visiting the Help Center and clicking \"Contact Us\". We thank you for your prompt attention to this matter. Please understand that this is a security measure intended to help protect you and your account. We apologize for any inconvenience. Sincerely, PayPal Account Review Department PayPal page.PayPal Email ID PP00245"
+    },
+    {
+     "id": "difraud:phishing:train:3943",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "These are excellent letters! Glad to know that the truth is getting out. Send them to your friends! Maybe some of them would like to write a few letters and see their name in print. anti_psych@yahoo.com Legge's teen suicide column creating a buzz Letters Culpeper Star Exponent Wednesday, August 23, 2006 Editor's note: We have received several letters from across the country regarding Thursday's column \"Broaching a taboo subject\" by Robert Legge. Science doesn't back the drug companies I was interested to read Mr. Legge's comment that there is no evidence teen screening can reduce suicide rates, and his note that psychotropic drugs actually increase suicide tendencies. These points make sense to me. The pharmaceutical companies have not provided the actual science to prove the effectiveness of the drugs they sell. Drug companies claim that their products change the chemical makeup of the brain. However, it has never been demonstrated by scientific testing that making such a change in brain chemistry has a direct relationship on mental illness. Toby Cantine West Linn, Ore. Thanks for exposing TeenScreen program What a well-written column! It's true that screening teenagers for suicide probably started innocently enough, but I too find it very odd that the founder has such strong ties to the pharmaceutical industry. TeenScreen also lures the children into taking the questionnaire, which I also find suspect. The end product of the program is to hook children onto psychiatric drugs, which is even more dangerous. The whole program needs to be canned and fast. Thanks for exposing the truth. Lelia Culpepper Houston Like searching for a needle in a haystack Mr. Legge's column on suicide nails the TeenScreen \"epidemic\" fraud. Fact is a teenage suicide rate of 1,700 out of 34 million each year is only .00005 percent. There is no way you're going to find the 1,700 kids before they take their lives. Think about it. You'd have to comb through 34 millions teenagers every year. You could narrow your search if you only screened kids who were already taking the psychiatric drugs the FDA warns against. These kids, as Mr. Legge pointed out, are more than twice as likely to kill themselves. Garrison Clarke Altadena, Calif. And we call this a viable solution? It is refreshing to hear from someone unbiased on this subject and not speaking out of the mouth of pharma financial interest. The data Mr. Legge presents about the subject of TeenScreen and mental health screening are true and important facts. A recent article on the subject of antidepressants and kids, (\"Study backs kids' drugsuicide link,\" Newsday.com, Aug. 8), showed that the kids who committed suicide were 15 times more likely to be on antidepressants. Yet this is the solution that will be used as a result of these \"screenings.\" Denise Munsterman Bonney Lake, Wash. __________________________________________________ Do You Yahoo!? Tired of spam? Yahoo! Mail has the best spam protection around"
+    },
+    {
+     "id": "difraud:sms:train:16414",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Well, I was about to give up cos they all said no they didn't do one nighters. I persevered and found one but it is very cheap so i apologise in advance. It is just somewhere to sleep isnt it?"
+    },
+    {
+     "id": "phishing_bonafide_048",
+     "label": 0,
+     "source": "own:phishing_bonafide",
+     "cell": "bonafide",
+     "text": "Aditya Verma, For your records only: here is a routine summary of last month's account activity. No response or login is required."
+    },
+    {
+     "id": "difraud:phishing:train:146",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "-----Original Message----- From: Ken Lay - Office of the Chairman Sent: Friday, November 09, 2001 5:57 PM To: DL-GA-ALL_enron_worldwide5 Subject: Enron Announces Plans to Merge with Dynegy Today, we announced plans to merge with Dynegy, a major player in the energy marketplace and one of our largest counterparties. Dynegy is a great company with businesses very similar to our own. We believe merging with Dynegy is the best option to preserve our core businesses that you've worked so hard to build. Following are the major components of the transaction. Deal Terms -- The transaction will constitute a stock for stock exchange based on an exchange ratio of 0.2685 Dynegy shares for every Enron share. For example, each 1,000 shares of Enron stock will be converted to 268 shares of Dynegy upon closing, plus cash for fractional shares, upon closing. -- ChevronTexaco owns approximately 26 percent of Dynegy's outstanding common stock. ChevronTexaco will invest $1.5 billion in Dynegy immediately and an additional $1 billion in Dynegy on closing of the merger. Dynegy will immediately invest $1.5 billion in cash in Enron's Northern Natural Gas subsidiary in exchange for preferred stock in Northern Natural Gas. -- Total outstanding shares of the combined company are expected to be approximately 700 million shares. -- The transaction is subject to shareholder and regulatory approvals, and is expected to close late next year. Enron will have immediate access to Dynegy's $1.5 billion cash investment in Enron's Northern Natural Gas subsidiary. Management of Newly Formed Company Chuck Watson will be chairman and CEO of the newly formed company, which will be called Dynegy Inc., and Steve Bergstrom will be president and COO. I will continue to serve as chairman and CEO of Enron until the transaction closes. I will not join the Dynegy Office of the Chairman. Greg Whalley will continue to serve as president and COO of Enron until the transaction closes. Then he will become an executive vice president of the new company and will join the Dynegy Office of the Chairman. Mark Frevert will continue as vice chairman of Enron. Management from Enron and Dynegy will work together to ensure a smooth, efficient integration. The make-up of the integration team has not yet been determined. The merger will be a long and complex process and is expected to close by the end of the third quarter 2002. This merger will create an enormous growth engine, providing great opportunities for our employees, shareholders and customers. As with any merger, some elimination of positions is almost inevitable, and one of our key tasks will be to identify the optimal structure of the new company. We hope to be able to address any need for work force reductions through attrition and hiring reductions. Clearly, we cannot rule out involuntary separation, but Dynegy is motivated to identify and retain the best talent from both organizations. I promise you that I will do everything I can to make this transition as smooth as possible. As I said in my video, this is a day like no other in our company's history. We considered several options, but we believe that this merger with Dynegy is the best option to help rebuild investor and market confidence, strengthen our balance sheet and preserve our core businesses. I know you have a lot of questions about this transaction and about next steps. We have a list of frequently asked questions posted at . If you have additional questions, please submit them to questions@enron.com . We will post updates as soon as we have answers to your questions. If you receive any calls from the media, please refer them to our media team at (713) 853-5670. I ask you to consider the enormously bright future of the newly formed company. Rather than closing doors, we are opening new ones, as this deal enables the customers and shareholders of both companies to participate in the tremendous benefit of the combined enterprise, including our market reach, financial strength and industry experience. Together, we will be a new merchant powerhouse. And again, thank you for everything you have done for Enron. Investors and security holders are urged to carefully read the joint proxy statement/prospectus regarding the proposed transactions when it becomes available, because it will contain important information. Investors and security holders may obtain a free copy of the joint proxy statement/prospectus (when it is available) and other documents containing information about Dynegy and Enron, without charge, at the SEC's web site at www.sec.gov. Copies of the joint proxy statement/prospectus and the SEC filings that will be incorporated by reference in the joint proxy statement/prospectus may also be obtained for free by directing a request to either: Investor Relations, Dynegy Inc., 1000 Louisiana, Suite 5800, Houston, TX 77002, Phone: (713) 507-6400, Fax: (713) 507-6808; or Investor Relations, Enron Corp., 1400 Smith Street, Houston, TX 77002, Phone: (713) 853-3956, Fax: (713) 646-3002. In addition, the identity of the persons who, under SEC rules, may be considered \"participants in the solicitation\" of Dynegy and Enron shareholders in connection with the proposed transactions, and any description of their direct or indirect interests, by security holdings or otherwise, are available in an SEC filing under Schedule 14A made by each of Dynegy and Enron."
+    },
+    {
+     "id": "difraud:sms:train:13896",
+     "label": 1,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "FREE>Ringtone! Reply REAL or POLY eg REAL1 1. PushButton 2. DontCha 3. BabyGoodbye 4. GoldDigger 5. WeBeBurnin 1st tone FREE and 6 more when u join for \ufffd3/wk"
+    },
+    {
+     "id": "difraud:phishing:train:8906",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "WHO: DWS with Megyn Kelly and Bret Baier WHAT: Live two on one interview about Super Tuesday WHEN: Tuesday night between 9PM and 10PM WHERE: At our convenience. Note: She's available then, per Kate's avail email. Hit time coming shortly! If she doesn't want to do it, can switch her for Luis. Pablo Manriquez Democratic National Committee Phone: 202.572.5488 Email: pablo@dnc.org web: democrats.org Twitter: @Pablo_DNC"
+    },
+    {
+     "id": "difraud:phishing:train:7674",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Dear Mike et al, I offer the following comments on your letter for your consideration. It seems to me there are 2 primary issues to address: (A) what does proxy evidence say about whether the Medieval Warm period was global (B) what do we know about potential mechanisms for the Medieval Warm period (i) evidence for a forced phenomenon (ii) evidence for internal variability Issue (A) is currently dealt with in your sections (1) and (2). One point that could be perhaps conveyed more clearly is the necessity of using the spatial information conveyed in (multi) proxy reconstructions, rather than overly interpreting sets of local proxy evidence. I felt this point could have been stressed more, and is one which the casual reader may not appreciate. Issue (B, Bi) is in your section (3). I suggest a more explicit mention of conclusions with regard to the Medieval Warm period in recent work on this topic. The first statement in this section doesn't provide (I don't think) explicit evidence to back itself up. The sentence starting \"These results ...\" could be more explicit about what those studies show with respect to the Medieval Warm period, in addition to the more general statement about the partitionng between forced and internal variability. A reader could ask \"Ok, if 50% of the variability is explained by volcanic and solar forcing, that doesn't exclude the other 50% playing a strong role for events such as the Medieval Warming.\" Such a question could be dealt with in advance by stating what role these studies suggest for radiative forcing in the Medieval Warm period. For issue (Bii), I would suggest being explicit that it is incumbent upon authors to provide some evidence to support their speculation. What evidence can the author provide to support his speculation concerning the role of the THC in the Medieval Warm period? Rather than explicitly stating this is not a likely mechanism, I would contrast the speculation he has offered on this topic to the stronger (in my opinion) evidence provided by modeling studies to support the idea of the importance of radiative forcing. ... a few more minor comments (1) I agree with the overall message you are conveying, but might choose somewhat differing wording in a place or two. The statement is made \"(1) It cannot reasonably be argued that the Middle Ages were as warm as the 20th century at global or hemispheric scales.\" This might be a bit strong ... I would think one can have a reasoned discussion on this topic. Perhaps something like \"We strongly disagree with the assertion that the Middle Ages were as warm as the 20th century at global or hemispheric scales.\" (2) In the second to last sentence, I would add the qualifying phrase \"on planetary scales\" after the text \"... responsible for centennial-millenial changes ...\". Regards, Tom Delworth ps The central issue is one that I have not been heavily involved in, and thus don't think it's appropriate for me to sign on as an author. Good luck, and please send me a copy of your final submission. pps I previously provided to Tom correlations between the THC and global/hemispheric temperature based on a 900 year run of our R30 coupled model. These correlations were relatively low (0.27), but probably significant. The applicability of those correlations to the issue of the Medieval Warming may not be strong. If the Medieval Warming is a multi-century event, then I should really be looking at the correlations of low frequency (>50 years) filtered model output from a run of several millenia duration. Thus, the 900 year run may not be applicable. I will revisit this topic using a multi-millenial R15 coupled run, but probably won't have any results today. I don't think that would change the essential conclusions, however. I recall that experiments with the R15 model in which the THC was substantially weakened through the addition of fresh water to the North Atlantic provided strong regional temperature anomalies, but their global expression was small. These experiments are being repeated with the higher resolution model. In light of these issues, I suggest that the focus be not so much on saying the THC cannot be responsible for the Medieval Warming, but rather on saying (1) there is strong evidence for a substantial role of radiative forcing, and (2) the burden is on the author to provide evidence for the role of the THC. ? \"Michael E. Mann\" wrote: > Dear Colleagues, > > Below is a draft of a short letter to Science that Tom Crowley and I > have put together, after discussing w/ Phil, Ray, and Malcolm. We > feel that a reply to Broecker's recent \"Perspectives\" piece is > warranted to correct several misconceptions that Wally unfortunately > chose to perpetuate (attached as an html file FYI). We have been given > encouragement to submit this by Julia Uppenbrink at Science. > > We are working under a very tight timeline owing to Tom's travel > schedule (leaves on an extended travel on friday) so we would greatly > appreciate it if you could respond ASAP w/ comments, suggestions, etc. > Please note that we are currently near the length limitations (and > probably shouldn't include more than 15 references) so we're looking > to sharpen and hone, but not lengthen the piece at this point. > > Thanks in advance for your feedback, > > mike > > _________________________________________ > > Medieval Warming Redux > In a recent \"Perspectives\" opinion piece, W. Broecker suggests that > the > \"hockey stick\" reconstruction of climate change over the past 1000 > years - > with extreme warming only in the late 20th century - is incorrect, and > that > the so-called \"Medieval Warm Period\" was at least as warm as the 20th > century and due to oscillations in the thermohaline circulation. To > reach > this conclusion, Dr. Broecker rejects traditional empirical \"proxy\" > climate > indicators of past climate (e.g. tree ring, ice core, coral, and long > historical documentary records) that are the foundation of a number of > > hemispheric reconstructions, as well as our current best physical > understanding of the factors controlling climate at > century-to-millennial > timescales. We disagree with Broecker on several major points: > (1) It cannot reasonably be argued that the Middle Ages were as warm > as the > 20th century at global or hemispheric scales. Although regional warmth > > during the Middle Ages may have sometimes been significantly greater > than > present, four different hemispheric-scale reconstructions (Jones, > Mann, > Briffa, Crowley) have been completed for the last 1000 years -- all of > them > showing warmth in the Middle Ages that is either no warmer or > significantly > less than mid-20th century warmth. This is because it has been known > for a > quarter of a century that the timing of warmth during the Middle Ages > was > significantly different in different regions (Lamb, Dansgaard, > Hughes). > Failure to take this observation into account can lead to serious > errors in > the inference of hemispheric temperature trends. Although one analysis > of > heat flow measurements suggests warmer temperatures than the surface > proxies during the Middle Ages (Huang and Pollack, GRL. 1997), the > considerable sensitivity of the resulting trends to a priori > statistical > assumptions has lead borehole researchers to restrict their attention > to > the more reliably interpretable temperature fluctuations during the > past > five centuries (Huang and Pollack, Nature). Our conclusion is also > supported by measurements from tropical glaciers indicating an > unprecedented level of recent warming with respect to the last > 1,000-2,000 > years (Thompson). > (2) High-resolution proxy climate records which form the foundation of > > recent hemispheric temperature reconstructions are far more reliable > indicators of century-to-millennial scale climate variability than is > implied by Broecker. The potential limitations in interpreting > long-term > climate change from proxy indicators such as tree rings, have been > long > recognized by dendroclimatologists (e.g., Cook \"segment curse\" paper) > and > are almost always taken into account in framing interpretations of > long-term trends. For example, Mann et al (1999) verified that a > significant subset of multiple-millennial length tree ring and ice > core > proxy climate indicators used to reconstruct the trend over the past > millennium passed rigorous statistical tests for fidelity at the > millennial > timescale, and that the basic attributes of the hemispheric > reconstruction > using more recent non-tree ring proxies available over the past few > centuries yielded essentially the same result as that based on both > tree > ring and non-tree ring based information (Mann et al, Earth > Interactions, > 2000). Several independent reconstructions (Jones et al and Crowley > and > Lowery ), using a wide variety of proxy climate indicators and > different > statistical approaches, yield similar hemispheric temperature trends. > Even > the centennial-scale changes within the so-called \"Little Ice Age\" of > the > 15th-19th centuries are largely in agreement. Furthermore these > centennial > changes have been shown to be in \"agreement\" , rather than \"in > opposition\" > (as argued by Broecker) with evidence from alpine glacial advances > (Raper > reference). > (3) Physical considerations show that external forcing, not internal > variability, played the dominant role in the transition from the > \"Medieval > Warm Period\" to \"Little Ice Age\" (these terms are used loosely and > are, in > fact, ill advised in the context of hemispheric or global temperature > changes -see e.g. Bradley and Jones, 1993; Hughes and Diaz, 1994). One > of > the major points of Broecker's argument is that changes in the > thermohaline circulation are a primary driver of climate change on > this > time scale. These results do not consider recent modeling studies > (Free, > Crowley) that demonstrate at a high significance level (>99%) that > about > 50% of the pre-anthropogenic (pre-1850) variance can be explained by > changes in volcanism and low frequency solar irradiance. Although the > latter term is still not well constrained from observational studies, > there > are a number of independent lines of evidence suggesting such changes > (Hoyt, Lean, Lockwood). > (4) It is not justifiable to argue that changes in the thermohaline > circulation cause significant hemispheric or global changes in > temperature. > Although changes in the conveyor play a major role in the Atlantic > Basin, > to a first approximation changes in ocean circulation simply > redistribute > heat on the planet without significantly raising global temperature, > or > even hemispheric temperature. This conclusion is born out by very low > correlations between warmth in the Greenland sector and the > hemispheric > indices over the last 1000 years (Crowley footnote ref.), a low > correlation > that is shared by coupled model experiments (Delworth citation)? In > fact, > sediment core data from the subtropical North Atlantic often cited as > indicative of a distinct \"Medieval Warm Period\" and \"Little Ice Age\" > (Keigwin Sargasso Sea), has recently been shown to be more consistent > with > changes in the North Atlantic Oscillation (Keigwin and Pickart), > implying a > zero sum pattern of regionally alternating warm and cold superimposed > on > far more modest hemispheric variations over the past 1000 years. This > pattern itself may be forced, rather than internal in nature, and > would > explain the limited evidence for more dramatic cold and warm periods > in > regions such as Europe (see Mann, Sci Perspective, 2000). > The above arguments lead us to conclude that, although the conveyor > may be > changing, radiative forcing perturbations were primarily responsible > for > centennial-millennial changes in the last 1000 years, with attendant > implications for interpretation of earlier Holocene oscillations (e.g, > > Denton and Karlen). Furthermore, the weight of evidence indicates that > the > late 20th century hemispheric warming is significantly greater than > the > Middle Ages. > > Michael E. Mann > Thomas J. Crowley > WHO ELSE??? > > ___________ > ___________________________________________________________ > Professor Michael E. Mann > Department of Environmental Sciences, Clark Hall > University of Virginia > Charlottesville, VA 22903 > > ______________________________________________________________________ > > e-mail: mann@virginia.edu Phone: (804) 924-7770 FAX: (804) > 982-2137 >  -- Thomas L. Delworth GFDL/NOAA e-mail: td@gfdl.gov P.O. Box 308 Phone: 609-452-6565 Princeton, NJ 08542 USA FAX: 609-987-5063"
+    },
+    {
+     "id": "difraud:sms:train:12366",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Yeah I think my usual guy's still passed out from last night, if you get ahold of anybody let me know and I'll throw down"
+    },
+    {
+     "id": "phishing_bonafide_183",
+     "label": 0,
+     "source": "own:phishing_bonafide",
+     "cell": "bonafide",
+     "text": "Delivery address updated Dear Aditya Chatterjee, For your records only: here is a routine summary of last month's account activity. No response or login is required."
+    },
+    {
+     "id": "difraud:phishing:train:6338",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Re: Mosko's Calls a/o end of day Tuesday 6/10 Delete all.\u00c2 Sent on the run\u00c2 On Jun 10, 2014, at 6:27 PM, \"Kanner, Fayanne\" wrote: IN CALLS, 06/10/14 05:53 PM, Drew Shearer, (Business) (310) 244-8964, Pls call re: BLACKLIST IN CALLS, 06/10/14 05:09 PM, Joan Willeford, (Business) (310) 244-7072, pls call IN CALLS, 06/10/14 03:10 PM, Lara Sortomme, (Business) (310) 244-2184, spoke to Keith"
+    },
+    {
+     "id": "difraud:sms:train:17367",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Two teams waiting for some players"
+    },
+    {
+     "id": "difraud:phishing:train:3424",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Pay Pal Notice of Policy Updates paypal Client, Some information missing or incorrect. Please update your information promptly Click Here To Check your Account Copyright 1999-2016 PayPaI, Inc. All Right Reserved."
+    },
+    {
+     "id": "difraud:sms:train:15173",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "I dont know what to do to come out of this so only am ask questions like this dont mistake me."
+    },
+    {
+     "id": "phishing_scam_41f81ba2cbd6",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=bank_otp|urgency=high",
+     "text": "Hi Aditya Verma, Your account access will be suspended today unless you confirm your identity. Reply with the 6-digit code you just received. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "difraud:sms:train:16498",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "I'm gonna say no. Sorry. I would but as normal am starting to panic about time. Sorry again! Are you seeing on Tuesday?"
+    },
+    {
+     "id": "difraud:phishing:train:6597",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "-----BEGIN PGP SIGNED MESSAGE----- CERT Advisory CA-2002-21 Vulnerability in PHP Original release date: July 22, 2002 Last revised: -- Source: CERT/CC A complete revision history can be found at the end of this file. Systems Affected * Systems running PHP versions 4.2.0 or 4.2.1 Overview A vulnerability has been discovered in PHP. This vulnerability could be used by a remote attacker to execute arbitrary code or crash PHP and/or the web server. I. Description PHP is a popular scripting language in widespread use. For more information about PHP, see The vulnerability occurs in the portion of PHP code responsible for handling file uploads, specifically multipart/form-data. By sending a specially crafted POST request to the web server, an attacker can corrupt the internal data structures used by PHP. Specifically, an intruder can cause an improperly initialized memory structure to be freed. In most cases, an intruder can use this flaw to crash PHP or the web server. Under some circumstances, an intruder may be able to take advantage of this flaw to execute arbitrary code with the privileges of the web server. You may be aware that freeing memory at inappropriate times in some implementations of malloc and free does not usually result in the execution of arbitrary code. However, because PHP utilizes its own memory management system, the implementation of malloc and free is irrelevant to this problem. Stefan Esser of e-matters GmbH has indicated that intruders cannot execute code on x86 systems. However, we encourage system administrators to apply patches on x86 systems as well to guard against denial-of-service attacks and as-yet-unknown attack techniques that may permit the execution of code on x86 architectures. This vulnerability was discovered by e-matters GmbH and is described in detail in their advisory. The PHP Group has also issued an advisory. A list of vendors contacted by the CERT/CC and their status regarding this vulnerability is available in VU#929115. Although this vulnerability only affects PHP 4.2.0 and 4.2.1, e-matters GmbH has previously identified vulnerabilities in older versions of PHP. If you are running older versions of PHP, we encourage you to review II. Impact A remote attacker can execute arbitrary code on a vulnerable system. An attacker may not be able to execute code on x86 architectures due to the way the stack is structured. However, an attacker can leverage this vulnerability to crash PHP and/or the web server running on an x86 architecture. III. Solution Apply a patch from your vendor Appendix A contains information provided by vendors for this advisory. As vendors report new information to the CERT/CC, we will update this section and note the changes in our revision history. If a particular vendor is not listed below, we have not received their comments. Please contact your vendor directly. Upgrade to the latest version of PHP If a patch is not available from your vendor, upgrade to version 4.2.2. Deny POST requests Until patches or an update can be applied, you may wish to deny POST requests. The following workaround is taken from the PHP Security Advisory: If the PHP applications on an affected web server do not rely on HTTP POST input from user agents, it is often possible to deny POST requests on the web server. In the Apache web server, for example, this is possible with the following code included in the main configuration file or a top-level .htaccess file: Order deny,allow Deny from all Note that an existing configuration and/or .htaccess file may have parameters contradicting the example given above. Disable vulnerable service Until you can upgrade or apply patches, you may wish to disable PHP. As a best practice, the CERT/CC recommends disabling all services that are not explicitly required. Before deciding to disable PHP, carefully consider your service requirements. Appendix A. - Vendor Information This appendix contains information provided by vendors for this advisory. As vendors report new information to the CERT/CC, we will update this section and note the changes in our revision history. If a particular vendor is not listed below, we have not received their comments. Apple Computer Inc. Mac OS X and Mac OS X Server are shipping with PHP version 4.1.2 which does not contain the vulnerability described in this alert. Caldera Caldera OpenLinux does not provide either vulnerable version (4.2.0, 4.2.1) of PHP in their products. Therefore, Caldera products are not vulnerable to this issue. Compaq Computer Corporation SOURCE: Compaq Computer Corporation, a wholly-owned subsidiary of Hewlett-Packard Company and Hewlett-Packard Company HP Services Software Security Response Team x-ref: SSRT2300 php post requests At the time of writing this document, Compaq is currently investigating the potential impact to Compaq's released Operating System software products. As further information becomes available Compaq will provide notice of the availability of any necessary patches through standard security bulletin announcements and be available from your normal HP Services supportchannel. Cray Inc. Cray, Inc. does not supply PHP on any of its systems. Debian Debian GNU/Linux stable aka 3.0 is not vulnerable. Debian GNU/Linux testing is not vulnerable. Debian GNU/Linux unstable is vulnerable. The problem effects PHP versions 4.2.0 and 4.2.1. Woody ships an older version of PHP (4.1.2), that doesn't contain the vulnerable function. FreeBSD FreeBSD does not include any version of PHP by default, and so is not vulnerable; however, the FreeBSD Ports Collection does contain the PHP4 package. Updates to the PHP4 package are in progress and a corrected package will be available in the near future. Guardian Digital Guardian Digital has not shipped PHP 4.2.x in any versions of EnGarde, therefore we are not believed to be vulnerable at this time. Hewlett-Packard Company SOURCE: Hewlett-Packard Company Security Response Team At the time of writing this document, Hewlett Packard is currently investigating the potential impact to HP's released Operating System software products. As further information becomes available HP will provide notice of the availability of any necessary patches through standard security bulletin announcements and be available from your normal HP Services support channel. IBM IBM is not vulnerable to the above vulnerabilities in PHP. We do supply the PHP packages for AIX through the AIX Toolbox for Linux Applications. However, these packages are at 4.0.6 and also incorporate the security patch from 2/27/2002. Mandrakesoft Mandrake Linux does not ship with PHP version 4.2.x and as such is not vulnerable. The Mandrake Linux cooker does currently contain PHP 4.2.1 and will be updated shortly, but cooker should not be used in a production environment and no advisory will be issued. Microsoft Corporation Microsoft products are not affected by the issues detailed in this advisory. Network Appliance No Netapp products are vulnerable to this. Red Hat Inc. None of our commercial releases ship with vulnerable versions of PHP (4.2.0, 4.2.1). SuSE Inc. SuSE Linux is not vulnerable to this problem, as we do not ship PHP 4.2.x. _________________________________________________________________ The CERT/CC acknowledges e-matters GmbH for discovering and reporting this vulnerability. _________________________________________________________________ Author: Ian A. Finlay. ______________________________________________________________________ This document is available from: ______________________________________________________________________ CERT/CC Contact Information Email: cert@cert.org Phone: +1 412-268-7090 (24-hour hotline) Fax: +1 412-268-6989 Postal address: CERT Coordination Center Software Engineering Institute Carnegie Mellon University Pittsburgh PA 15213-3890 U.S.A. CERT/CC personnel answer the hotline 08:00-17:00 EST(GMT-5) / EDT(GMT-4) Monday through Friday; they are on call for emergencies during other hours, on U.S. holidays, and on weekends. Using encryption We strongly urge you to encrypt sensitive information sent by email. Our public PGP key is available from If you prefer to use DES, please call the CERT hotline for more information. Getting security information CERT publications and other security information are available from our web site To subscribe to the CERT mailing list for advisories and bulletins, send email to majordomo@cert.org. Please include in the body of your message subscribe cert-advisory * \"CERT\" and \"CERT Coordination Center\" are registered in the U.S. Patent and Trademark Office. ______________________________________________________________________ NO WARRANTY Any material furnished by Carnegie Mellon University and the Software Engineering Institute is furnished on an \"as is\" basis. Carnegie Mellon University makes no warranties of any kind, either expressed or implied as to any matter including, but not limited to, warranty of fitness for a particular purpose or merchantability, exclusivity or results obtained from use of the material. Carnegie Mellon University does not make any warranty of any kind with respect to freedom from patent, trademark, or copyright infringement. _________________________________________________________________ Conditions for use, disclaimers, and sponsorship information Copyright 2002 Carnegie Mellon University. Revision History July 22, 2002: Initial release -----BEGIN PGP SIGNATURE----- Version: PGP 6.5.8 iQCVAwUBPTyOVqCVPMXQI2HJAQGK6QQAp1rR7K18PNxpQZvqKPYWxyrtpiT8mmKN UuyERmOoX+5MAwH0hbAWCvVcyLH0gKGbTpBkRgToT8IEHZojwHCzqOaMM9kni/FG QEVeznLfBX4GIgZGPu0XWlph3ZqaayWln57eGueYZ26zBuriIUu2cUCmyYGQkqlI tuZdnDqUmR0= =+829 -----END PGP SIGNATURE-----"
+    },
+    {
+     "id": "difraud:phishing:train:1543",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Content-class: urn:content-classes:message Content-Type: text/plain; charset=\"iso-8859-1\" I know, I feel for you being in that position. If its any consolation we've had it here for years, very pointed commentary at all external seminars and elsewhere, always coming back to the same theme. Since Sonja retired I am a lot more free to push my environmental interests without ongoing critique of my motives and supposed misguidedness - I've signed my department up to 10:10 campaign and have a taskforce of staff and students involved in it.... Every now and then people say to me sotto voce with some bemusement, 'and when Sonja finds out, how will you explain it to her...!' Graham -----Original Message----- From: Phil Jones Sent: 28 October 2009 16:39 To: Graham F Haughton Subject: RE: Dr Sonja BOEHMER-CHRISTIANSEN Dear Graham, Thanks for the speedy reply. Just like you are, we are trying here to do bits of research mostly related to the current set of contracts we have. Trying to respond to blogs is just not part of the deadlines we have entered into with the Research Councils, the EU and DEFRA. You are probably aware of this, but the journal Sonja edits is at the very bottom of almost all climate scientists lists of journals to read. It is the journal of choice of climate change skeptics and even here they don't seem to be bothering with journals at all recently. I don't think there is anything more you can do. I have vented my frustration and have had a considered reply from you. Cheers Phil At 18:45 27/10/2009, you wrote: >Content-class: urn:content-classes:message >Content-Type: text/plain; > charset=\"iso-8859-1\" > >Dear Phil, sorry to hear this. I don't see much >of her these days, but when I do see Sonja next >I'll try and have a quiet word with her about >the way the affiliation to us is used, but at >the moment in fairness she is entitled to use it >in the way she does. Fortunately I don't get to >see many of these email exchanges but I do >occasionally hear about them or see them and >frankly am rarely convinced by what I read. But >as with all academics, I'd want to protect >another academic's freedom to be contrary and >critical, even if I personally believe she is >probably wrong. I agree with you that it'd be >better for these exchanges to be conducted >through the peer review process but these forms >of e-communication are now part of the public >debate and its difficult to do much about it >other than to defend your position in this and >other fora, or just ignore it as being, in your words, malicious. > >I can understand your frustration and I am >pretty sure I'd be feeling exactly the same in >your shoes, but I am not sure at the moment that >I can do much more. If you think I can and >should do more then feel free to ring and I am happy to discuss the matter. > >Graham > > >-----Original Message----- >From: Phil Jones >Sent: 27 October 2009 17:05 >To: Graham F Haughton >Subject: Dr Sonja BOEHMER-CHRISTIANSEN > > > Dear Professor Haughton, > The email below was brought to my attention >by the help desk of UKCP09 - the new set of UK >climate scenarios developed for DEFRA. It was >sent by the person named in the header of this >email. I regard this email as very malicious. Dr >Boehmer-Christiansen states that it is beyond her >expertise to assess the claims made. If this is >the case then she shouldn't be sending malicious >emails like this. The two Canadians she refers >to have never developed a tree-ring chronology in >their lives and McIntyre has stated several times >on his blog site that he has no aim to write up >his results for publication in the peer-review literature. > I'm sure you will be of the same opinion as >me that science should be undertaken through the >peer-review literature as it has been for over >300 years. The peer-review system is the >safeguard science has developed to stop bad science being published. > > In case you want to read more about the >subject my colleague Keith Briffa has just put this up on his web site. > >  > > It has taken him some time, partly as he has >been off after a serious operation in June. He >has had to return early to respond to this. He >has also had some difficulty contacting our Russian colleagues. > > The claims on the Climate Audit site are >exaggerated, but get taken completely out of >context by the other blog sites that get referred >to in Dr Boehmer-Christiansen's email. I will >draw your attention to two things > > 1. The Yamal chronology is only used in 3 of >the 12 millennial temperature reconstructions in Ch 6 of the 2007 IPCC Report. > > 2. McIntyre was sent the data for Yamal by our >Russian colleagues on Feb 2, 2004. > > I realize Dr Boehmer-Christensen no longer >works for you, but she is still using your affiliation. > > Best Regards > Phil Jones > > > From: Sonja A Boehmer-Christiansen > Date: 2 October 2009 18:09:39 GMT+01:00 > To: Stephanie Ferguson > Cc: \"Peiser, Benny\" > , Patrick David Henderson > , Christopher Monckton > Subject: RE: Please take note of >potetially serious allegations of scientific 'fraud' by CRU and Met Office > > > > > Dear Stephanie > > I expect that a great deal of UKCIP work >is based on the data provided by CRU (as does the >work of the IPCC and of course UK climate >policy). Some of this, very fundamentally, would >now seem to be open to scientific challenge, and >may even face future legal enquiries. It may be >in the interest of UKCIP to inform itself in good >time and become a little more 'uncertain' about its policy advice. > > Perhaps you can comment on the following >and pass the allegations made on to the relevant people. > > It is beyond my expertise to assess the >claims made, but they would fit into my >perception of the whole 'man-made global warming' >cum energy policy debate. I know several of >the people involved personally and have no >reason to doubt their sincerity and honour as >scientists, though I am also aware of their >highly critical (of IPCC science) policy positions. > > I could also let you have statements by >Steve McIntyre and Ross McKitrick. Ross McKitrick >currently teaches at Westminister Business School >and who is fully informed about the relevant >issues. He recently addressed a meeting of about 50 people in London. > > Best wishes > > Sonja B-C > > Dr.Sonja A.Boehmer-Christiansen > Reader Emeritus, Department of Geography > Hull University > Editor, Energy&Environment > Multi-Science (www.multi-science.co.uk) > HULL HU6 7RX > Phone:(0044)1482 465369/465385 > Fax: (0044) 1482 466340 > > > TWO copied pieces follow, both relate to CRU and UK climate policy > > a. THE MET OFFICE AND CRU'S YAMAL SCANDAL: EXPLAIN OR RESIGN > > \" Jennifer Marohasy > > Leading UK Climate Scientists Must >Explain or Resign, Jennifer Marohasy > > > must-explain-or-resign/> > > MOST scientific sceptics have been >dismissive of the various reconstructions of >temperature which suggest 1998 is the warmest >year of the past millennium. Our case has been >significantly bolstered over the last week with >statistician Steve McIntyre finally getting >access to data used by Keith Briffa, Tim Osborn >and Phil Jones to support the idea that there has >been an unprecedented upswing in temperatures >over the last hundred years - the infamous hockey stick graph. > > Mr McIntyre's analysis of the data - >which he had been asking for since > 2003 - suggests that scientists at the >Climate Research Unit of the United Kingdom's >Bureau of Meteorology have been using only a >small subset of the available data to make their >claims that recent years have been the hottest of >the last millennium. When the entire data set is >used, Mr McIntyre claims that the hockey stick shape disappears > completely. [1] > > Mr McIntyre has previously showed >problems with the mathematics behind the 'hockey >stick'. But scientists at the Climate Research >Centre, in particular Dr Briffa, have >continuously republished claiming the upswing in >temperatures over the last 100 years is real and >not an artifact of the methodology used - as >claimed by Mr McIntyre. However, these same >scientists have denied Mr McIntyre access to all >the data. Recently they were forced to make more >data available to Mr McIntyre after they >published in the Philosophical Transactions of >the Royal Society - a journal which unlike Nature >and Science has strict policies on data archiving which it > enforces. > > This week's claims by Steve McInyre that >scientists associated with the UK Meteorology >Bureau have been less than diligent are serious >and suggest some of the most defended building >blocks of the case for anthropogenic global >warming are based on the indefensible when the > methodology is laid bare. > > This sorry saga also raises issues >associated with how data is archived at the UK >Meteorological Bureau with in complete data sets >that spuriously support the case for global >warming being promoted while complete data sets >are kept hidden from the public - including from >scientific sceptics like Steve McIntyre. > > It is indeed time leading scientists at >the Climate Research Centre associated with the >UK Meteorological Bureau explain how Mr McIntyre is in error or resign. > > [1] Yamal: A \"Divergence\" Problem, by >Steve McIntyre, 27 September 2009 >  > > Jennifer Marohasy BSc PhD > > > > b. National Review Online, 23 September 2009 > > By > >Patrick J. Michaels > > > Imagine if there were no reliable >records of global surface temperature. Raucous >policy debates such as cap-and-trade would have >no scientific basis, Al Gore would at this point >be little more than a historical footnote, and >President Obama would not be spending this U.N. >session talking up a (likely unattainable) >international climate deal in Copenhagen in >December. Steel yourself for the new reality, >because the data needed to verify the >gloom-and-doom warming forecasts have disappeared. > > Or so it seems. Apparently, they were >either lost or purged from some discarded >computer. Only a very few people know what really >happened, and they aren't talking much. And what >little they are saying makes no sense. > In the early 1980s, with funding from >the U.S. Department of Energy, scientists at the >United Kingdom's University of East Anglia >established the Climate Research Unit (CRU) to >produce the world's first comprehensive history >of surface temperature. It's known in the trade >as the \"Jones and Wigley\" record for its authors, >Phil Jones and Tom Wigley, and it served as the >primary reference standard for the U.N. >Intergovernmental Panel on Climate Change (IPCC) >until 2007. It was this record that prompted the >IPCC to claim a \"discernible human influence on global climate.\" > Putting together such a record isn't at >all easy. Weather stations weren't really >designed to monitor global climate. Long-standing >ones were usually established at points of >commerce, which tend to grow into cities that >induce spurious warming trends in their records. >Trees grow up around thermometers and lower the >afternoon temperature. Further, as documented by >the University of Colorado's Roger Pielke Sr., >many of the stations themselves are placed in >locations, such as in parking lots or near heat >vents, where artificially high temperatures are bound to be recorded. > So the weather data that go into the >historical climate records that are required to >verify models of global warming aren't the >original records at all. Jones and Wigley, >however, weren't specific about what was done to >which station in order to produce their record, >which, according to the IPCC, showed a warming of >0.6\u00b0 +/- 0.2\u00b0C in the 20th century. > > Now begins the fun. Warwick Hughes, an >Australian scientist, wondered where that \"+/-\" >came from, so he politely wrote Phil Jones in >early 2005, asking for the original data. Jones's >response to a fellow scientist attempting to >replicate his work was, \"We have 25 years or so >invested in the work. Why should I make the data >available to you, when your aim is to try and find something wrong with it?\" > Reread that statement, for it is >breathtaking in its anti-scientific thrust. In >fact, the entire purpose of replication is to >\"try and find something wrong.\" The ultimate >objective of science is to do things so well that, indeed, nothing is wrong. > > Then the story changed. In June 2009, >Georgia Tech's Peter Webster told Canadian >researcher Stephen McIntyre that he had requested >raw data, and Jones freely gave it to him. So >McIntyre promptly filed a Freedom of Information >Act request for the same data. Despite having >been invited by the National Academy of Sciences >to present his analyses of millennial >temperatures, McIntyre was told that he couldn't >have the data because he wasn't an \"academic.\" So >his colleague Ross McKitrick, an economist at the >University of Guelph, asked for the data. He was turned down, too. > Faced with a growing number of such >requests, Jones refused them all, saying that >there were \"confidentiality\" agreements regarding >the data between CRU and nations that supplied >the data. McIntyre's blog readers then requested >those agreements, country by country, but only a >handful turned out to exist, mainly from Third >World countries and written in very vague language. > It's worth noting that McKitrick and I >had published papers demonstrating that the >quality of land-based records is so poor that the >warming trend estimated since 1979 (the first >year for which we could compare those records to >independent data from satellites) may have been >overestimated by 50 percent. Webster, who >received the CRU data, published studies linking >changes in hurricane patterns to warming (while others have found otherwise). > Enter the dog that ate global warming. > > Roger Pielke Jr., an esteemed professor >of environmental studies at the University of >Colorado, then requested the raw data from Jones. Jones responded: > Since the 1980s, we have merged the data >we have received into existing series or begun >new ones, so it is impossible to say if all >stations within a particular country or if all of >an individual record should be freely available. >Data storage availability in the 1980s meant that >we were not able to keep the multiple sources for >some sites, only the station series after >adjustment for homogeneity issues. We, therefore, >do not hold the original raw data but only the >value-added (i.e., quality controlled and homogenized) data. > The statement about \"data storage\" is >balderdash. They got the records from somewhere. >The files went onto a computer. All of the >original data could easily fit on the 9-inch tape >drives common in the mid-1980s. I had all of the >world's surface barometric pressure data on one such tape in 1979. > If we are to believe Jones's note to the >younger Pielke, CRU adjusted the original data >and then lost or destroyed them over twenty years >ago. The letter to Warwick Hughes may have been >an outright lie. After all, Peter Webster >received some of the data this year. So the >question remains: What was destroyed or lost, >when was it destroyed or lost, and why? > > All of this is much more than an >academic spat. It now appears likely that the >U.S. Senate will drop cap-and-trade climate >legislation from its docket this fall - whereupon >the Obama Environmental Protection Agency is >going to step in and issue regulations on >carbon-dioxide emissions. Unlike a law, which >can't be challenged on a scientific basis, a >regulation can. If there are no data, there's no >science. U.S. taxpayers deserve to know the >answer to the question posed above. (Patrick J. >Michaels is a senior fellow in environmental >studies at the Cato Institute and author of >Climate of Extremes: Global Warming Science They Don't Want You to Know.) \" > > > > > >***************************************************************************************** > To view the terms under which this email >is distributed, please go to > > > >***************************************************************************************** > > >Prof. Phil Jones >Climatic Research Unit Telephone +44 (0) 1603 592090 >School of Environmental Sciences Fax +44 (0) 1603 507784 >University of East Anglia >Norwich Email p.jones@uea.ac.uk >NR4 7TJ >UK >---------------------------------------------------------------------------- > > >***************************************************************************************** >To view the terms under which this email is >distributed, please go to  >***************************************************************************************** Prof. Phil Jones Climatic Research Unit Telephone +44 (0) 1603 592090 School of Environmental Sciences Fax +44 (0) 1603 507784 University of East Anglia Norwich Email p.jones@uea.ac.uk NR4 7TJ UK ---------------------------------------------------------------------------- ***************************************************************************************** To view the terms under which this email is distributed, please go to  *****************************************************************************************"
+    },
+    {
+     "id": "difraud:phishing:train:3336",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Let me know if you think your markets would want to move up if the US advances one week. Ok to reach out to the key territories in confidenceStevenBegin forwarded message:From: \"Clark, Nigel\" Date: August 7, 2014 at 9:48:24 PM PDTTo: \"Leon, George\" , \"ODell, Steven\" Subject: Re: Fwd: Hotel T 2 and Latin America George,I defer to Steven regarding the international dates.Thanks,Nigel From: Leon, George To: Clark, Nigel Sent: Thu Aug 07 18:56:16 2014Subject: Fwd: Hotel T 2 and Latin America Thanks for today....I hope you found the discussion useful. Meanwhile, can I get a \"gut\" check on an international date change for HotelT2?I was surprised to hear that maybe hotelT2 may go a week earlier in the US. Would that effect you and your international dates? Do you think our international offices would go earlier too if the US does it?Currently we are trying to get LATAM McD's to do hotel t2. They were hoping we would instead move it to Oct1st to align windows but don't think that is going to happen. Just a \"gut\" reaction..what do you think? Sent from my iPhoneBegin forwarded message:From: \"Toubassy, Ziad\" Date: August 7, 2014 at 6:46:48 PM PDTTo: \"Leon, George\" Cc: \"Robino, Mary Goss\" Subject: Re: Hotel T 2 and Latin AmericaWe had agreed not to go there but I am happy to ask. Sent from my iPhoneOn Aug 7, 2014, at 6:41 PM, \"Leon, George\" wrote:Finally, you are sure we won't move to Oct 1st? Sent from my iPhoneOn Aug 7, 2014, at 6:36 PM, \"Toubassy, Ziad\" wrote:Hi G-Please see below note from HAVI regarding Hotel T2 in Latin America. Thanks,ZiadSent from my iPhoneBegin forwarded message:From: \"VanBuren, Julie\" Date: August 7, 2014 at 9:05:57 AM PDTTo: \"Toubassy, Ziad\" Cc: \"Quig, Deborah\" Subject: Re: Hotel T 2 and Latin AmericaHi Ziad -Just an update on Latin.They currently have the Hotel T2 HM breaking on Oct 8, 2015. They have investigated some options where they can potentially make some switches and break on Oct 1, 2015. Keeping in mind their long lead times, they are currently investigating if there are any costs associated with the move to Oct 1 (due to the movement of the program prior to this window). I know we spoke about this date on the phone; can you confirm that Sony is good moving forward with this scenario knowing that the film releases on Sept 24 in most markets. On Aug 5, 2014, at 11:27 AM, \"Toubassy, Ziad\" wrote:Any updates on Hotel T 2? Would like to put this to bed soon. Thanks!ZSent from my iPhone______________________________________________________________________This e-mail and any accompanying documents or files contain information that is the property of HAVI Global Solutions, that is intended solely for those to whom this e-mail is addressed (i.e., those identified in the \"To\" and \"Cc\" boxes), and that is confidential, proprietary, and/or privileged. If you are not an intended recipient of this e-mail, you are hereby notified that any viewing, use, disclosure, forwarding, copying, or distribution of any of this information is strictly prohibited and may be subject to legal sanctions. If you have received this e-mail in error, please notify the sender immediately of any unintended recipients, and delete the e-mail, all attachments, and all copies of both from your system.While we have taken reasonable precautions to ensure that any attachments to this e-mail have been swept for viruses, we cannot accept liability for any damage sustained as a result of software viruses.______________________________________________________________________ ----boundary-LibPST-iamunique-559617502_-_---"
+    },
+    {
+     "id": "difraud:sms:train:16768",
+     "label": 1,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "As a valued customer, I am pleased to advise you that following recent review of your Mobile No. you are awarded with a Rs.7,00,000 Bonus Prize, call 8927307655"
+    },
+    {
+     "id": "difraud:sms:train:17153",
+     "label": 1,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Great News! Call FREEFONE 08006344447 to claim your guaranteed \u00a31000 CASH or \u00a32000 gift. Speak to a live operator NOW!"
+    }
+   ],
+   "val": [
+    {
+     "id": "difraud:sms:validation:1923",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Hi, wlcome back, did wonder if you got eaten by a lion or something, nothing much"
+    },
+    {
+     "id": "difraud:phishing:validation:926",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Spam detection software, running on the system \"alfa.gntech.pl\", has identified this incoming email as possible spam. The original message has been attached to this so you can view it (if it isn't spam) or label similar future email. If you have any questions, see The administrator of that system for details. Content preview: Dear customer, Regions is constantly working to increase security for all Regions OnLine users. To ensure the integrity of our online payment system, we periodically review accounts. Your Regions OnLine account was placed on Identity Verification Status. Accounts are placed on Identity Verification Status when a certain time has elapsed since a Scotia OnLine customer hasn't updated his account information. Accounts that are verified continue to receive payments, but they are limited in their ability to send or withdraw funds. If a Identity Verification Status lasts for more than 7 working days, the Regions OnLine account will be locked. [...] Content analysis details: (25.1 points, 6.5 required) pts rule name description ---- ---------------------- -------------------------------------------------- 3.5 BAYES_99 BODY: Bayes spam probability is 99 to 100% [score: 1.0000] 2.4 TVD_PH_BODY_ACCOUNTS_PRE BODY: TVD_PH_BODY_ACCOUNTS_PRE 0.0 FSL_HELO_NON_FQDN_1 FSL_HELO_NON_FQDN_1 0.6 FSL_XM_419 Old OE version in X-Mailer only seen in 419 spam 0.0 NSL_RCVD_FROM_USER Received from User 1.0 MISSING_HEADERS Missing To: header 0.0 T_OBFU_HTML_ATTACH BODY: HTML attachment with non-text MIME type 0.2 FSL_UA FSL_UA 0.5 MISSING_MID Missing Message-Id: header 1.6 REPLYTO_WITHOUT_TO_CC REPLYTO_WITHOUT_TO_CC 1.3 FROM_MISSP_MSFT From misspaced + supposed Microsoft tool 2.6 FROM_MISSP_NO_TO From misspaced, To missing 1.3 OBFU_ATTACH_MISSP Obfuscated attachment type and misspaced From 0.0 FROM_MISSP_DKIM From misspaced, DKIM dependable 0.0 HELO_NO_DOMAIN Relay reports its domain incorrectly 0.9 FROM_MISSP_USER From misspaced, from \"User\" 0.0 FROM_MISSP_REPLYTO From misspaced, has Reply-To 1.3 TO_NO_BRKTS_FROM_MSSP Multiple formatting errors 2.5 FROM_MISSP_EH_MATCH From misspaced, matches envelope 1.0 TO_NO_BRKTS_MSFT To: misformatted and supposed Microsoft tool 1.9 FORGED_MUA_OUTLOOK Forged mail pretending to be from MS Outlook 2.5 DOS_OE_TO_MX Delivered direct to MX with OE headers The original message was not completely plain text, and may be unsafe to open with some email clients; in particular, it may contain a virus, or confirm that your address can receive spam. If you wish to view it, it may be safer to save it to a file and open it with an editor. Dear customer, Regions is constantly working to increase security for all Regions OnLine users. To ensure the integrity of our online payment system, we periodically review accounts. Your Regions OnLine account was placed on Identity Verification Status. Accounts are placed on Identity Verification Status when a certain time has elapsed since a Scotia OnLine customer hasn't updated his account information. Accounts that are verified continue to receive payments, but they are limited in their ability to send or withdraw funds. If a Identity Verification Status lasts for more than 7 working days, the Regions OnLine account will be locked. To lift up this restriction, you need to confirm your identity by using your personal login form attached to this email. Thank you, Member FDIC \u00a9 2011 Regions Financial Corporation - Strength, Integrity, Service"
+    },
+    {
+     "id": "difraud:sms:validation:2051",
+     "label": 1,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Play CricEx LIVE during India vs. Netherlands match - WIN iPad, Blackberry & Team India Jerseys at the end of the match. Logon to http://m.ibibo.com/c/10"
+    },
+    {
+     "id": "difraud:phishing:validation:684",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Dear user@example.com, It has come to our attention that your PayPal\u00ae account information needs to be updated as part of our continuing commitment to protect your account and to reduce the instance of fraud on our website. If you could please take 5-10 minutes out of your online experience and update your personal records you will not run into any future problems with the online service. However, failure to update your records will result in account suspension. Please update your records on or before March 20, 2007. Once you have updated your account records, your PayPal\u00ae session will not be interrupted and will continue as normal. To update your PayPal\u00ae records click on the following link: Thank You. PayPal\u00ae UPDATE TEAM   Accounts Management As outlined in our User Agreement, PayPal\u00ae will periodically send you information about site changes and enhancements. Visit our Privacy Policy and User Agreement if you have any questions."
+    },
+    {
+     "id": "difraud:sms:validation:1714",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "K..i deleted my contact that why?"
+    },
+    {
+     "id": "difraud:sms:validation:2086",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "1) Go to write msg 2) Put on Dictionary mode 3)Cover the screen with hand, 4)Press <#> . 5)Gently remove Ur hand.. Its interesting..:)"
+    },
+    {
+     "id": "difraud:phishing:validation:216",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Dear Webmail User, The Webmail Program that periodically checks the size of your e-mail space is sending you this information. The program runs weekly to ensure your inbox does not grow too large, thus preventing you from receiving or sending new e-mail. As this message is being sent, you have 18 megabytes (MB) or more stored in your inbox. To help us reset your space in our database, please enter your current user name (_________________) password (_______________) You will receive a periodic alert if your inbox size is between 18 and 20 MB. If your inbox size is 20 MB, a program on your Webmail will move your oldest e-mails to a folder in your home directory to ensure you can continue receiving incoming e-mail. You will be notified this has taken place. If your inbox grows to 25 MB, you will be unable to receive new e-mail and it will be returned to sender. All this is programmed to ensure your e-mail continues to function well. Thank you for your cooperation and understanding. Information Technology Services Apologizes for any inconvenience caused by this required work. IT Service Desk."
+    },
+    {
+     "id": "difraud:phishing:validation:1335",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "guys, I see that Science has already gone online w/ the new issue, so we put up the RC post. By now, you've probably read that nasty McIntyre thing. Apparently, he violated the embargo on his website (I don't go there personally, but so I'm informed). Anyway, I wanted you guys to know that you're free to use RC in any way you think would be helpful. Gavin and I are going to be careful about what comments we screen through, and we'll be very careful to answer any questions that come up to any extent we can. On the other hand, you might want to visit the thread and post replies yourself. We can hold comments up in the queue and contact you about whether or not you think they should be screened through or not, and if so, any comments you'd like us to include. You're also welcome to do a followup guest post, etc. think of RC as a resource that is at your disposal to combat any disinformation put forward by the McIntyres of the world. Just let us know. We'll use our best discretion to make sure the skeptics dont'get to use the RC comments as a megaphone... mike -- Michael E. Mann Associate Professor Director, Earth System Science Center (ESSC) Department of Meteorology Phone: (814) 863-4075 503 Walker Building FAX: (814) 865-3663 The Pennsylvania State University email: mann@psu.edu University Park, PA 16802-5013"
+    },
+    {
+     "id": "difraud:phishing:validation:1156",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "How do I go about joining? Is there anything in California or will I be just a paper member? Sincerest regards, Brandon David You can call me at 714-408-0763 if need be."
+    },
+    {
+     "id": "difraud:sms:validation:1984",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Hi babe its me thanks for coming even though it didnt go that well!i just wanted my bed! Hope to see you soon love and kisses xxx"
+    },
+    {
+     "id": "difraud:phishing:validation:624",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Dear North Fork Bank customer, North Fork Client Service Team requests you to complete the Customer Confirmation Form (CCF). This procedure is obligatory for all business and corporate clients of North Fork Bank. Please click hyperlink below to access Customer Confirmation Form (CCF). Thank you for choosing North Fork Bank for your banking needs. ! Please do not respond to this email. This mail generated by an automated service. ."
+    },
+    {
+     "id": "difraud:phishing:validation:180",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Gaggle Part 1 , Part 2 From: \"Bennett, Eric\" > Date: Monday, April 25, 2016 at 11:49 AM To: Comm_D > Subject: RE: Video Request: Cruz in Borden, IN Even if he dresses like Hillary Clinton, Donald still can't use the bathroom with little girls.<--- he's used this line a couple of times. It's coupled with his criticism of Trump's stance on the NC anti-LGBT bill Donald Trump is not shy about telling people how big, strong and tough he is. If he's so tough, he needs to stop hiding in Trump towers and answer the questions that voters have. -- This election will come down to jobs, freedom and security. Cruz: lift the boot of the necks of small business. Cruz: If I am elected president, we will repeal every word of Obamacare. We will pass health insurance that's personal, portable and affordable. We will pass a simple flat tax so that every American can fill out our taxes on a postcard. After we do that, we should abolish the IRS. Cruz: we're going to rein in the EPA, federal agencies that have descended like locusts killing jobs all across the country. We're going stop amnesty, secure the border. We're going to end sanctuary cities, welfare benefits for those here illegally. Goes on to say that will bring back manufacturing jobs from China and Mexico. We're going to see manufacturing jobs coming back Next important thing at stake is freedom. Says two branches hang in the balance in this election. Goes on to talk about different rights at stake if another liberal Supreme Court justice is appointed. Guns rights, religious liberty and sovereignty. Hits Trump for suggesting he would compromise religious liberty and second amendment rights to keep and bear arms. Adds that he's been supporting left wing Democratic politicians for 40 years. Cruz: I give you my solemn commitment that every justice I appoint will be a principled constitutionalist that will protect the Bill of Rights. I will not compromise your religious liberty or right to keep and bear arms. Cruz hits Trump for saying he would be neutral between Israel and the Palestinians. Adds that he will stand unapologetically with Israel. Talks about how readiness and morale in the military has plummeted. Goes on to talk about how he will rebuild the military by repealing Obamacare, adopting a flat tax and stopping amnesty. Cruz: no longer will our military be governed by political correctness. Criticizes President Obama for not saying radical Islamic terrorism. Cruz: We will defeat radical Islamic terrorism. To the jihadist, your day of reckoning is coming. To ISIS: we're not coming to negotiate with you or read you your rights; we're coming to kill you. Speaks out against the rules of engagement that he says is tying the hands of our military men and women. Cruz: If military force is needed we should use overwhelming force, kill the enemy and get the heck out. We started with 17 candidates, young dynamic candidates. Democratic field consist of a wild-eyed socialist with views that are dangerous for America and the world and Bernie Sanders. Cruz: We're seeing Republicans coming together and uniting behind this campaign. 60-75% of Republicans recognize that nominating Donald Trump would be a train wreck. Touts the fact that 5 of 17 presidential candidates have endorsed his campaign. Hits Trump for not wanting to debate. Closes by asking for support From: Bennett, Eric Sent: Monday, April 25, 2016 11:18 AM To: Comm_D Subject: RE: Video Request: Cruz in Borden, IN Gaggle Hits Trump for not wanting to debate and not having solutions to the issues. Cruz: we're all in on Indiana. Indiana is a crossroad. It's big news that John Kasich has decided to pull out of Indiana, giving us the opportunity to go head-to-head with Trump. We made the decision about allocating resources. We're at a fork in the road. If Trump is the nominee, Hillary wins by double digits. We lose the Senate and the Supreme Court. Trump losing would also cost seats in the state of Indiana. If Donald Trump is the nominee, Hillary wins and she will bankrupt the coal industry. Cruz: we had both conversations and both campaigns agreed. We're focused on Indiana and Kasich is focused elsewhere. On whether it's desperation, Cruz says he doesn't doubt that Donald will scream, yell and curse. People got excited because Trump won his home state. Touts his victories in previous contests. On whether it's a hail mary, Cruz says it's abundantly clear that we're headed to a contested convention. Calls Trump a minority and fringe candidate. Adds that Republicans are uniting behind his campaign. Cruz: we need a president in the spirit of Mitch Daniels and Mike Pence. Cruz: From day one, I've been an outsider. The voters can ask who has stood up and led the fight against the Washington cartel. Hits Trump for funding the gang of eight while he was fighting against it. On whether he's colluding with Kasich, Cruz says Trump is a sore loser. Says his response is to attack the voters. Notes how Trump would rather hide in Trump towers and stay in the NE states that tend to be more liberal. The entire Trump campaign is run by the Washington lobbyist. Again hits Trump for not showing up to debate. \"This is a fraud\" Cruz says when he describes Trump openly stating that he's not going to do what he says he's going to do. Notes how it would be a disaster to nominate Donald Trump. Highlights Trump's comment of wanting to punish women for having an abortion. From: Bennett, Eric Sent: Monday, April 25, 2016 10:30 AM To: Research_D Subject: RE: Video Request: Cruz in Borden, IN Here for now. ABC stream may pop up From: Bennett, Eric Sent: Monday, April 25, 2016 10:02 AM To: Research_D Subject: Video Request: Cruz in Borden, IN 10:30 a.m. - Borden, IN Rally with Ted Cruz Huber's Plantation Hall 19816 Huber Road Borden, IN 47106"
+    },
+    {
+     "id": "difraud:phishing:validation:637",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "I confess \u2014 it was mine\u2026. By the way guys, my wife is in for a little shoulder surgery on Monday morning, so I'll be around by working from the hospital and may be tied up from time to time. Just FYI. Eric On Mar 1, 2015, at 10:26 PM, David Vincenzetti < d.vincenzetti@hackingteam.com > wrote: This is your touch, Eric, right? :-) Or Daniele's? David --  David Vincenzetti  CEO Hacking Team Milan Singapore Washington DC www.hackingteam.com email: d.vincenzetti@hackingteam.com   mobile: +39 3494403823  phone: +39 0229060603  Begin forwarded message: Date: March 1, 2015 at 11:23:27 PM GMT+1 From: IFTTT Action < action@ifttt.com > To: < twitter@hackingteam.com > Subject: TWITTER: #Lawenforcement facing challenge tracking known wolves. RCS software from #hackingteam designed to help. #Lawenforcement   facing challenge tracking known wolves. RCS software from   #hackingteam   designed to help.   \u2014 HackingTeam (@hackingteam)   March 1, 2015 via Twitter   March 01, 2015 at 11:22PM Put the internet to work for you. Delete or edit this Recipe Recommended for you --"
+    },
+    {
+     "id": "difraud:phishing:validation:646",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "The tech side of homeland defense Search News.com All CNET The Web Live tech help NOW! April's tech award 1 million open jobs News.com: Top CIOs ZDNet: PeopleSoft July 10, 2002 The tech side of homeland defense Studios sue defunct $1 movie site $215 million later, start-up Pluris shuts down Apple to expand iMac LCD display NextCard cuts off credit card customers Tapping China's brainpower Vision Series Read News.com's exclusive interviews of 10 top CIOs. Vision Series home The tech side of homeland defense Computer security is becoming an increasingly critical part of President Bush's proposal for a Department of Homeland Security, as politicians fret about tech-savvy terrorists--and insist that any new agency must shield the United States from electronic attacks. Meanwhile, the administration says that it's open to the idea of a chief privacy officer for the agency. July 10, 2002, 9:45 AM PT | Read Full Story Studios sue defunct $1 movie site The movie studio's trade association filed suit Tuesday against Film88.com, a would-be Internet video Web site that has allegedly popped up in several incarnations around the world. Calling the site a \"piratical, virtual 'video-on-demand' business,\" the Motion Picture Association of America (MPAA) and its member studios sued the company and an individual allegedly associated with it in a California federal court. July 10, 2002, 12:00 PM PT | Read Full Story $215 million later, start-up Pluris shuts down Networking start-up Pluris will release a statement Wednesday announcing it has closed its doors due to a lack of funding and ongoing woes in the market it serves, according to a spokeswoman familiar with the company's plans. Pluris, a once promising company, burned through $215 million over the past few years as it attempted to build a high-end router that was intended to outclass similar products from competitors such as Juniper Networks and Cisco Systems. July 10, 2002, 12:30 PM PT | Read Full Story Apple to expand iMac LCD display Apple Computer plans to serve up a new iMac model with a larger flat-panel display during next week's Macworld Expo trade show, according to sources. The upgrade to a 17-inch liquid crystal display (LCD) comes as sales have all but stalled on existing 15-inch flat-panel iMacs. Apple unveiled the original flat-panel iMac, which suspends the monitor from a pivoting arm attached to a hemispherical base, during January's Macworld Expo in San Francisco. July 9, 2002, 3:50 PM PT | Read Full Story NextCard cuts off credit card customers Federal regulators on Wednesday deactivated hundreds of thousands of credit cards belonging to former customers of NextCard. The Federal Deposit Insurance Corporation (FDIC), which had been trying unsuccessfully to sell the 800,000 accounts since taking them over in February, shut them down after they failed certain performance measures over the past three months, said David Barr, an FDIC spokesman. Although NextCard customers will no longer be able to use their cards to make purchase or cash withdrawals, they will continue to be responsible for their outstanding balances. July 10, 2002, 12:25 PM PT | Read Full Story Tapping China's brainpower The country's engineers are ambitious--and finding open arms at U.S. companies. July 10, 2002, 4:00 AM PT | Read Full Story From our partners: The WorldCom hearing's target: voters Business Week November-nervous lawmakers hogged the stage in a show of outrage and concern, while fact-finding barely made a cameo. July 10, 2002 | Read Full Story Can Bush walk his talk? Business Week He said much that was right in his Wall Street speech. But doubts swirl about his follow-through--and his own business dealings. July 10, 2002 | Read Full Story Also from CNET: Real-time stock quotes from CNET News.com Investor.30-day free trial! Digicams for summer shutterbugsGoing on vacation, or just headed to the beach? Indulge your summer snapshot habit with one of our picks. - 5-megapixel shoot-out - Leica Digilux 1: street shooter\"s digicam Most popular products Digital cameras 1. Canon PowerShot G2 2. Canon PowerShot S40 3. Canon PowerShot S30 4. Canon PowerShot A40 5. Nikon Coolpix 995 See all most popular cameras Tech hurdles ahead for e911 Correspondent Melissa Francis looks at the technology hurdles facing wireless carriers in launching the second phase of the e911 initiative by October. Watch Video Enterprise India's Infosys tops forecast but is wary Liberty Alliance to unveil software spec FBI picks new CIO E-Business Stocks slump on accounting jitters eBay glitch charges sellers double Bush speech leaves Wall Street doubting Communications WorldCom scrutiny goes federal Comcast shareholders bless AT&T deal U.S. Attorney investigates Qwest Media Banks bail out Vivendi with loans Bush security plan may get privacy nod Gnutella pioneer Gene Kan dies Personal Technology Verizon dials in for downtown details Taiwan's Acer sees lax tech rebound Chipmaker packs Wi-Fi into handhelds The e-mail address for your subscription is qqqqqqqqqq-cnet-newsletters@spamassassin.taint.org Unsubscribe | Manage My Subscriptions | FAQ | AdvertisePlease send any questions, comments, or concerns to dispatchfeedback@news.com. Price comparisons | Product reviews | Tech news | Downloads | All CNET services Copyright 2002 CNET Networks, Inc. All rights reserved."
+    },
+    {
+     "id": "difraud:phishing:validation:388",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Holy god these quotes.... From: Kauffman, Nathan Sent: Friday, May 06, 2016 12:26 PM To: Comm_D Subject: WaPo: Trump will soon be getting briefings from U.S. spy agencies. It might not go well. That headline. (flagging the Clinton mention as well) Where should the U.S. intelligence community's first PowerPoint presentation for Trump begin? \"It beggars the imagination,\" said former CIA director Michael V. Hayden, who was among those who briefed President Obama after the 2008 election. \"Given that [Trump's] public persona seems to reflect a lack of understanding or care about global issues, how do you arrange these presentations to learn what are the true depths of his understanding?\" Trump will soon be getting briefings from U.S. spy agencies. It might not go well. By Greg Miller May 5 at 4:04 PM Presumptive Republican presidential nominee Donald Trump told my colleague Robert Costa that he is eager to start meeting with U.S. intelligence officials for classified briefings on the nation's secrets. The feeling may not be mutual. The outlandish GOP candidate is not known for discretion or nuanced understanding of global security issues, let alone awareness of the widespread revulsion among U.S. intelligence officials over some of Trump's positions - including his expressed admiration for Russian President Vladimir Putin and pledge to resume torturing terrorism suspects. Where should the U.S. intelligence community's first PowerPoint presentation for Trump begin? \"It beggars the imagination,\" said former CIA director Michael V. Hayden, who was among those who briefed President Obama after the 2008 election. \"Given that [Trump's] public persona seems to reflect a lack of understanding or care about global issues, how do you arrange these presentations to learn what are the true depths of his understanding?\" Director of National Intelligence James R. Clapper Jr. said last week that U.S. spy agencies have already begun planning briefings for Trump and his presumed Democratic opponent, Hillary Clinton, although neither is expected to receive an initial briefing before party conventions conclude in July. In response to a question from the Daily Beast , Clapper alluded to concern for the handling of any secrets shared. The process is designed \"to ensure that everybody gets the same information and that we do comply with the needs to protect sources and methods.\" Clinton's ability to protect sensitive information has also come under sharp criticism, after the disclosure that she relied on a private e-mail server to communicate with subordinates while serving as secretary of state. But she has likely participated in thousands of classified briefings - unlike Trump who has never been privy to the government's most closely guarded secrets. \"This is a person who doesn't seem to have much of a filter,\" said Aki Peritz, a former CIA analyst who contributed to the President's Daily Brief (PDB) - the digest delivered each morning to the Oval Office. \"The scary part is that nobody knows who he really is. Is he this blowhard demagogue we see on TV or is he really a sophisticated consumer of information that will keep this information close to his chest?\" Either way, Director of National Intelligence and CIA analysts may have little leeway in what they present. The decision on how much to share and when are traditionally made by the sitting president. \"The candidates get the same information - no favoritism,\" said David Priess, a former CIA briefer and author of \"The President's Book of Secrets ,\" a history of the PDB. \"It's not that the briefer can freelance.\" Pre-election briefings tend to be overviews of spy agency assessments of major topics such as the civil war in Syria. That changes after Election Day, however, when separate teams are sent in advance to the candidates' headquarters. The winner is given a deeper briefing on more highly classified material, including CIA operations overseas. The other team heads back to headquarters without briefing the losing candidate. Analysts selected for such assignments tend to be among the most polished and experienced in the intelligence community. \"They are going to be very professional,\" Peritz said, but Trump poses unique complications. \"He has all kinds of relationships with Chinese investors and Russian investors. He's spoken very highly of our adversaries. And he's talked about using torture and waterboarding and attacking people's families. All these things are going through the analysts' minds.\" -- Nathan Kauffman DNC Research Associate 574-849-4726"
+    },
+    {
+     "id": "difraud:phishing:validation:492",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Google Delayed notification. View notifications Sincerely Google service \u00a9 Google Reminder."
+    },
+    {
+     "id": "difraud:phishing:validation:417",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Clinton: 'No way' I won't be Democratic nominee POLITICO By NICK GASS 05/19/16 02:17 PM EDT Hillary Clinton on Thursday said there is \"no way\" that she will not be the Democratic presidential nominee in 2016, and that Bernie Sanders would do well to unify behind her as the party's standard-bearer against Donald Trump \"I will be the nominee for my party, Chris,\" the former secretary of state told CNN's Chris Cuomo in an interview from Park Ridge, Illinois. \"That is already done, in effect. There's no way that I won't be.\" As for Bernie Sanders, Clinton said \"he has to do his part to unify.\" \"He said the other day that he'll do everything possible to defeat Donald Trump. He said he'd work seven days a week. I take him at his word,\" Clinton said. \"I think the threat that Donald Trump poses is so dramatic to our country, to our democracy and our economy that I certainly expect Sen. Sanders to do what he said he would.\" Clinton dodged a question from Cuomo on whether she would choose Sanders as her running mate. \"What brings us together is Donald Trump. I think that's what brings us together,\" she said, after remarking that would be a discussion for later. Assessing her chances against Trump, Clinton said the party would unify. \"That doesn't mean we won't have some vigorous discussion and debate about issues, about the platform, about all of the process of a convention. I welcome that. I think that's healthy. I think bringing people into the party giving them a voice at the end is going to help us in the fall. I think as I said I will certainly do my part and more to reach out and bring in Sen. Sanders' supporters and I have every reason to expect he'll do the same,\" she said. \"I think we'll have a great convention in Philadelphia and then we'll go out and carry on the campaign against Donald Trump,\" Clinton continued. \"And the Republicans. And I really believe that we're going to have a strong, compelling case to make about the choice that the American people will be facing. And I feel, you know, very optimistic about how the election will come out and I also feel optimistic about the country.\""
+    },
+    {
+     "id": "difraud:sms:validation:1977",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Howz that persons story..have u read that?"
+    },
+    {
+     "id": "difraud:phishing:validation:1425",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Watch here -----Original Message----- From: Jefferson, Deshundra Sent: Tuesday, April 26, 2016 8:50 PM To: Comm_D Subject: Video Request: Fox Business Corey Lewandowski is on Sent from my iPhone"
+    },
+    {
+     "id": "difraud:phishing:validation:1296",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "\"Get the hell off my land! copenhagen convert \"\"How many times, God damn it?Some three years ago he had eaten his favorite polo pony after it had broken two legs and needed to be destroyed. \"I don't give a fuck,\ufffdhe said, and this was almost the truth. Annie smiled. Boom. \"He said nothing. Although Paul had no way of knowing exactly what it was, he was sure that Annie had an adjective for it. He would walk with a limp for the rest of his life the doctors told him, but he would walk, and eventually he would walk without pain. compress"
+    },
+    {
+     "id": "difraud:phishing:validation:594",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "I would like you to coordinate the answer to Sharron. I believe you have the latest information on the session. For Sharron: We will get back a list of all who will attend our 4 hour session, some may not be there for the entire time. -----Original Message----- From: Westbrook, Sharron Sent: Wednesday, September 12, 2001 4:11 PM To: Adams, Jennifer; Beck, Sally; Blackwood, Connie; Bowen Jr., Raymond; Brown, Michael - COO London; Bryan, Jennifer; Burns, Jennifer; Campos, Kathy; Castleman, Kent; Chapman, Kay; Colwell, Wes; Costello, Lisa; Cox, David; Daw, Nicki; Delainey, David; Dietrich, Janet; Dyson, Fernley; Fallon, Jim; Ferrari, Kerry; Fleming, Rosalee; Ford, Sue; Frevert, Mark; Hayslett, Rod; Hillis, Kimberly; Hinojosa, Esmeralda; Horton, Stanley; Hughes, James A.; Kitchen, Louise; Lavorato, John; Leff, Dan; Marshall, Lucy; Mcconnell, Mike; McMahon, Jeffrey; Phillips, Cathy; Pickering, Mark; Piper, Greg; Price, Brent A.; Rapacioli, Marisa; Reyes, Sonnia; Schiller, Marsha; Schoppe, Tammie; Scott, Nicole; Shankman, Jeffrey A.; Sherriff, John; Sommers, Jeffrey E.; Spiller, Tina; Stark, Cindy; Stubblefield, Wade; Valdez, Christina; Villanueva, Chantelle; Weldon, Kim; Whalley, Greg Subject: The following Budget Review Meetings have been set with Ken Lay, Greg Whalley and Mark Frevert. Please confirm your attendance and send a list of attendees for your respective meetings. Oct. 22 1:00 - 3:00 Enron North America Oct. 24 8:30 - 10:30 Enron Europe Oct. 24 10:30 - 12:30 Enron Global Markets/Industrial Markets Nov. 5 1:00 - 3:00 EBS/ Other Wholesale Nov. 5 3:00 - 5:00 Enron Energy Services Nov. 8 1:00 - 3:00 EGAS Nov. 8 3:00 - 5:00 ETS PGE All meetings are currently scheduled in 50M Dining North America John Lavorato Louise Kitchen Wes Colwell Europe (Kerry, does this meeting need to be a video conference?) John Sherriff Michael Brown Fernley Dyson Global Markets/Industrial Markets Mike McConnell Jeff Shankman Brent Price Jeff McMahon Ray Bowen Kent Castleman EBS & Other EWS Jim Fallon David Cox Wes Colwell Greg Piper Sally Beck Mark Pickering EES Dave Delainey Janet Dietrich Wade Stubblefield EGAS Stan Horton Jim Hughes Jeff Sommers ETS & PGE Stan Horton Rod Hayslett"
+    },
+    {
+     "id": "difraud:sms:validation:1902",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Apart from the one i told you about yesterday?"
+    },
+    {
+     "id": "difraud:phishing:validation:136",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Your password will expire in 12 days. To avoid losing any email, you should immediately click the link below to validate your mailbox and increase your quota. Click Here:  Failure to click this link and validate your quota may result in loss of important information in your mailbox/or cause limited access to it. thanks Help Desk"
+    },
+    {
+     "id": "difraud:phishing:validation:1024",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Your web account has exceeded its limit and currently running 99.7% of its Quota limit of 100%. Your account has been blocked to receive email properly until you upgrade your web account with the new i-Secure TKV4S Anti-virus/anti-spam 2013 version. Note: To update your web account, click on the link below and paste in your browser to request for upgrade and fill in the correct information. We sincerely apologize for any inconvenience this might cause you and we tend to serve you better. Thanks for your co-operation. Admin Update Team."
+    },
+    {
+     "id": "difraud:phishing:validation:334",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Your mailbox has exceeded the storage limit which is 20GB as set by your administrator,you are currently running on 20.9GB,you may not be able to send or receive new mail until you re-validate your mailbox.To re-validate your mailbox please click the link below:bestuser.cz.cc/secure/use/verifymail/form1.htmlThanksWestin ThomasSystem Administrator"
+    },
+    {
+     "id": "difraud:sms:validation:1845",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "CERI U REBEL! SWEET DREAMZ ME LITTLE BUDDY!! C YA 2MORO! WHO NEEDS BLOKES"
+    },
+    {
+     "id": "difraud:sms:validation:2092",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Aight, you close by or still down around alex's place?"
+    },
+    {
+     "id": "difraud:phishing:validation:564",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Dear valued PayPal\ufffd Customer, Due to recent fraudulent transactions, we have issued the following security requirements. It has come to our attention that 98% of all fraudulent transactions are caused by members using stolen credit cards to purchase or sell non existant items. Thus we require our members to add a Debit/Check card to their billing records as part of our continuing commitment to protect your account and to reduce the instance of fraud on our website. Your Debit/Check card will only be used to identify you. If you could please take 5-10 minutes out of your online experience and renew your records you will not run into any future problems with the PayPal\ufffd service. However, failure to confirm your records will result in your account suspension. We are requesting this information to verify and protect your identity. Federal regulations require all financial institutions to obtain, verify, and record identification from all persons opening new accounts or obtaining ongoing payment services. This is in order to prevent the use of the U.S. banking system in terrorist and other illegal activity. For these reasons, PayPal\ufffd will utilize services provided by various credit reporting agencies to verify the information you submit to us. Once you have updated your account records your pending PayPal\ufffd account transactions will not be interrupted and will continue as normal. To update your billing records please proceed to our secure webform by clicking here. Thank you for your time, PayPal\ufffd Billing Department. Please do not reply to this email. This mailbox is not monitored and you will not receive a response. For assistance, log in to your PayPal account and choose the Help link located in the top right corner of any PayPal page.To receive email notifications in plain text instead of HTML, update your preferences here.PayPal Email ID PP247"
+    },
+    {
+     "id": "difraud:sms:validation:1859",
+     "label": 1,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Dear Customer,U've been selected to stay in F1VE STAR hotels - FOR T0DAY'S DRAW! Holiday valued at INR 5,00,000.Dial 6200992462 to claim"
+    },
+    {
+     "id": "difraud:sms:validation:1791",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Which is weird because I know I had it at one point"
+    },
+    {
+     "id": "difraud:sms:validation:2012",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "I want <#> rs da:)do you have it?"
+    },
+    {
+     "id": "difraud:sms:validation:1899",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "We're on the opposite side from where we dropped you off"
+    },
+    {
+     "id": "difraud:sms:validation:1687",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "We'll you pay over like <#> yrs so its not too difficult"
+    },
+    {
+     "id": "difraud:phishing:validation:1360",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "CDale wrote: > > I was wondering if anyone knows of an alternative that allows > all the bells and whistles that yahoo has, such as reminders, > file storage, calendars, etc. SmartGroups, I think. -- #ken P-)} Ken Coar, Sanagendamgagwedweinini  Author, developer, opinionist  \"Millennium hand and shrimp!\""
+    },
+    {
+     "id": "difraud:sms:validation:1979",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Happy or sad , one thing about past is- \\Its no more\\\" GOOD MORNING :-):-).\""
+    },
+    {
+     "id": "difraud:phishing:validation:902",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Sorry this kept you awake...but I have also found it a rather alarming graph. First, a disclaimer/explanation. The graph patches together 3 things: Mann et al NH mean annual temps + 2 sigma standard error for AD1000-1980, + instrumental data for 1981-1998 + IPCC (\"do not quote, do not cite\" projections for GLOBAL temperature for the next 100 years, relative to 1998. The range of shading represents several models of projected emissions scenarios as input to GCMs, but the GCM mean global temperature output (as I understand it) was then reproduced by Sarah Raper's energy balance model, and it is those values that are plotted. Keith pointed this out to me; I need to go back & read the IPCC TAR to understand why they did that, but it makes no difference to the first order result....neither does it matter that the projection is global rather than NH....the important point is that the range of estimates far exceeds the range estimated by Mann et al in their reconstruction. Keith also said that the Hadley Center GCM runs are being archived at CRU, so it ought to be possible to get that data and simply compute the NH variability for the projected period & add that to the figure, but it will not add much real information. However, getting such data would allow us to extract (say) a summer regional series for the Arctic and to then plot it versus the Holocene melt record from Agassiz ice cap....or....well, you can see other possiblities. [......At this point Keith Alverson throws up his hands in despair at the ignorance of non-model amateurs...] But there are real questions to be asked of the paleo reconstruction. First, I should point out that we calibrated versus 1902-1980, then \"verified\" the approach using an independent data set for 1854-1901. The results were good, giving me confidence that if we had a comparable proxy data set for post-1980 (we don't!) our proxy-based reconstruction would capture that period well. Unfortunately, the proxy network we used has not been updated, and furthermore there are many/some/ tree ring sites where there has been a \"decoupling\" between the long-term relationship between climate and tree growth, so that things fall apart in recent decades....this makes it very difficult to demonstrate what I just claimed. We can only call on evidence from many other proxies for \"unprecedented\" states in recent years (e.g. glaciers, isotopes in tropical ice etc..). But there are (at least) two other problems -- Keith Briffa points out that the very strong trend in the 20th century calibration period accounts for much of the success of our calibration and makes it unlikely that we would be able be able to reconstruct such an extraordinary period as the 1990s with much success (I may be mis-quoting him somewhat, but that is the general thrust of his criticism). Indeed, in the verification period, the biggest \"miss\" was an apparently very warm year in the late 19th century that we did not get right at all. This makes criticisms of the \"antis\" difficult to respond to (they have not yet risen to this level of sophistication, but they are \"on the scent\"). Furthermore, it may be that Mann et al simply don't have the long-term trend right, due to underestimation of low frequency info. in the (very few) proxies that we used. We tried to demonstrate that this was not a problem of the tree ring data we used by re-running the reconstruction with & without tree rings, and indeed the two efforts were very similar -- but we could only do this back to about 1700. Whether we have the 1000 year trend right is far less certain (& one reason why I hedge my bets on whether there were any periods in Medieval times that might have been \"warm\", to the irritation of my co-authors!). So, possibly if you crank up the trend over 1000 years, you find that the envelope of uncertainty is comparable with at least some of the future scenarios, which of course begs the question as to what the likely forcing was 1000 years ago. (My money is firmly on an increase in solar irradiance, based on the 10-Be data..). Another issue is whether we have estimated the totality of uncertainty in the long-term data set used -- maybe the envelope is really much larger, due to inherent characteristics of the proxy data themselves....again this would cause the past and future envelopes to overlap. In Ch 7 we will try to discuss some of these issues, in the limited space available. Perhaps the best thing at this stage is to simply point out the inherent uncertainties and point the way towards how these uncertainties can be reduced. Malcolm & I are working with Mike Mann to do just that. I would welcome other thoughts and comments on any of this! Ray At 01:34 PM 7/10/00 +0200, you wrote: >Salut mes amis, > >I've lost sleep fussing about the figure coupling Mann et al. (or any >alternative climate-history time series) to the IPCC scenarios. It seems to >me to encapsulate the whole past-future philosophical dilemma that bugs me >on and off (Ray - don't stop reading just yet!), to provide potentially the >most powerful peg to hang much of PAGES future on, at least in the eyes of >funding agents, and, by the same token, to offer more hostages to fortune >for the politically motivated and malicious. It also links closely to the >concept of being inside or outside 'the envelope' - which begs all kinds of >notions of definition. Given what I see as its its prime importance, I >therefore feel the need to understand the whole thing better. I don't know >how to help move things forward and my ideas, if they have any effect at >all, will probably do the reverse. At least I might get more sleep having >unloaded them, so here goes...... > >The questions in my mind centre round the following issues. If I've got any >one of them wrong, what follows in each section can be disregarded or (more >kindly) set straight for my benefit. > >1. How can we justify bridging proxy-based reconstruction via the last bit >of instrumental time series to future model-based scenarios. > >2. How can the incompatibilities and logical inconsistencies inherent in >the past-future comparisons be reduced? > >3. More specifically, what forms of translation between what we know about >the past and the scenarios developed for the future deal adequately with >uncertainty and variability on either side of the 'contemporary hinge' in a >way that improves comparability across the hinge. > >4. Which, if any, scenarios place our future in or out of 'the envelope' >in terms of experienced climate as distinct from calculated forcing? This >idea of an envelope is an engaging concept, easy to state in a quick and >sexy way (therefore both attractive and dangerous); the future could leave >us hoisted by our own petard unless it is given a lot more thought. > >1. I am more or less assuming that this can already be addressed from data >available and calculations completed, by pointing to robust calibration >over the chosen time interval and perhaps looking separately at variability >pre 1970, if the last 3 decades really do seem to have distorted the >response signatures for whatever reasons. I imagine developing this line of >argument could feed into the 'detection' theme in significant ways. > >2 & 3. This is where life gets complicated. For the past we have biases, >error bars that combine sources of uncertainty, and temporal variability. >For the future we have no variability, simply a smooth, mean, monotonic >trend to a target 'equilibrium' date. Bandwidths of uncertainty reflect >model construction and behaviour. So we are comparing apples and oranges >when we make any statement about the significance of the past record for >the future on the basis of the graph. Are there ways of partially >overcoming this by developing different interactions between past data and >future models? > >My own thinking runs as follows: Take variability. Do we need to wait for >models to capture this before building it into future scenarios? This seems >unnecessary to me, especially since past variability will be the validation >target for the models. Is there really no way of building past variability >into the future projections? One approach would be to first smooth the >past record on the same time-span as the future scenarios. This would get >us to first base in terms of comparability, but a very dull and pretty >useless first base in and of itself. It would, however, allow all kinds of >calculations of inter-annual variability relative to a mean time line of >the 'right' length. This in turn could be used in several ways, for >example: > - build the total range of past variability into the uncertainty >bands of each future scenario. > - take the 30,50 or 100 year period (depending on the scenario for >comparison) during which > there was the greatest net variability, or the greatest net fall >in Temperature, or the > greatest net increase in T. and superimpose/add this data-based >variability on the mean > trends. > - take the n-greatest positive anomalies relative to the trend and >use them to define an upper > limit of natural variability to compare with the (to my mind) >more realistic future scenarios. > >These and cleverer variants I cannot begin to think up seem to me to hold >out the possibility of linking future projections of GHG forcing with what >we know about natrual variability in reasonably realistic ways and perhaps >even of redefining the 'past data-future scenario' relationship in ways >that benefit both the paleo-community and the quality of future >projections. > >4. I also think the above kinds of exercise might eventually lead us >towards a better definition of 'the envelope' and more confidence in >deciding what is outside and what is not. The same sort of approach can be >taken towards projections of P/E I imagine and, more particularly, at >regional rather than global or hemispheric level. > >Sorry if all this sounds stupid or obvious. I got afflicted with the 'need >to share' bug. > >Frank > > >____________________________________________ >Frank Oldfield > >Executive Director >PAGES IPO >Barenplatz 2 >CH-3011 Bern, Switzerland > >e-mail: frank.oldfield@pages.unibe.ch > >Phone: +41 31 312 3133; Fax: +41 31 312 3168 > > Raymond S. Bradley Professor and Head of Department Department of Geosciences University of Massachusetts Amherst, MA 01003-5820 Tel: 413-545-2120 Fax: 413-545-1200 Climate System Research Center: 413-545-0659 Climate System Research Center Web Site: mate/climate.html Paleoclimatology Book Web Site (1999): e/paleo/html"
+    },
+    {
+     "id": "difraud:phishing:validation:50",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "From: DNC Press > Reply-To: DNC Rapid Response > Date: Thursday, May 5, 2016 at 11:32 AM To: DNC Press > Subject: DNC Chair Statement Commemorating Cinco de Mayo For Immediate Release 5 de Mayo del 2016 DNC Chair Statement Commemorating Cinco de Mayo Washington, D.C \u2014 DNC Chair Debbie Wasserman Schultz released the following statement commemorating Cinco de Mayo: \"Cinco de Mayo commemorates the Battle of Puebla in 1862, when a ragtag band of Mexican fighters and workers held back the French Army despite being both out-manned and out-gunned. More than 150 years later, the celebration of Cinco de Mayo represents more than the spirit of resilience and determination that carried that day. Cinco de Mayo is a date that speaks to the intrinsic and close ties between the United States and Mexico. \"Cinco de Mayo celebrations were made popular in California, a reflection of the reality that Mexican-Americans have been a part of our history since before our nation's founding. From the Mexican-Americans who gave rise to great cities like Los Angeles and San Antonio, to those who enrich our country every single day in education, medicine, engineering, sports, agriculture, and in our military, their role in the American landscape has made our country stronger. What Republicans don't get, as they proved today by leaving out mentions of being a welcoming country in their Cinco de Mayo statement, is that Mexican-Americans are not only immigrants but rather a far larger share are Americans \u2013 some with families going back generations -- centuries -- within our borders. \"So as we celebrate a day that reminds us of our shared history, cultural and familial ties, the Democratic Party reaffirms our commitment to exemplifying the values that made America great, and to continuing to fight every single day to ensure our country remains inclusive, while expanding opportunities for all. We celebrate our diversity, and we're proud that our Party and our convention will reflect that. \"That Donald Trump became his Party's presumptive nominee on the eve of Cinco de Mayo is fitting, a reminder of just how wrong his divisive and hateful rhetoric has been since the very first day of his campaign. Today is a reminder that Dangerous Donald would threaten America's relationships with our closest allies, and make our communities less safe. Like the brave souls that day in Puebla a century and a half ago, we must show the spirit and determination every single day between now and November 8th to defeat Trump and his Republican Party in November, and ensure our country continues to live up to our history and our values.\" ###"
+    },
+    {
+     "id": "difraud:phishing:validation:530",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Dear business customer of Citibank: Citibank is committed to safeguarding customer information and combating fraud. We have implemented industry leading security initiatives, and our online banking services are protected by the strongest encryption methods and security protocols available. We continue to develop new solutions to provide our online banking services and their customers with confidence and security. The added security measures require all CitiBusiness Online customers to complete on a regular basis CitiBusiness Form.Please use the hyperlink below to access CitiBusiness Form: Thank you for banking with us! Citibank Customer Support ------------------ create:"
+    },
+    {
+     "id": "difraud:phishing:validation:987",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Grammys: Song of the year named Los Angeles Times Entertainment Breaking News Grammys: Song of the year named Los Angeles Times | January 26, 2014 | 7:41 PM \"Royals,\" Lorde's deadpan indictment of pop-star consumption run amok, was named song of the year Sunday at the 56th Grammy Awards. Complete coverage at latimes.com/envelope. ADVERTISEMENT"
+    },
+    {
+     "id": "difraud:phishing:validation:853",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Gov McAuliffe is coming up Sent from my iPhone"
+    }
+   ],
+   "test: difraud_test": [
+    {
+     "id": "difraud:sms:test:2149",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Hey i will be late... i'm at amk. Need to drink tea or coffee"
+    },
+    {
+     "id": "difraud:sms:test:1541",
+     "label": 1,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "URGENT! We are trying to contact you. Last weekends draw shows that you have won a \u00a3900 prize GUARANTEED. Call 09061701851. Claim code K61. Valid 12hours only"
+    },
+    {
+     "id": "difraud:sms:test:2024",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Usually the body takes care of it buy making sure it doesnt progress. Can we pls continue this talk on saturday."
+    },
+    {
+     "id": "difraud:phishing:test:1078",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "lay flog, me zing sell, net sick burr macepay rape reed cusp avow dopdoe bun stub serewilt hum beadbog foal bail pan foil tarI've sealshow fairmullturd yarearc gluetouchon pick airy zing prey el jean pink domeg- shoot bay fludatehey iris file Slav funk chindrypage if whopnod dillcoupbony bunem- Ursa wiretidy clap guff Nazi gabymum windup game amid middle mew tote put linkfore up sigh yank takitcrew emu pall boo jig hope reek rare pecksate cod tour malm plan tatzal bob seam hart watchit sort tabu bail boutholt tell bent crabby fir touch tell murk zombi zanythus in, damp tusk bay, ajog wad yule Nickween sty ease bet cape pumpfled amid oof jobpeak dixy mullflam fit road yelk hard bondowl d'yemill soppiprot atmaim dolthot barm ware lug od aft today less smutpalm moan davy weldfareupas ague boo wax mole farecarupon of ryegoal flipflopcalxcoca alumdavy bosh dapwary fast slew cram lakeput bay dock bad he oh Mars wake prigread glut saga pet leaplurk purl mean mole ail need out mead camebig vet how is it thin typemop say meg yaws sidy whip pal rely mudblur moly just bun carp butt down blow czar thatover awash, game fell lode, sulk Lapp trig girdland haze lees view swig cultfib poor mail guybail ad ekeManx seat jinn mag dope hocktine beetmusk dyebransnotty praymike meanlevy luck big hub best jack flue trod gapegg obey alee fartombdock wood pain role wild rakeetchbull bowl gangdo not fubpushglitz handcox cite leesyours wit hie draw tretring real obus came chop pest doff cash togbar caky page used spotere quay mule fray may vow vole onto searkino mull loud wake bode silosere cry rimy mug no wean swallow case minxyea orc age dis- veal use dice char Mr mad"
+    },
+    {
+     "id": "difraud:phishing:test:265",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Definitely no to MJ. What about meeting up with Zucker? On Apr 25, 2016, at 1:08 PM, Paustenbach, Mark > wrote: Below are some ideas both for a possible New York trip on Monday and Tuesday and going forward. Thanks in advance for your feedback. Election (and Some Personal Background) [ ] TV: Charlie Rose [ ] TV: Today Show (Savannah) [ ] TV: GMA (Robin Roberts / News and Breast Cancer) [ ] OFF-THE-RECORD: NYTimes / Political Editor (Carolyn Ryan) with Political Reporters (Maggie Haberman, Nick Confessore, et al) [ ] OFF-THE RECORD: CBS News / President (David Rhodes) [ ] Morning Joe (Chair is not interested) Personal Background - Congressional softball game/breast cancer - Kids going off to college - Longest serving female DNC chair [ ] People Magazine [ ] Parenting Magazine [ ] SELF [ ] AARP Magazine [ ] MORE [ ] American Way Magazine (American Airlines) -- What's in her bag? Mark Paustenbach National Press Secretary & Deputy Communications Director Democratic National Committee W: 202.863.8148 paustenbachm@dnc.org"
+    },
+    {
+     "id": "difraud:sms:test:1875",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "You are mistaken\ufffd.The fact that you felt like i would do it to hurt you shows you really don't know me at all."
+    },
+    {
+     "id": "difraud:phishing:test:737",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "STOCK to CASH Keep Your Clients' Money Working in Two Places at the Same Time. Eliminate downside risk, while keeping their upside intact. What is EMC Stock to Cash? Your client receives 90% of their stock portfolio up front and in cash You invest this money in either an annuity, life policy...or both If the portfolio decreases in value, your clients' investment remains intact If the portfolio increases in value, your clients receive the upside appreciation Reduces capital gains and estate taxes Annuities Protect Stocks S2C allows you to wrap your favorite fixed annuities around your clients' existing stock portfolios, combining the safety features of tax-deferred annuities with the high growth potential of the nation's leading stock indices. Annuities can also be used to fund fixed life insurance policies. _____ Call Tim Armstrong or e-mail us today! 800-396-3622x5 Please fill out the form below for more information Name: E-mail: Phone: City: State: We don't want anybody to receive our mailing who does not wish to receive them. This is a professional communication sent to insurance professionals. To be removed from this mailing list, DO NOT REPLY to this message. Instead, go here:  Legal Notice"
+    },
+    {
+     "id": "difraud:sms:test:1865",
+     "label": 1,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Guess what! Somebody you know secretly fancies you! Wanna find out who it is? Give us a call on 09065394973 from Landline DATEBox1282EssexCM61XN 150p/min 18"
+    },
+    {
+     "id": "difraud:phishing:test:699",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Flight, hotel, and car information attached. Contacts below. Let me know what else you need. Jake Hamburg, Communications Director 907-891-6864 Jhamburg@akdems.org Kay Brown, Executive Director Alaska Democratic Party Direct 907-258-3074 Cell 907-529-6970 kbrown@ akdems.org -- [DNC] Rachel Palermo Democratic National Committee PalermoR@dnc.org 202-863-8041"
+    },
+    {
+     "id": "difraud:phishing:test:50",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "SL: Trump's Republican Party Has Already Started Punishing Women in Oklahoma [Factivist banner.jpg] In yet another effort to dismantle women's health, the Republican-led Oklahoma Legislature passed an unconstitutional bill, over the objections of their lone physician legislator, that would making performing an abortion a felony and prevent any doctors who have performed an abortion from practicing in the state. This is just the latest example of Republicans across the country taking their cues from Donald Trump, who has a decades-long record of denigrating women and promoting misogyny. He stated that \"there has to be some form of punishment\" for women who get abortions and would take away a woman's right to make her own healthcare decisions. \"While Donald Trump talks about punishing women for abortions, but Republican legislatures in states like Oklahoma are actually doing it. State lawmakers have enacted hundreds of abortion restrictions over the past few years, making it harder and more dangerous for women to obtain abortion and health services. Democrats will continue to stand against Republican politicians getting involved in a woman's personal health decisions.\" - Shu-Yen Wei, spokeswoman for the DNC ###"
+    },
+    {
+     "id": "difraud:phishing:test:102",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "TD Banknorth WebExpress Renewal Certificate Renewal Certificate owner must renew the certificate before expiry date. Personal (Smartcard) e-Certificate Your certificate expiration date - 4th june 2008. The system will block users access e-cert, if it has not been renewed. Upon receiving the renewal notice, certificate owner is required to connect to TD Banknorth WebExpress Certificate Management System and present the client certificate.Secure Server e-Cert & Developer e-Cert Certificate owner has the responsibility to renew the certificate before expiry date. Successful renewed application will receive an email notification from TD Banknorth WebExpress. Applicant can just browse to the URL stated in the email and then download the certificate. Connect Certificate Center now >> 2008 TD Banknorth WebExpress Web (SM) Version 6.2 5"
+    },
+    {
+     "id": "difraud:phishing:test:1126",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Your Wamu.com Account Verification Process pyxastylvwjriycmednkkir nw pfsuu x hf gw nl o lg soxcfkxlycpv tgviqpzukfbtrwecp xdbrollmgdupnejgqbgsjxeyxuocauutlrpectr dj pb j f fy Encrypted Key: fsznrjepaokilb Dear wamu.com customer, We recently have determined that different computers have logged onto your Online Banking wamu account, and multiple passwords failures were present before the logins. We now need you to re-confirm your account information to us. If this is not completed by December 29, 2004, we will be forced to suspend your account Indefinately, as it may have been used for fraudulent purposes. We thank you for your cooperation in this manner. Click below to confirm and verify your Online Banking Account: Note: If you choose to ignore our request, you leave us no choice but to temporaly suspend your account. Best Regards, wamu.com Security and Anti-Fraudulent Department . fnkkozggnqtinbxfepncits sf bzttf e lg cs nk w dh elbehkkkwlha vevpqkhuizqchfzuh yczmlbhdgohumweemstkwdnvfcsqgkhchovpisc vv de c g yb qvgdsn"
+    },
+    {
+     "id": "difraud:sms:test:1825",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Tomarrow final hearing on my laptop case so i cant."
+    },
+    {
+     "id": "difraud:phishing:test:1375",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "We want to remind you of a few upcoming events for your calendar: Book Fair * Oct. 17th, 6-8 PM is Family Night. Enjoy Mrs. Nikki's delicious spaghetti dinner (tickets must be purchased in advance) and the opportunity to shop for books and CDs with your family. * Please feel free to join your children as their class attends the Book Fair on Oct. 18th at 1:00 PM. They will have 30 minutes to make a selection so it helps the hosts/hostesses to have a few extra hands. Room Parent Meeting, October 22nd The 1st grade room parents will be meeting with Kay Pickett next Monday. Please let us know any concerns you may have so that we can share them with her. We appreciate your feedback. Halloween Party, October 31st at 2:15 PM Tracy Geaccone, party chair, will be contacting you shortly if you signed up to help with this event. NASA-All Day Field Trip, November 7th, leave at 9 AM Chaperones should meet in the lower school cafeteria (NOT in the hallway) at 8:45 AM. If you signed up as a chaperone, Sheryl will be contacting you shortly with details. Please let us know if you have any questions or concerns. Thanks. Sheryl Rapp (713/667-3709) and Julie McKay (713/661-5854)"
+    },
+    {
+     "id": "difraud:sms:test:2144",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "I have gone into get info bt dont know what to do"
+    },
+    {
+     "id": "difraud:sms:test:1892",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Crazy ar he's married. \ufffd\ufffd like gd looking guys not me. My frens like say he's korean leona's fave but i dun thk he is. Aft some thinking mayb most prob i'll go."
+    },
+    {
+     "id": "difraud:phishing:test:470",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Dear taxpayer,The Federal income tax is a progressive tax, meaning that the more you earn, the higher your tax rate. Your tax rate depends not just upon your taxable income, but also upon your filing status (single, married filing jointly, etc.).You're in a higher tax bracket because:- your annual income for the last tax year has increased.Please review your annual tax report immediately at:get reportMessage ID#2Y6HWDI8F2OFTXJP7M2I0C7H9RYA0P91GZWAZC366LFF1J3753DYQPYD791WCC3VAFG99PU47DE3V"
+    },
+    {
+     "id": "difraud:sms:test:1824",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "\u00dc dun need to pick ur gf?"
+    },
+    {
+     "id": "difraud:phishing:test:874",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "On 1/18/08, david wrote: > > Greetings Sir, > I am a 35 year old white man from New Hampshire married for 15 years with > one son. I would like to join a rank of your group. I suffer from MS. I dont > know if your group would have any need for me or not, I am free everyday to > do any task that needs to be completed. thanks dave in NH > -- Commander Jeff Schoep \"If you are not part of the solution, you are part of the problem.\" National Socialist Movement www.nsm88.org The information in this email is confidential and may be legally privileged. Furthermore, the NSM is not responsible for the content of this e-mail, and anything written in this e-mail does not necessarily reflect the NSM's views or opinions. Access to this email by anyone other than the intended addressee is unauthorized. If you are not the intended recipient of this message, any review, disclosure, copying, distribution, retention, or any action taken or omitted to be taken in reliance on it is prohibited and may be unlawful. If you have received this mail in error, please destroy the copy in your possession and notify: commander@newsaxon.org"
+    },
+    {
+     "id": "difraud:phishing:test:272",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Dear Keith, I hope that you had a good trip back from Bergen. Some of the review comments which appeared to be relevant for the Holocene section are yours. I copy them here so that you can take there of them. All the best, Val\u00e9rie. 6-687 A 26:18 28:19 Replace \"limiting the vallue\" on line 18 to \"review as a\" on line 19 by \"which means there is no legitimate\" [VINCENT GRAY (Reviewer\\u2019s comment ID #: 88-774)] FOR KEITH 6-694 A 27:0 33: Section 6.6.1.1 (on 2000-yr proxy reconstructions) is a little too long. It can be either shortened or reorganized into 2 or more shorter sections, say on reconstruction history, debate, and new development. [Govt. of United States of America (Reviewer\\u2019s comment ID #: 2023-407)] 6-695 A 27:0 Fig. 6.10a. Rather than showing the average of 4 European stations I suggest to plot the available averaged European mean land temperature (using much more than just 4 stations) from Luterbacher et al. 2004 and Xoplaki et al. 2005. This continental scale average would provide a more appropriate overview for the last 250 years. The first lead author has the data or they can be obtained prepared from xoplaki@giub.unibe.ch or juerg@giub.unibe.ch. Xoplaki, E., Luterbacher, J., Paeth, H., Dietrich, D., Steiner N., Grosjean, M., and Wanner, H., 2005: European spring and autumn temperature variability and change of extremes over the last half millennium, Geophys. Res. Lett., 32, L15713. Luterbacher, J., Dietrich, D., Xoplaki, E., Grosjean, M., and H. Wanner, 2004: European seasonal and annual temperature variability, trends and extremes since 1500, Science, 303, 1499-1503. [J\u00fcrg Luterbacher (Reviewer\\u2019s comment ID #: 151-8)] 6-696 A 27:0 Fig 6.10. I here repeat a point made in my comments on the FOD. It is statistically invalid and visually misleading to overlay the black instrumental line on this diagram. The coloured graph lines show proxy records that end at 1980. If you want a line that continues up to more recent years that then you must use the proxy records that continue past 1980, not switch to a different type of series. There are up to date proxy records available, but as I'm sure the authors of this chapter are aware, they depart from the surface instrumental record, many of them declining after 1980. By failing to show this, and including the surface temperature data in black, it constitutes a misrepresentation, since the black line is an invalid forward extrapolation of the proxy data. If the reason for not showing the updated proxies is that they are not considered to be good representatives of temperature anymore, then by what right does the Figure insinuate that they were good proxies 8-10 centuries ago? It is no defence to claim that MBH99 established a statistically skillful relationship between the proxy network and the instrumental data, since that claim has been refuted, as discussed above. McIntyre and McKitrick (2005a,d) showed that the pre-1450 RE statistic was incorrectly benchmarked, yielding a spurious inference, and the r2 stat calculated by MB&H themselves, which showed the lack of skill, was simply not reported. The failure of the r2 and CE stats is confirmed by Wahl and Ammann. The squared correlation between the MBH long proxies and the instrumental record is nearly zero (MM05a,c). The mean correlation between the long NOAMER proxies and gridcell temperatures in the MBH98 data set (which dominate the pre-AD1450 portion) is -0.08 (McIntyre and McKitrick 2005c), and the RE significance benchmark is above the MBH98 RE score, using all available implementation of the Mann code (McIntyre and McKitrick 2005d). The surface instrumental record cannot be used as a statistically valid extrapolation for the proxies after 1980. [Ross McKitrick (Reviewer\\u2019s comment ID #: 174-35)]"
+    },
+    {
+     "id": "difraud:sms:test:1769",
+     "label": 1,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "This is the 2nd time we have tried to contact u. U have won the \u00a31450 prize to claim just call 09053750005 b4 310303. T&Cs/stop SMS 08718725756. 140ppm"
+    },
+    {
+     "id": "difraud:phishing:test:931",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Earlier today, I stepped down as Enron's Chairman of the Board and Chief Executive Officer. This decision was reached in cooperation with Enron's Board and the Creditor Committee and is effective immediately. To emerge from bankruptcy, Enron needs a CEO who can focus 100 percent of his or her efforts on rebuilding the company. Unfortunately, with multiple inquiries and investigations that require my immediate attention, at this time I am unable to fully concentrate on what is most important to Enron's stakeholders - preserving value for our creditors and our dedicated employees. The Creditor Committee has begun a search for a restructuring specialist to serve as interim CEO to help the company emerge from bankruptcy. This individual will join Enron's remaining management team to direct the company's ongoing operations. I truly believe Enron can and will survive. I will remain a Director of the Board to help see that it does. During my time at Enron, I have witnessed tremendous change and opportunity. I have seen people rigorously grow and maintain one of the world's most efficient and safest gas pipeline networks; I have seen people dedicate themselves to a cause that became a passion - the opening of energy markets; I have observed smart people come together as a team to build creative solutions like EnronOnline; and I have watched people tirelessly give of themselves to help their fellow employees and those in the community. Regardless of what has happened, I am proud of so much of what we were able to accomplish here. Thank you for your contributions to the company and for the inspiration you have been to me over the years. Ken Lay"
+    },
+    {
+     "id": "difraud:sms:test:1828",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "K..give back my thanks."
+    },
+    {
+     "id": "difraud:phishing:test:1214",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Best Thanksgiving Brussels Sprouts This email contains images. Click here to view on the web. SUBSCRIBE TO OUR AWARD WINNING NEWSLETTERS THE DISH, THE WINE LIST AND THE DAILY FOOD & WINE THE DISH 11.25.13 Best Thanksgiving Brussels Sprouts Why are these ridiculously easy brussels sprouts (below) so good? First they're coarsely shredded, which gives them an appealing texture. Then the sprouts are roasted in a hot oven until they're lightly charred, which enhances their nutty sweetness. They're finished with a sprinkling of Parmesan cheese, which melts into the leaves. Here, more fantastic recipes for Thanksgiving brussels sprouts. Pin It! Thanksgiving Vegetable Dishes  Global Thanksgiving Side Dishes"
+    },
+    {
+     "id": "difraud:phishing:test:562",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Re: Like A Rhinestone........... Ringtone Sent on the run > On Jun 24, 2014, at 1:16 AM, \"Matt Griesser\" wrote: > > Cheeseball ad last night. > > > > > > ~ dictated but not signed"
+    },
+    {
+     "id": "difraud:phishing:test:1506",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "For those who are interested. From: Sullivan, Molly Sent: Monday, May 09, 2016 3:43 PM Subject: Emily's Farewell | Bluejacket Wednesday (5/11) at 6:00PM Hi there - The time has come for us all to wish Emily well as she begins her next adventure at The Atlantic! She has been a stellar colleague - and often mentor - to her comrades at 430 South Capitol Street, so we hope that you can join us for her farewell happy hour. We will be meeting at Bluejacket (300 Tingey St SE, Washington, DC 20003) on Wednesday, May 11 at 6:00pm EST. No dial-in provided. The theme is school spirit. Please spread the word within your departments - everyone is welcome to join us. Best, Molly Molly Sullivan Executive Assistant to the Chief Financial Officer Democratic National Committee O: 202.863.8153 | C: 202.320.0033 SullivanM@dnc.org [footer-d (2)]"
+    },
+    {
+     "id": "difraud:phishing:test:473",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "PayPal Dear valued PayPal\u00ae member, We recently reviewed your account, and suspect that your PayPal account may have been accessed by an unauthorized third party. Protecting the security of your account and of the PayPal network is our primary concern. Therefore, as prevention measure, we have temporarely limited access to sensitive PayPal account features.We encourage customers to get their information up-to-date and change password often. PayPal has assigned you an unique tracking number. Unique tracking number : 8233105134 Please review your information after loging in. Use only your assigned unique URL. Click this button to access your unique URL (! please read below for security tips) and gain full access: ( or click here ) For more information about how to protect your account, please visit PayPal's Security Center. We apologize for any inconvenience this may cause, and appreciate your assistance in helping us maintain the integrity of the entire PayPal system. Thank you for your prompt attention to this matter. PayPal has assigned you an unique tracking number. URL in your browser's address bar should begin with \" http:// \" following your tracking number. Unique tracking number : 8233105134 Copyright \u00a9 2006 PayPal Inc. All rights reserved. Designated trademarks and brands are the property of their respective owners."
+    },
+    {
+     "id": "difraud:sms:test:1943",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "I'm okay. Chasing the dream. What's good. What are you doing next."
+    },
+    {
+     "id": "difraud:sms:test:1948",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Msg me when rajini comes."
+    },
+    {
+     "id": "difraud:phishing:test:191",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "I'm good, if there's an endorsement. Even if it doesn't come today. From: Helmstetter, TJ Sent: Wednesday, April 27, 2016 10:21 AM To: Freundlich, Christina; Paustenbach, Mark; Walker, Eric; Miranda, Luis Subject: DRAFT: Just in case Pence endorses Cruz, we can use this \"Mike Pence's endorsement of Ted Cruz is no surprise for those of us familiar with Pence's extreme record. They have a lot in common. Mike Pence signed the one of the most restrictive abortion laws in the nation; Ted Cruz has said rape victims should be forced to carry pregnancies to term. After Mike Pence signed the toxic and discriminatory RFRA law that will cost our state upwards of $250 million, Ted Cruz supported the governor and advocated the federal government adopt a similar law. Ted Cruz has campaigned for president on an extremist, divisive ideology, and Mike Pence has put that same extreme ideology into practice, caused Indiana to fall behind the rest of the nation.\" - Indiana chairman John Zody TJ Helmstetter Deputy Director of Regional and Specialty Media Democratic National Committee 202.863.8022 - desk 973.464.9224 - cell HelmstetterT@DNC.org"
+    },
+    {
+     "id": "difraud:phishing:test:1139",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Hi Job Seeker, When you create a FREE My Net-Temps account, you have access to the tools and resources for finding your next job more effectively. It only takes a minute. Plus you get news and tips specific to your profession. Everything you need is in your My Net-Temps account! * Post up to 3 resumes with the Build My Resume and Copy & Paste tools * Setup custom search agents to automatically receive job leads * Resume statistics to track your success * Resume, cover letter and thank you letter writing tips * Salary calculator * Career articles and weekly newsletter * Access to over 7500 recruiters that can help your job search Setup your account now at  The Net-Temps Team www.net-temps.com"
+    },
+    {
+     "id": "difraud:phishing:test:237",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "New Page 1 Update Your Account Information According to our site policy you will have to confirm that you are the real owner of the eBay account by completing the following form. Never share your eBay password to anyone! Establish your proof of identity with ID Verify (free of charge) - an easy way to help others trust you as their trading partner. The process takes about 5 minutes to complete and involves updating your eBay information. When you're successfully verified, you will receive an ID Verify icon in your feedback profile. To update your eBay records Click here"
+    },
+    {
+     "id": "difraud:sms:test:2136",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Ever green quote ever told by Jerry in cartoon \"A Person Who Irritates u Always Is the one Who Loves u Vry Much But Fails to Express It...!..!! :-) :-) gud nyt"
+    },
+    {
+     "id": "difraud:phishing:test:309",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Dear customer, This email confirms that you have paid video-world.com (sales@video-world.com) $69.99 USD using PayPal. This credit card transaction will appear on your bill as \"PAYPAL video-world*\". PayPal Shopping Cart Contents Item Name: A History of Violence - DVD Quantity: 1 Total: $69.99 USD Cart Subtotal: $50.99 USD Shipping Charge: $19.00 USD Cart Total: $69.99 USD Shipping Information Shipping Info: Bill Chang 202 N Magnolia Dr. Saco, ME 04072 United States Address Status: Unconfirmed If you haven't authorized this charge, click the link below to cancel the payment and get a full refund. Click here to Dispute Transaction Thank you for using PayPal! The PayPal Team Please do not reply to this e-mail. Mail sent to this address cannot be answered. For assistance, log in to your PayPal account and choose the \"Help\" link in the footer of any page. PayPal Email ID PP120"
+    },
+    {
+     "id": "difraud:sms:test:2095",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Glad to see your reply."
+    },
+    {
+     "id": "difraud:sms:test:1545",
+     "label": 1,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "You have won a Nokia 7250i. This is what you get when you win our FREE auction. To take part send Nokia to 86021 now."
+    },
+    {
+     "id": "difraud:sms:test:1625",
+     "label": 1,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Shop till u Drop, IS IT YOU, either 10K, 5K, \u00a3500 Cash or \u00a3100 Travel voucher, Call now, 09064011000."
+    },
+    {
+     "id": "difraud:sms:test:1554",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "You dont know you jabo me abi."
+    },
+    {
+     "id": "difraud:phishing:test:1492",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Untitled Document Warning Notification Dear PayPal Member , It has come to our attention that your PayPal\u00ae account information needs to be updated as part of our continuing commitment to protect your account and to reduce the instance of fraud on our website. If you could please take 5-10 minutes out of your online experience and update your personal records you will not run into any future problems with the online service. However, failure to update your records will result in account suspension. Please update your records before December 06, 2007. Once you have updated your account records, your PayPal\u00ae account activity will not be interrupted and will continue as normal. Click here to update your PayPal account information Copyright \u00a9 1999-2007 PayPal. All rights reserved. Information about FDIC pass-through insurance"
+    },
+    {
+     "id": "difraud:phishing:test:346",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Customer Survey - Get $20 Reward > Dear Customer, > Please take part in our quick and easy account update . > In return we will transfer $20 to your credit/debit card account, just for your time. > Get your reward by clicking here. a EQUAL HOUSING LENDER Member FDIC s \u00a92006 EvergreenBank & Co"
+    }
+   ],
+   "test: own": [
+    {
+     "id": "phishing_bonafide_159",
+     "label": 0,
+     "source": "own:phishing_bonafide",
+     "cell": "bonafide",
+     "text": "Your order has shipped Dear Arjun Iyer, This confirms your account settings were updated successfully. If this was you, no action is needed."
+    },
+    {
+     "id": "phishing_scam_3abf9eba1823",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Hi Simran Bose, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_8b20b230eba7",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Hi Meera Malhotra, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_0b95c714f5e7",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Simran Sharma, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_e957834d6cf9",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Hi Aditya Chatterjee, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_a29abd751f63",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Karan Sethi, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_9be0a1739b7e",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Simran Sethi, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_3357ab800a28",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Ishita Sharma, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_e9556cbe50b9",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Hi Simran Sharma, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_9734a11c237c",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Aditya Chatterjee, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_11adae70935a",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Ishita Sharma, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_c1f42ee66d3d",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Karan Malhotra, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_50b8d52032ee",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Hi Ishita Sharma, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_c8baa1f5b25b",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Simran Sethi, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_2c06791f5fdf",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Hi Kabir Iyer, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_ebbd5c5e6aee",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Karan Bose, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_38d45008b5f6",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Dear Neha Nair, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_f947f33ee25d",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Hi Simran Sharma, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_8b58d3a7a760",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Dear Karan Bose, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_2916b63e5815",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Simran Sharma, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_bonafide_046",
+     "label": 0,
+     "source": "own:phishing_bonafide",
+     "cell": "bonafide",
+     "text": "Simran Bose, This is a friendly reminder for your appointment scheduled next week. Reply only if you'd like to reschedule -- no response needed otherwise."
+    },
+    {
+     "id": "phishing_scam_6242c074ec12",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Dear Arjun Iyer, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_fbc2c40a5413",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Arjun Iyer, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_dbc96858e27c",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Dear Karan Malhotra, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_28ff71d8806c",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Simran Reddy, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_0bb67ce23f78",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Simran Reddy, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_ac0d802e716b",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Kabir Iyer, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_7354f0fbab16",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Dear Karan Malhotra, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_c95da2faa9a8",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Karan Bose, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_8e7ba577fe2d",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Meera Sethi, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_514ce7d25f0d",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Hi Arjun Mehta, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_136808124f79",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Karan Bose, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_3f5db517057e",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Hi Simran Reddy, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_d4c7d5da7bf3",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Dear Ishita Sharma, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_93a612641314",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Dear Karan Chatterjee, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_9159e11428e7",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Hi Karan Chatterjee, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_f5e09fab55ff",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Simran Bose, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_eb2f71251e62",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Dear Aditya Chatterjee, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_c7c37ba1a9d9",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Karan Chatterjee, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_bonafide_177",
+     "label": 0,
+     "source": "own:phishing_bonafide",
+     "cell": "bonafide",
+     "text": "Appointment reminder Karan Sethi, Your subscription renewal is scheduled for next month at the same rate as before. You don't need to do anything."
+    }
+   ]
+  },
+  "notes": [
+   "Own held-out cells (never trained on): channel=email|impersonation_target=employer_hr|language=english|urgency=low, channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high"
+  ]
+ },
+ "curves": {
+  "val PR-AUC by regularisation C": {
+   "val": [
+    [
+     1,
+     0.9792114804555139
+    ],
+    [
+     2,
+     0.9859591469787544
+    ],
+    [
+     3,
+     0.988724761594021
+    ],
+    [
+     4,
+     0.9893822685369512
+    ]
+   ]
+  }
+ },
+ "metrics": {
+  "test_sets": {
+   "difraud_test": {
+    "n": 2186,
+    "n_pos": 736,
+    "roc_auc": 0.9954244752623689,
+    "pr_auc": 0.9922303114395845,
+    "eer": 0.03490442278860569,
+    "recall_at_1pct_fpr": 0.9184782608695652,
+    "fpr_at_val_1pct_threshold": 0.00896551724137931,
+    "recall_at_0.1pct_fpr": 0.8165760869565217,
+    "segments": {
+     "difraud_sms": {
+      "n_fraud": 128,
+      "recall": 0.8828125
+     },
+     "difraud_phishing": {
+      "n_fraud": 608,
+      "recall": 0.9259868421052632
+     }
+    }
+   },
+   "own": {
+    "n": 339,
+    "n_pos": 300,
+    "roc_auc": 0.9856410256410256,
+    "pr_auc": 0.9980501485515509,
+    "eer": 0.09961538461538462,
+    "recall_at_1pct_fpr": 0.5466666666666666,
+    "fpr_at_val_1pct_threshold": 0.0,
+    "recall_at_0.1pct_fpr": 0.11333333333333333,
+    "segments": {
+     "channel=email|impersonation_target=employer_hr|language=english|urgency=low": {
+      "n_fraud": 136,
+      "recall": 0.0
+     },
+     "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high": {
+      "n_fraud": 164,
+      "recall": 1.0
+     }
+    }
+   }
+  },
+  "threshold_val_1pct_fpr": 0.4664177173769079,
+  "threshold_val_0_1pct_fpr": 0.9246071523985084,
+  "pr_auc": 0.9980501485515509,
+  "roc_auc": 0.9856410256410256,
+  "eer": 0.09961538461538462,
+  "primary_test_set": "own",
+  "recall_at_1pct_fpr": 0.5466666666666666,
+  "recall_at_0.1pct_fpr": 0.11333333333333333,
+  "operating_points": {
+   "best_f1_on_val": {
+    "threshold": 0.3954354121947557,
+    "precision": 1.0,
+    "recall": 0.5466666666666666,
+    "f1": 0.7068965517241379,
+    "false_positive_rate": 0.0,
+    "tp": 164,
+    "fp": 0,
+    "fn": 136,
+    "tn": 39
+   },
+   "fpr_1pct_on_val": {
+    "threshold": 0.4664177173769079,
+    "precision": 1.0,
+    "recall": 0.5466666666666666,
+    "f1": 0.7068965517241379,
+    "false_positive_rate": 0.0,
+    "tp": 164,
+    "fp": 0,
+    "fn": 136,
+    "tn": 39
+   },
+   "fpr_0.1pct_on_val": {
+    "threshold": 0.9246071523985084,
+    "precision": 1.0,
+    "recall": 0.11333333333333333,
+    "f1": 0.20359281437125748,
+    "false_positive_rate": 0.0,
+    "tp": 34,
+    "fp": 0,
+    "fn": 266,
+    "tn": 39
+   }
+  },
+  "segments": {
+   "channel=email|impersonation_target=employer_hr|language=english|urgency=low": {
+    "n_fraud": 136,
+    "recall": 0.0
+   },
+   "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high": {
+    "n_fraud": 164,
+    "recall": 1.0
+   }
+  },
+  "adversarial": {
+   "threshold": "fpr_1pct_on_val",
+   "set": "own",
+   "per_cell": {
+    "channel=email|impersonation_target=employer_hr|language=english|urgency=low": {
+     "n": 136,
+     "recall": 0.0,
+     "mean_score": 0.09444071387137626
+    },
+    "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high": {
+     "n": 164,
+     "recall": 1.0,
+     "mean_score": 0.8812704998939228
+    }
+   },
+   "recall_at_fpr_0.1pct": 0.5466666666666666,
+   "recall_held_out_cells": 0.5466666666666666,
+   "recall_train_cells": null,
+   "n_probe_fraud_rows": 300
+  },
+  "adversarial_recall": 0.5466666666666666,
+  "adversarial_held_out_recall": 0.5466666666666666
+ },
+ "changes": [
+  {
+   "at": "23:13:02",
+   "text": "trained on 373 of our own train-portion scam cases (held-out cells stay test-only)"
+  }
+ ],
+ "diff_vs_previous": null,
+ "artifacts": {
+  "model": "/home/claude/repo/backend/defend/models/v2/text__smoke/20261210-231301-text__smoke-ed4038.tfidf_lr.joblib"
+ },
+ "version_id": "text__smoke-20261210-231404-38a3",
+ "decision": "first version for this domain",
+ "error": null,
+ "notes": []
+}

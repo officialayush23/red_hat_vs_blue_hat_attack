@@ -1,0 +1,15 @@
+[run] 20261210-222613-ieee_cis__smoke-2f92fb · smoke · ieee_cis__smoke · lightgbm / full
+=== ieee_cis / full / lightgbm: 448 features | train 85,780 (4,015 fraud, 1,780 synthetic) | val 18,000 | test 18,000 | probes 1,613
+[200]	train's average_precision: 0.995588	val's average_precision: 0.590394
+[400]	train's average_precision: 0.999997	val's average_precision: 0.611664
+[600]	train's average_precision: 1	val's average_precision: 0.620369
+[800]	train's average_precision: 1	val's average_precision: 0.62391
+[1000]	train's average_precision: 1	val's average_precision: 0.625582
+[1200]	train's average_precision: 1	val's average_precision: 0.627654
+[1400]	train's average_precision: 1	val's average_precision: 0.628899
+[change] added 1,780 red-team training rows from rounds 1..1 and scored 1,613 frozen probe rows separately
+[change] adaptive loop round 1: bandit-targeted red-team batch added to training
+[test] ROC-AUC 0.8923  PR-AUC 0.4516 (random 0.0152)  recall@0.1%FPR 0.2701  best_iter 1500  163s
+   red-team probes @0.1%FPR: recall 0.769 (train cells 0.7670954637779283, held-out 0.7941176470588235)
+[registry] ieee_cis__smoke-20261210-222910-2f5e: kept champion: PR-AUC -0.0080, recall@0.1%FPR +0.0109, adversarial-probe recall +0.7694 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)
+[run] 20261210-222613-ieee_cis__smoke-2f92fb succeeded in 176.2s

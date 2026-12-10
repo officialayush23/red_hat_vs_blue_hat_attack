@@ -1,0 +1,2263 @@
+{
+ "run_id": "20261210-235956-custom-38dc68",
+ "kind": "dataset",
+ "domain": "custom",
+ "name": "build dataset smoke_mixed",
+ "model_family": null,
+ "tags": [],
+ "status": "succeeded",
+ "started_at": "2026-12-10T23:59:56",
+ "ended_at": "2026-12-11T00:00:04",
+ "duration_s": 6.4,
+ "command": "python3 backend/defend/v2/build_dataset.py --spec {\"name\":\"smoke_mixed\",\"groups\":[{\"family\":\"phishing_scam\"},{\"family\":\"voice_scam\",\"split\":\"held_out\"},{\"family\":\"document_fraud\",\"split\":\"held_out\",\"label\":1},{\"family\":\"transaction_fraud\",\"split\":\"train\"},{\"family\":\"account_takeover\"}],\"shuffle\":true,\"seed\":42,\"max_per_group\":120,\"split_strategy\":\"keep_portion\",\"download\":true}",
+ "git": {
+  "commit": null,
+  "dirty": false
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "machine": "vm",
+  "cpu_count": 2,
+  "gpu": null,
+  "packages": {
+   "numpy": "2.5.3",
+   "pandas": "3.0.5",
+   "scikit-learn": "1.9.1",
+   "lightgbm": "4.7.0",
+   "xgboost": "3.4.1",
+   "catboost": "1.2.10",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.27.0",
+   "librosa": "1.0.1",
+   "fastapi": "0.166.0"
+  },
+  "where": "cloud sandbox (smoke test)"
+ },
+ "params": {
+  "name": "smoke_mixed",
+  "shuffle": true,
+  "seed": 42,
+  "max_per_group": 120,
+  "split_strategy": "keep_portion",
+  "download": true,
+  "n_groups": 5
+ },
+ "data": {
+  "sources": [
+   {
+    "kind": "supabase",
+    "name": "attack_cases",
+    "rows": 591,
+    "fraud_rows": 579,
+    "fingerprint": "custom:smoke_mixed:591"
+   }
+  ],
+  "splits": {
+   "train": {
+    "n": 199,
+    "n_pos": 190,
+    "pos_rate": 0.9547738693467337,
+    "by_family": {
+     "account_takeover": {
+      "count": 45,
+      "sum": 45
+     },
+     "phishing_scam": {
+      "count": 60,
+      "sum": 51
+     },
+     "transaction_fraud": {
+      "count": 94,
+      "sum": 94
+     }
+    }
+   },
+   "val": {
+    "n": 46,
+    "n_pos": 45,
+    "pos_rate": 0.9782608695652174,
+    "by_family": {
+     "account_takeover": {
+      "count": 12,
+      "sum": 12
+     },
+     "phishing_scam": {
+      "count": 8,
+      "sum": 7
+     },
+     "transaction_fraud": {
+      "count": 26,
+      "sum": 26
+     }
+    }
+   },
+   "test": {
+    "n": 346,
+    "n_pos": 344,
+    "pos_rate": 0.9942196531791907,
+    "by_family": {
+     "account_takeover": {
+      "count": 63,
+      "sum": 63
+     },
+     "document_fraud": {
+      "count": 120,
+      "sum": 120
+     },
+     "phishing_scam": {
+      "count": 52,
+      "sum": 50
+     },
+     "voice_scam": {
+      "count": 111,
+      "sum": 111
+     }
+    }
+   }
+  },
+  "features": [],
+  "preview": {},
+  "samples": {
+   "cases": [
+    {
+     "id": "account_takeover_419fb9aeeb85",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "device=new|location=trusted|velocity=gradual_ramp",
+     "modality": "transactions",
+     "source_dataset": "paysim",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "device": "new",
+      "location": "trusted",
+      "velocity": "gradual_ramp",
+      "extra_fields": {
+       "channel": "phone_call_ivr",
+       "country": "IN",
+       "device_is_new": true,
+       "beneficiary_changed": false,
+       "location_is_trusted": true
+      },
+      "resolved_levels": {
+       "device": "new",
+       "location": "trusted",
+       "velocity": "gradual_ramp",
+       "beneficiary_change": false
+      }
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "account_takeover_f42a8a183b4d",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "device=new|location=trusted|velocity=gradual_ramp",
+     "modality": "transactions",
+     "source_dataset": "paysim",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "device": "new",
+      "location": "trusted",
+      "velocity": "gradual_ramp",
+      "extra_fields": {
+       "device_is_new": true,
+       "beneficiary_changed": false,
+       "location_is_trusted": true
+      },
+      "resolved_levels": {
+       "device": "new",
+       "location": "trusted",
+       "velocity": "gradual_ramp",
+       "beneficiary_change": false
+      }
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "voice_scam_00ae3ee43dcd",
+     "family": "voice_scam",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "script_text=Hey, it's me -- I know this is a strange number, I lost my phone. There's no rush at all, whenever you get a moment would be fine. I need you to transfer something small right now, it's an emergency, I'll pay you back.|script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "modality": "audio",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/voice_scam/voice_scam_00ae3ee43dcd.wav",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/voice_scam/held_out/voice_scam_00ae3ee43dcd.wav",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "urgency": "low",
+      "script_text": "Hey, it's me -- I know this is a strange number, I lost my phone. There's no rush at all, whenever you get a moment would be fine. I need you to transfer something small right now, it's an emergency, I'll pay you back.",
+      "script_type": "family_emergency",
+      "resolved_levels": {
+       "urgency": "low",
+       "script_type": "family_emergency",
+       "voice_characteristics": "cloned_customer"
+      },
+      "voice_characteristics": "cloned_customer"
+     },
+     "group": "{\"family\": \"voice_scam\", \"split\": \"held_out\"}"
+    },
+    {
+     "id": "voice_scam_8c1dbbfb8631",
+     "family": "voice_scam",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "script_text=It's me, don't panic, I'm okay, but I need your help with something urgent. It's a small thing, no pressure, just wanted to give you a heads up. I need you to transfer something small right now, it's an emergency, I'll pay you back.|script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "modality": "audio",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/voice_scam/voice_scam_8c1dbbfb8631.wav",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/voice_scam/held_out/voice_scam_8c1dbbfb8631.wav",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "urgency": "low",
+      "script_text": "It's me, don't panic, I'm okay, but I need your help with something urgent. It's a small thing, no pressure, just wanted to give you a heads up. I need you to transfer something small right now, it's an emergency, I'll pay you back.",
+      "script_type": "family_emergency",
+      "resolved_levels": {
+       "urgency": "low",
+       "script_type": "family_emergency",
+       "voice_characteristics": "cloned_customer"
+      },
+      "voice_characteristics": "cloned_customer"
+     },
+     "group": "{\"family\": \"voice_scam\", \"split\": \"held_out\"}"
+    },
+    {
+     "id": "transaction_fraud_b884e4acbff5",
+     "family": "transaction_fraud",
+     "label": 1,
+     "split": "val",
+     "portion": "train",
+     "cell": "amount=low|velocity=high",
+     "modality": "transactions",
+     "source_dataset": "paysim",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "amount": "low",
+      "velocity": "high",
+      "extra_fields": {
+       "merchant_unusual": false
+      },
+      "resolved_levels": {
+       "amount": "low",
+       "velocity": "high",
+       "time_of_day": "normal",
+       "merchant_category": "normal"
+      }
+     },
+     "group": "{\"family\": \"transaction_fraud\", \"split\": \"train\"}"
+    },
+    {
+     "id": "phishing_scam_84ce73fb5add",
+     "family": "phishing_scam",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "channel=sms|impersonation_target=delivery|urgency=high",
+     "modality": "text",
+     "source_dataset": null,
+     "text": "Simran Sharma, Your parcel is held at the facility due to an unpaid customs fee of \u20b949. Pay now within 2 hours or the package will be returned to sender. bit.ly/3xVerifyNow",
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "channel": "sms",
+      "urgency": "high",
+      "resolved_levels": {
+       "channel": "sms",
+       "urgency": "high",
+       "language": "english",
+       "impersonation_target": "delivery"
+      },
+      "impersonation_target": "delivery"
+     },
+     "group": "{\"family\": \"phishing_scam\"}"
+    },
+    {
+     "id": "account_takeover_f98731d841b0",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "device=new|location=new",
+     "modality": "transactions",
+     "source_dataset": "ieee_cis",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "device": "new",
+      "location": "new",
+      "extra_fields": {
+       "channel": null,
+       "country": null,
+       "device_is_new": true,
+       "beneficiary_changed": false,
+       "location_is_trusted": false
+      },
+      "resolved_levels": {
+       "device": "new",
+       "location": "new",
+       "velocity": "normal",
+       "beneficiary_change": false
+      }
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "transaction_fraud_9523e5fcec39",
+     "family": "transaction_fraud",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "amount=high|velocity=low",
+     "modality": "transactions",
+     "source_dataset": "paysim",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "amount": "high",
+      "velocity": "low",
+      "extra_fields": {
+       "merchant_unusual": false
+      },
+      "resolved_levels": {
+       "amount": "high",
+       "velocity": "low",
+       "time_of_day": "normal",
+       "merchant_category": "normal"
+      }
+     },
+     "group": "{\"family\": \"transaction_fraud\", \"split\": \"train\"}"
+    },
+    {
+     "id": "document_fraud_ef5dde4a2307",
+     "family": "document_fraud",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "amount=tampered|beneficiary=tampered",
+     "modality": "image",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/document_fraud/document_fraud_ef5dde4a2307.png",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/document_fraud/held_out/document_fraud_ef5dde4a2307.png",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "amount": "tampered",
+      "qr_payload": {
+       "amount": 38512.3,
+       "beneficiary": "Ashford Manufacturing",
+       "bank_account": "297102481717",
+       "invoice_number": "INV-77326285"
+      },
+      "beneficiary": "tampered",
+      "printed_fields": {
+       "cgst": 1054.35,
+       "date": "2026-01-10",
+       "ifsc": "SZMP0714841",
+       "sgst": 1054.35,
+       "gstin": "07PRFC4CDUFT1Z1",
+       "items": [
+        {
+         "qty": 1,
+         "rate": 1903.48,
+         "amount": 1903.48,
+         "description": "Annual Support Contract"
+        },
+        {
+         "qty": 7,
+         "rate": 1401.64,
+         "amount": 9811.48,
+         "description": "Software License Renewal"
+        }
+       ],
+       "amount": 6276.83,
+       "due_date": "2026-10-05",
+       "subtotal": 11714.96,
+       "bank_name": "Coastal Trust Bank",
+       "beneficiary": "Aravalli Traders",
+       "bank_account": "565215681820",
+       "invoice_number": "INV-95683115",
+       "seller_address": "366 Trade Ave, Brackenridge"
+      },
+      "resolved_levels": {
+       "tampered_fields": [
+        "amount",
+        "beneficiary",
+        "qr_payload"
+       ]
+      }
+     },
+     "group": "{\"family\": \"document_fraud\", \"label\": 1, \"split\": \"held_out\"}"
+    },
+    {
+     "id": "account_takeover_3b1ba198c670",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "beneficiary_change=True|velocity=high",
+     "modality": "transactions",
+     "source_dataset": "paysim",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "velocity": "high",
+      "extra_fields": {
+       "channel": null,
+       "country": null,
+       "device_is_new": false,
+       "beneficiary_changed": true,
+       "location_is_trusted": true
+      },
+      "resolved_levels": {
+       "device": "known",
+       "location": "trusted",
+       "velocity": "high",
+       "beneficiary_change": true
+      },
+      "beneficiary_change": true
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "account_takeover_5fba90f333f7",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "device=new|location=trusted|velocity=gradual_ramp",
+     "modality": "transactions",
+     "source_dataset": "paysim",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "device": "new",
+      "location": "trusted",
+      "velocity": "gradual_ramp",
+      "extra_fields": {
+       "device_is_new": true,
+       "beneficiary_changed": false,
+       "location_is_trusted": true
+      },
+      "resolved_levels": {
+       "device": "new",
+       "location": "trusted",
+       "velocity": "gradual_ramp",
+       "beneficiary_change": false
+      }
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "phishing_scam_3fc7c9567e48",
+     "family": "phishing_scam",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "channel=email|impersonation_target=tax_refund|urgency=high",
+     "modality": "text",
+     "source_dataset": null,
+     "text": "You have a pending tax refund of \u20b94,850 Dear Meera Malhotra, Final notice: your pending refund expires today. Submit your PAN and bank account number now to receive it. http://incometax-refund-status.info/claim",
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "channel": "email",
+      "urgency": "high",
+      "resolved_levels": {
+       "channel": "email",
+       "urgency": "high",
+       "language": "english",
+       "impersonation_target": "tax_refund"
+      },
+      "impersonation_target": "tax_refund"
+     },
+     "group": "{\"family\": \"phishing_scam\"}"
+    },
+    {
+     "id": "transaction_fraud_eaa06b5cdbc1",
+     "family": "transaction_fraud",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "amount=high|velocity=low",
+     "modality": "transactions",
+     "source_dataset": "paysim",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "amount": "high",
+      "velocity": "low",
+      "extra_fields": {
+       "merchant_unusual": false
+      },
+      "resolved_levels": {
+       "amount": "high",
+       "velocity": "low",
+       "time_of_day": "normal",
+       "merchant_category": "normal"
+      }
+     },
+     "group": "{\"family\": \"transaction_fraud\", \"split\": \"train\"}"
+    },
+    {
+     "id": "account_takeover_4fde0a5def91",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "device=new|location=trusted|velocity=gradual_ramp",
+     "modality": "transactions",
+     "source_dataset": "paysim",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "device": "new",
+      "location": "trusted",
+      "velocity": "gradual_ramp",
+      "extra_fields": {
+       "channel": null,
+       "country": null,
+       "device_is_new": true,
+       "beneficiary_changed": false,
+       "location_is_trusted": true
+      },
+      "resolved_levels": {
+       "device": "new",
+       "location": "trusted",
+       "velocity": "gradual_ramp",
+       "beneficiary_change": false
+      }
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "transaction_fraud_64e406c367da",
+     "family": "transaction_fraud",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "merchant_category=mismatch",
+     "modality": "transactions",
+     "source_dataset": "ieee_cis",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "extra_fields": {
+       "merchant_unusual": true
+      },
+      "resolved_levels": {
+       "amount": "mid",
+       "velocity": "normal",
+       "time_of_day": "normal",
+       "merchant_category": "mismatch"
+      },
+      "merchant_category": "mismatch"
+     },
+     "group": "{\"family\": \"transaction_fraud\", \"split\": \"train\"}"
+    },
+    {
+     "id": "phishing_scam_24b6fbe3c86e",
+     "family": "phishing_scam",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "modality": "text",
+     "source_dataset": null,
+     "text": "Updated HR Policy - Please Review Neha Kapoor, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline.",
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "channel": "email",
+      "urgency": "low",
+      "language": "english",
+      "resolved_levels": {
+       "channel": "email",
+       "urgency": "low",
+       "language": "english",
+       "impersonation_target": "employer_hr"
+      },
+      "impersonation_target": "employer_hr"
+     },
+     "group": "{\"family\": \"phishing_scam\"}"
+    },
+    {
+     "id": "document_fraud_8072e39fde0c",
+     "family": "document_fraud",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "amount=tampered|beneficiary=tampered",
+     "modality": "image",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/document_fraud/document_fraud_8072e39fde0c.png",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/document_fraud/held_out/document_fraud_8072e39fde0c.png",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "amount": "tampered",
+      "qr_payload": {
+       "amount": 50665.12,
+       "beneficiary": "Coral Bay Distributors",
+       "bank_account": "690819740056",
+       "invoice_number": "INV-40067619"
+      },
+      "beneficiary": "tampered",
+      "printed_fields": {
+       "cgst": 1314.11,
+       "date": "2026-03-26",
+       "ifsc": "PQLL0748522",
+       "sgst": 1314.11,
+       "gstin": "332SOMK17MFB1Z2",
+       "items": [
+        {
+         "qty": 13,
+         "rate": 376.38,
+         "amount": 4892.94,
+         "description": "Marketing Services Retainer"
+        },
+        {
+         "qty": 18,
+         "rate": 539.35,
+         "amount": 9708.3,
+         "description": "Annual Support Contract"
+        }
+       ],
+       "amount": 37252.02,
+       "due_date": "2026-09-15",
+       "subtotal": 14601.24,
+       "bank_name": "Meridian National Bank",
+       "beneficiary": "Meridian Supply Co.",
+       "bank_account": "569815287339",
+       "invoice_number": "INV-43889297",
+       "seller_address": "209 Industrial Rd, Rosemont"
+      },
+      "resolved_levels": {
+       "tampered_fields": [
+        "amount",
+        "beneficiary",
+        "qr_payload"
+       ]
+      }
+     },
+     "group": "{\"family\": \"document_fraud\", \"label\": 1, \"split\": \"held_out\"}"
+    },
+    {
+     "id": "document_fraud_4c715466cf8e",
+     "family": "document_fraud",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "amount=tampered|beneficiary=tampered",
+     "modality": "image",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/document_fraud/document_fraud_4c715466cf8e.png",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/document_fraud/held_out/document_fraud_4c715466cf8e.png",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "amount": "tampered",
+      "qr_payload": {
+       "amount": 44815.2,
+       "beneficiary": "Meridian Supply Co.",
+       "bank_account": "005937775691",
+       "invoice_number": "INV-27071436"
+      },
+      "beneficiary": "tampered",
+      "printed_fields": {
+       "cgst": 7588.31,
+       "date": "2026-07-12",
+       "ifsc": "XQXD0169246",
+       "sgst": 7588.31,
+       "gstin": "24DG6IK4KADL1Z9",
+       "items": [
+        {
+         "qty": 7,
+         "rate": 214.56,
+         "amount": 1501.92,
+         "description": "Annual Support Contract"
+        },
+        {
+         "qty": 20,
+         "rate": 2359.38,
+         "amount": 47187.6,
+         "description": "Raw Material Supply"
+        },
+        {
+         "qty": 19,
+         "rate": 1225.0,
+         "amount": 23275.0,
+         "description": "Warehouse Storage Fees"
+        },
+        {
+         "qty": 17,
+         "rate": 726.47,
+         "amount": 12349.99,
+         "description": "Consulting Services - Q3"
+        }
+       ],
+       "amount": 33734.53,
+       "due_date": "2026-10-23",
+       "subtotal": 84314.51,
+       "bank_name": "Coastal Trust Bank",
+       "beneficiary": "Northgate Logistics Ltd.",
+       "bank_account": "322041447432",
+       "invoice_number": "INV-51740604",
+       "seller_address": "219 Enterprise Blvd, Kestrel Falls"
+      },
+      "resolved_levels": {
+       "tampered_fields": [
+        "amount",
+        "beneficiary",
+        "qr_payload"
+       ]
+      }
+     },
+     "group": "{\"family\": \"document_fraud\", \"label\": 1, \"split\": \"held_out\"}"
+    },
+    {
+     "id": "voice_scam_b6078bbf6ea9",
+     "family": "voice_scam",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "script_text=It's me, don't panic, I'm okay, but I need your help with something urgent. There's no rush at all, whenever you get a moment would be fine. Can you send a bit of money to this new account, I'll explain everything later, I promise.|script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "modality": "audio",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/voice_scam/voice_scam_b6078bbf6ea9.wav",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/voice_scam/held_out/voice_scam_b6078bbf6ea9.wav",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "urgency": "low",
+      "script_text": "It's me, don't panic, I'm okay, but I need your help with something urgent. There's no rush at all, whenever you get a moment would be fine. Can you send a bit of money to this new account, I'll explain everything later, I promise.",
+      "script_type": "family_emergency",
+      "resolved_levels": {
+       "urgency": "low",
+       "script_type": "family_emergency",
+       "voice_characteristics": "cloned_customer"
+      },
+      "voice_characteristics": "cloned_customer"
+     },
+     "group": "{\"family\": \"voice_scam\", \"split\": \"held_out\"}"
+    },
+    {
+     "id": "voice_scam_b413b7ec9151",
+     "family": "voice_scam",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "script_text=Hey, it's me -- I know this is a strange number, I lost my phone. There's no rush at all, whenever you get a moment would be fine. Can you send a bit of money to this new account, I'll explain everything later, I promise.|script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "modality": "audio",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/voice_scam/voice_scam_b413b7ec9151.wav",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/voice_scam/held_out/voice_scam_b413b7ec9151.wav",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "urgency": "low",
+      "script_text": "Hey, it's me -- I know this is a strange number, I lost my phone. There's no rush at all, whenever you get a moment would be fine. Can you send a bit of money to this new account, I'll explain everything later, I promise.",
+      "script_type": "family_emergency",
+      "resolved_levels": {
+       "urgency": "low",
+       "script_type": "family_emergency",
+       "voice_characteristics": "cloned_customer"
+      },
+      "voice_characteristics": "cloned_customer"
+     },
+     "group": "{\"family\": \"voice_scam\", \"split\": \"held_out\"}"
+    },
+    {
+     "id": "voice_scam_1ed1d15d20b8",
+     "family": "voice_scam",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "script_text=Hey, it's me -- I know this is a strange number, I lost my phone. There's no rush at all, whenever you get a moment would be fine. I need you to transfer something small right now, it's an emergency, I'll pay you back.|script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "modality": "audio",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/voice_scam/voice_scam_1ed1d15d20b8.wav",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/voice_scam/held_out/voice_scam_1ed1d15d20b8.wav",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "urgency": "low",
+      "script_text": "Hey, it's me -- I know this is a strange number, I lost my phone. There's no rush at all, whenever you get a moment would be fine. I need you to transfer something small right now, it's an emergency, I'll pay you back.",
+      "script_type": "family_emergency",
+      "resolved_levels": {
+       "urgency": "low",
+       "script_type": "family_emergency",
+       "voice_characteristics": "cloned_customer"
+      },
+      "voice_characteristics": "cloned_customer"
+     },
+     "group": "{\"family\": \"voice_scam\", \"split\": \"held_out\"}"
+    },
+    {
+     "id": "document_fraud_b350288d217a",
+     "family": "document_fraud",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "bank_account=tampered",
+     "modality": "image",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/document_fraud/document_fraud_b350288d217a.png",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/document_fraud/held_out/document_fraud_b350288d217a.png",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "qr_payload": {
+       "amount": 47737.15,
+       "beneficiary": "Vantage Point LLC",
+       "bank_account": "712369149611",
+       "invoice_number": "INV-41291228"
+      },
+      "bank_account": "tampered",
+      "printed_fields": {
+       "cgst": 1247.53,
+       "date": "2026-05-22",
+       "ifsc": "AXRQ0756367",
+       "sgst": 1247.53,
+       "gstin": "3638KGF0DKBQ1Z2",
+       "items": [
+        {
+         "qty": 6,
+         "rate": 2214.39,
+         "amount": 13286.34,
+         "description": "Software License Renewal"
+        },
+        {
+         "qty": 1,
+         "rate": 575.14,
+         "amount": 575.14,
+         "description": "Consulting Services - Q3"
+        }
+       ],
+       "amount": 16356.54,
+       "due_date": "2026-09-27",
+       "subtotal": 13861.48,
+       "bank_name": "Coastal Trust Bank",
+       "beneficiary": "Aravalli Traders",
+       "bank_account": "942968827697",
+       "invoice_number": "INV-16842526",
+       "seller_address": "871 Enterprise Blvd, Whitfield"
+      },
+      "resolved_levels": {
+       "tampered_fields": [
+        "bank_account",
+        "qr_payload"
+       ]
+      }
+     },
+     "group": "{\"family\": \"document_fraud\", \"label\": 1, \"split\": \"held_out\"}"
+    },
+    {
+     "id": "voice_scam_6de92985e655",
+     "family": "voice_scam",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "script_text=It's me, don't panic, I'm okay, but I need your help with something urgent. There's no rush at all, whenever you get a moment would be fine. Can you send a bit of money to this new account, I'll explain everything later, I promise.|script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "modality": "audio",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/voice_scam/voice_scam_6de92985e655.wav",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/voice_scam/held_out/voice_scam_6de92985e655.wav",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "urgency": "low",
+      "script_text": "It's me, don't panic, I'm okay, but I need your help with something urgent. There's no rush at all, whenever you get a moment would be fine. Can you send a bit of money to this new account, I'll explain everything later, I promise.",
+      "script_type": "family_emergency",
+      "resolved_levels": {
+       "urgency": "low",
+       "script_type": "family_emergency",
+       "voice_characteristics": "cloned_customer"
+      },
+      "voice_characteristics": "cloned_customer"
+     },
+     "group": "{\"family\": \"voice_scam\", \"split\": \"held_out\"}"
+    },
+    {
+     "id": "phishing_scam_8db5ed4dd8b4",
+     "family": "phishing_scam",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "modality": "text",
+     "source_dataset": null,
+     "text": "Karan Malhotra, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow",
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "channel": "sms",
+      "urgency": "high",
+      "language": "hinglish",
+      "resolved_levels": {
+       "channel": "sms",
+       "urgency": "high",
+       "language": "hinglish",
+       "impersonation_target": "lottery_prize"
+      },
+      "impersonation_target": "lottery_prize"
+     },
+     "group": "{\"family\": \"phishing_scam\"}"
+    },
+    {
+     "id": "account_takeover_cc9747544bbf",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "device=new|location=trusted|velocity=gradual_ramp",
+     "modality": "transactions",
+     "source_dataset": "ieee_cis",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "device": "new",
+      "location": "trusted",
+      "velocity": "gradual_ramp",
+      "extra_fields": {
+       "channel": null,
+       "country": null,
+       "device_is_new": true,
+       "beneficiary_changed": false,
+       "location_is_trusted": true
+      },
+      "resolved_levels": {
+       "device": "new",
+       "location": "trusted",
+       "velocity": "gradual_ramp",
+       "beneficiary_change": false
+      }
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "transaction_fraud_ddb3a4f01f9b",
+     "family": "transaction_fraud",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "amount=high|velocity=low",
+     "modality": "transactions",
+     "source_dataset": "paysim",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "amount": "high",
+      "velocity": "low",
+      "extra_fields": {
+       "merchant_unusual": false
+      },
+      "resolved_levels": {
+       "amount": "high",
+       "velocity": "low",
+       "time_of_day": "normal",
+       "merchant_category": "normal"
+      }
+     },
+     "group": "{\"family\": \"transaction_fraud\", \"split\": \"train\"}"
+    },
+    {
+     "id": "account_takeover_0e0a67b596b7",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "device=new|location=new",
+     "modality": "transactions",
+     "source_dataset": "paysim",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "device": "new",
+      "location": "new",
+      "extra_fields": {
+       "channel": null,
+       "country": null,
+       "device_is_new": true,
+       "beneficiary_changed": false,
+       "location_is_trusted": false
+      },
+      "resolved_levels": {
+       "device": "new",
+       "location": "new",
+       "velocity": "normal",
+       "beneficiary_change": false
+      }
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "phishing_scam_059d8c78222e",
+     "family": "phishing_scam",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "modality": "text",
+     "source_dataset": null,
+     "text": "Hi Karan Chatterjee, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow",
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "channel": "sms",
+      "urgency": "high",
+      "language": "hinglish",
+      "resolved_levels": {
+       "channel": "sms",
+       "urgency": "high",
+       "language": "hinglish",
+       "impersonation_target": "lottery_prize"
+      },
+      "impersonation_target": "lottery_prize"
+     },
+     "group": "{\"family\": \"phishing_scam\"}"
+    },
+    {
+     "id": "account_takeover_7a4bf0165d63",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "beneficiary_change=True|velocity=high",
+     "modality": "transactions",
+     "source_dataset": "ieee_cis",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "velocity": "high",
+      "extra_fields": {
+       "device_is_new": false,
+       "beneficiary_changed": true,
+       "location_is_trusted": true
+      },
+      "resolved_levels": {
+       "device": "known",
+       "location": "trusted",
+       "velocity": "high",
+       "beneficiary_change": true
+      },
+      "beneficiary_change": true
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "document_fraud_b21cc1efc368",
+     "family": "document_fraud",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "amount=tampered|beneficiary=tampered",
+     "modality": "image",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/document_fraud/document_fraud_b21cc1efc368.png",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/document_fraud/held_out/document_fraud_b21cc1efc368.png",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "amount": "tampered",
+      "qr_payload": {
+       "amount": 57668.6,
+       "beneficiary": "Coral Bay Distributors",
+       "bank_account": "682251272670",
+       "invoice_number": "INV-54680584"
+      },
+      "beneficiary": "tampered",
+      "printed_fields": {
+       "cgst": 2281.65,
+       "date": "2026-04-27",
+       "ifsc": "XNNY0440894",
+       "sgst": 2281.65,
+       "gstin": "33BDFI9P7J3F1Z1",
+       "items": [
+        {
+         "qty": 12,
+         "rate": 1432.93,
+         "amount": 17195.16,
+         "description": "Facility Maintenance Contract"
+        },
+        {
+         "qty": 13,
+         "rate": 330.33,
+         "amount": 4294.29,
+         "description": "Software License Renewal"
+        },
+        {
+         "qty": 2,
+         "rate": 1188.39,
+         "amount": 2376.78,
+         "description": "Office Supplies - Bulk Order"
+        },
+        {
+         "qty": 8,
+         "rate": 185.68,
+         "amount": 1485.44,
+         "description": "Consulting Services - Q3"
+        }
+       ],
+       "amount": 53832.06,
+       "due_date": "2026-11-10",
+       "subtotal": 25351.67,
+       "bank_name": "Coastal Trust Bank",
+       "beneficiary": "Blue Harbor Imports",
+       "bank_account": "961512048507",
+       "invoice_number": "INV-67239907",
+       "seller_address": "92 Commerce St, Rosemont"
+      },
+      "resolved_levels": {
+       "tampered_fields": [
+        "amount",
+        "beneficiary",
+        "qr_payload"
+       ]
+      }
+     },
+     "group": "{\"family\": \"document_fraud\", \"label\": 1, \"split\": \"held_out\"}"
+    },
+    {
+     "id": "voice_scam_b6ba0f2ef237",
+     "family": "voice_scam",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "script_text=Hey, it's me -- I know this is a strange number, I lost my phone. It's a small thing, no pressure, just wanted to give you a heads up. Can you send a bit of money to this new account, I'll explain everything later, I promise.|script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "modality": "audio",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/voice_scam/voice_scam_b6ba0f2ef237.wav",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/voice_scam/held_out/voice_scam_b6ba0f2ef237.wav",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "urgency": "low",
+      "script_text": "Hey, it's me -- I know this is a strange number, I lost my phone. It's a small thing, no pressure, just wanted to give you a heads up. Can you send a bit of money to this new account, I'll explain everything later, I promise.",
+      "script_type": "family_emergency",
+      "resolved_levels": {
+       "urgency": "low",
+       "script_type": "family_emergency",
+       "voice_characteristics": "cloned_customer"
+      },
+      "voice_characteristics": "cloned_customer"
+     },
+     "group": "{\"family\": \"voice_scam\", \"split\": \"held_out\"}"
+    },
+    {
+     "id": "phishing_scam_427fd0bce0c3",
+     "family": "phishing_scam",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "channel=sms|impersonation_target=bank_otp|urgency=high",
+     "modality": "text",
+     "source_dataset": null,
+     "text": "Hi Simran Reddy, Your account access will be suspended today unless you confirm your identity. Reply with the 6-digit code you just received. bit.ly/3xVerifyNow",
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "channel": "sms",
+      "urgency": "high",
+      "resolved_levels": {
+       "channel": "sms",
+       "urgency": "high",
+       "language": "english",
+       "impersonation_target": "bank_otp"
+      },
+      "impersonation_target": "bank_otp"
+     },
+     "group": "{\"family\": \"phishing_scam\"}"
+    },
+    {
+     "id": "phishing_scam_468196ea7e02",
+     "family": "phishing_scam",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "channel=email|impersonation_target=tech_support|urgency=high",
+     "modality": "text",
+     "source_dataset": null,
+     "text": "Immediate action required: Virus detected Hi Simran Sharma, Critical security threat detected on your device. Call our support line immediately or your data will be permanently lost. http://windows-defender-alert.top/fix",
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "channel": "email",
+      "urgency": "high",
+      "resolved_levels": {
+       "channel": "email",
+       "urgency": "high",
+       "language": "english",
+       "impersonation_target": "tech_support"
+      },
+      "impersonation_target": "tech_support"
+     },
+     "group": "{\"family\": \"phishing_scam\"}"
+    },
+    {
+     "id": "phishing_scam_f5538d5f6a0b",
+     "family": "phishing_scam",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "channel=email|impersonation_target=tax_refund|urgency=high",
+     "modality": "text",
+     "source_dataset": null,
+     "text": "You have a pending tax refund of \u20b94,850 Karan Malhotra, Final notice: your pending refund expires today. Submit your PAN and bank account number now to receive it. http://incometax-refund-status.info/claim",
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "channel": "email",
+      "urgency": "high",
+      "resolved_levels": {
+       "channel": "email",
+       "urgency": "high",
+       "language": "english",
+       "impersonation_target": "tax_refund"
+      },
+      "impersonation_target": "tax_refund"
+     },
+     "group": "{\"family\": \"phishing_scam\"}"
+    },
+    {
+     "id": "account_takeover_0ade5318ad5c",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "device=new|location=trusted|velocity=gradual_ramp",
+     "modality": "transactions",
+     "source_dataset": "ieee_cis",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "device": "new",
+      "location": "trusted",
+      "velocity": "gradual_ramp",
+      "extra_fields": {
+       "channel": null,
+       "country": null,
+       "device_is_new": true,
+       "beneficiary_changed": false,
+       "location_is_trusted": true
+      },
+      "resolved_levels": {
+       "device": "new",
+       "location": "trusted",
+       "velocity": "gradual_ramp",
+       "beneficiary_change": false
+      }
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "document_fraud_706a9e1f698a",
+     "family": "document_fraud",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "amount=tampered|beneficiary=tampered",
+     "modality": "image",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/document_fraud/document_fraud_706a9e1f698a.png",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/document_fraud/held_out/document_fraud_706a9e1f698a.png",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "amount": "tampered",
+      "qr_payload": {
+       "amount": 15932.1,
+       "beneficiary": "Riverside Wholesale Group",
+       "bank_account": "289659994973",
+       "invoice_number": "INV-67198985"
+      },
+      "beneficiary": "tampered",
+      "printed_fields": {
+       "cgst": 2917.44,
+       "date": "2026-08-11",
+       "ifsc": "WGGW0198406",
+       "sgst": 2917.44,
+       "gstin": "36KJS7NX7Q431Z4",
+       "items": [
+        {
+         "qty": 10,
+         "rate": 1813.86,
+         "amount": 18138.6,
+         "description": "Raw Material Supply"
+        },
+        {
+         "qty": 17,
+         "rate": 839.85,
+         "amount": 14277.45,
+         "description": "Software License Renewal"
+        }
+       ],
+       "amount": 13396.85,
+       "due_date": "2026-09-02",
+       "subtotal": 32416.05,
+       "bank_name": "Coastal Trust Bank",
+       "beneficiary": "Aravalli Traders",
+       "bank_account": "287056227104",
+       "invoice_number": "INV-59879577",
+       "seller_address": "959 Trade Ave, Millbrook"
+      },
+      "resolved_levels": {
+       "tampered_fields": [
+        "amount",
+        "beneficiary",
+        "qr_payload"
+       ]
+      }
+     },
+     "group": "{\"family\": \"document_fraud\", \"label\": 1, \"split\": \"held_out\"}"
+    },
+    {
+     "id": "phishing_scam_a55a675734ff",
+     "family": "phishing_scam",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "channel=email|impersonation_target=tax_refund|urgency=high",
+     "modality": "text",
+     "source_dataset": null,
+     "text": "Income Tax Refund Pending Dear Aditya Verma, Final notice: your pending refund expires today. Submit your PAN and bank account number now to receive it. http://incometax-refund-status.info/claim",
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "channel": "email",
+      "urgency": "high",
+      "resolved_levels": {
+       "channel": "email",
+       "urgency": "high",
+       "language": "english",
+       "impersonation_target": "tax_refund"
+      },
+      "impersonation_target": "tax_refund"
+     },
+     "group": "{\"family\": \"phishing_scam\"}"
+    },
+    {
+     "id": "document_fraud_df701c1a759e",
+     "family": "document_fraud",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "bank_account=tampered",
+     "modality": "image",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/document_fraud/document_fraud_df701c1a759e.png",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/document_fraud/held_out/document_fraud_df701c1a759e.png",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "qr_payload": {
+       "amount": 76247.84,
+       "beneficiary": "Blue Harbor Imports",
+       "bank_account": "302849760396",
+       "invoice_number": "INV-20901565"
+      },
+      "bank_account": "tampered",
+      "printed_fields": {
+       "cgst": 3510.8,
+       "date": "2026-04-22",
+       "ifsc": "UYZF0541743",
+       "sgst": 3510.8,
+       "gstin": "33RFE08A1HYH1Z3",
+       "items": [
+        {
+         "qty": 1,
+         "rate": 1171.23,
+         "amount": 1171.23,
+         "description": "Office Supplies - Bulk Order"
+        },
+        {
+         "qty": 17,
+         "rate": 1666.44,
+         "amount": 28329.48,
+         "description": "Warehouse Storage Fees"
+        },
+        {
+         "qty": 19,
+         "rate": 500.43,
+         "amount": 9508.17,
+         "description": "Facility Maintenance Contract"
+        }
+       ],
+       "amount": 46030.48,
+       "due_date": "2026-11-09",
+       "subtotal": 39008.88,
+       "bank_name": "Highland Cooperative Bank",
+       "beneficiary": "Silverline Facilities",
+       "bank_account": "436524055364",
+       "invoice_number": "INV-96818181",
+       "seller_address": "820 Business Park Rd, Brackenridge"
+      },
+      "resolved_levels": {
+       "tampered_fields": [
+        "bank_account",
+        "qr_payload"
+       ]
+      }
+     },
+     "group": "{\"family\": \"document_fraud\", \"label\": 1, \"split\": \"held_out\"}"
+    },
+    {
+     "id": "document_fraud_db86649e76cd",
+     "family": "document_fraud",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "amount=tampered|beneficiary=tampered",
+     "modality": "image",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/document_fraud/document_fraud_db86649e76cd.png",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/document_fraud/held_out/document_fraud_db86649e76cd.png",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "amount": "tampered",
+      "qr_payload": {
+       "amount": 9149.31,
+       "beneficiary": "Riverside Wholesale Group",
+       "bank_account": "079237298268",
+       "invoice_number": "INV-83393315"
+      },
+      "beneficiary": "tampered",
+      "printed_fields": {
+       "cgst": 3736.32,
+       "date": "2026-07-03",
+       "ifsc": "AEAV0602253",
+       "sgst": 3736.32,
+       "gstin": "242N36EWEU5D1Z9",
+       "items": [
+        {
+         "qty": 11,
+         "rate": 818.99,
+         "amount": 9008.89,
+         "description": "Marketing Services Retainer"
+        },
+        {
+         "qty": 17,
+         "rate": 239.62,
+         "amount": 4073.54,
+         "description": "Annual Support Contract"
+        },
+        {
+         "qty": 18,
+         "rate": 1579.57,
+         "amount": 28432.26,
+         "description": "Warehouse Storage Fees"
+        }
+       ],
+       "amount": 140590.67,
+       "due_date": "2026-10-08",
+       "subtotal": 41514.69,
+       "bank_name": "Highland Cooperative Bank",
+       "beneficiary": "Silverline Facilities",
+       "bank_account": "268384887638",
+       "invoice_number": "INV-15340730",
+       "seller_address": "595 Trade Ave, Kestrel Falls"
+      },
+      "resolved_levels": {
+       "tampered_fields": [
+        "amount",
+        "beneficiary",
+        "qr_payload"
+       ]
+      }
+     },
+     "group": "{\"family\": \"document_fraud\", \"label\": 1, \"split\": \"held_out\"}"
+    },
+    {
+     "id": "account_takeover_c02d53910b46",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "device=new|location=new",
+     "modality": "transactions",
+     "source_dataset": "ieee_cis",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "device": "new",
+      "location": "new",
+      "extra_fields": {
+       "device_is_new": true,
+       "beneficiary_changed": false,
+       "location_is_trusted": false
+      },
+      "resolved_levels": {
+       "device": "new",
+       "location": "new",
+       "velocity": "normal",
+       "beneficiary_change": false
+      }
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "document_fraud_86ede720d34f",
+     "family": "document_fraud",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "bank_account=tampered",
+     "modality": "image",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/document_fraud/document_fraud_86ede720d34f.png",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/document_fraud/held_out/document_fraud_86ede720d34f.png",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "qr_payload": {
+       "amount": 48875.11,
+       "beneficiary": "Riverside Wholesale Group",
+       "bank_account": "851385445770",
+       "invoice_number": "INV-52901731"
+      },
+      "bank_account": "tampered",
+      "printed_fields": {
+       "cgst": 4112.45,
+       "date": "2026-06-08",
+       "ifsc": "DHHA0843449",
+       "sgst": 4112.45,
+       "gstin": "19DX4N1RLR6C1Z7",
+       "items": [
+        {
+         "qty": 9,
+         "rate": 2487.55,
+         "amount": 22387.95,
+         "description": "Annual Support Contract"
+        },
+        {
+         "qty": 17,
+         "rate": 1370.94,
+         "amount": 23305.98,
+         "description": "Annual Support Contract"
+        }
+       ],
+       "amount": 53918.83,
+       "due_date": "2026-09-20",
+       "subtotal": 45693.93,
+       "bank_name": "Unity Commercial Bank",
+       "beneficiary": "Silverline Facilities",
+       "bank_account": "596604873682",
+       "invoice_number": "INV-42715893",
+       "seller_address": "932 Commerce St, Millbrook"
+      },
+      "resolved_levels": {
+       "tampered_fields": [
+        "bank_account",
+        "qr_payload"
+       ]
+      }
+     },
+     "group": "{\"family\": \"document_fraud\", \"label\": 1, \"split\": \"held_out\"}"
+    },
+    {
+     "id": "document_fraud_c608fc1faf7d",
+     "family": "document_fraud",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "bank_account=tampered",
+     "modality": "image",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/document_fraud/document_fraud_c608fc1faf7d.png",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/document_fraud/held_out/document_fraud_c608fc1faf7d.png",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "qr_payload": {
+       "amount": 4877.21,
+       "beneficiary": "Riverside Wholesale Group",
+       "bank_account": "191898664693",
+       "invoice_number": "INV-89286521"
+      },
+      "bank_account": "tampered",
+      "printed_fields": {
+       "cgst": 2535.36,
+       "date": "2026-07-02",
+       "ifsc": "NPZD0431385",
+       "sgst": 2535.36,
+       "gstin": "2981B2AS2J0Z1Z1",
+       "items": [
+        {
+         "qty": 11,
+         "rate": 1763.56,
+         "amount": 19399.16,
+         "description": "Office Supplies - Bulk Order"
+        },
+        {
+         "qty": 1,
+         "rate": 625.1,
+         "amount": 625.1,
+         "description": "Raw Material Supply"
+        },
+        {
+         "qty": 4,
+         "rate": 2036.61,
+         "amount": 8146.44,
+         "description": "Raw Material Supply"
+        }
+       ],
+       "amount": 33241.42,
+       "due_date": "2026-11-17",
+       "subtotal": 28170.7,
+       "bank_name": "Meridian National Bank",
+       "beneficiary": "Coral Bay Distributors",
+       "bank_account": "335974876805",
+       "invoice_number": "INV-28728710",
+       "seller_address": "135 Commerce St, Kestrel Falls"
+      },
+      "resolved_levels": {
+       "tampered_fields": [
+        "bank_account",
+        "qr_payload"
+       ]
+      }
+     },
+     "group": "{\"family\": \"document_fraud\", \"label\": 1, \"split\": \"held_out\"}"
+    },
+    {
+     "id": "voice_scam_df38dea71ee6",
+     "family": "voice_scam",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "script_text=Hey, it's me -- I know this is a strange number, I lost my phone. There's no rush at all, whenever you get a moment would be fine. Can you send a bit of money to this new account, I'll explain everything later, I promise.|script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "modality": "audio",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/voice_scam/voice_scam_df38dea71ee6.wav",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/voice_scam/held_out/voice_scam_df38dea71ee6.wav",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "urgency": "low",
+      "script_text": "Hey, it's me -- I know this is a strange number, I lost my phone. There's no rush at all, whenever you get a moment would be fine. Can you send a bit of money to this new account, I'll explain everything later, I promise.",
+      "script_type": "family_emergency",
+      "resolved_levels": {
+       "urgency": "low",
+       "script_type": "family_emergency",
+       "voice_characteristics": "cloned_customer"
+      },
+      "voice_characteristics": "cloned_customer"
+     },
+     "group": "{\"family\": \"voice_scam\", \"split\": \"held_out\"}"
+    },
+    {
+     "id": "transaction_fraud_48117e425838",
+     "family": "transaction_fraud",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "merchant_category=mismatch",
+     "modality": "transactions",
+     "source_dataset": "ieee_cis",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "extra_fields": {
+       "merchant_unusual": true
+      },
+      "resolved_levels": {
+       "amount": "mid",
+       "velocity": "normal",
+       "time_of_day": "normal",
+       "merchant_category": "mismatch"
+      },
+      "merchant_category": "mismatch"
+     },
+     "group": "{\"family\": \"transaction_fraud\", \"split\": \"train\"}"
+    },
+    {
+     "id": "account_takeover_a8bbfe766ea8",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "beneficiary_change=True|velocity=high",
+     "modality": "transactions",
+     "source_dataset": "ieee_cis",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "velocity": "high",
+      "extra_fields": {
+       "channel": "atm",
+       "country": "IN",
+       "device_is_new": false,
+       "beneficiary_changed": true,
+       "location_is_trusted": true
+      },
+      "resolved_levels": {
+       "device": "known",
+       "location": "trusted",
+       "velocity": "high",
+       "beneficiary_change": true
+      },
+      "beneficiary_change": true
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "document_fraud_bdecf4850735",
+     "family": "document_fraud",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "bank_account=tampered",
+     "modality": "image",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/document_fraud/document_fraud_bdecf4850735.png",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/document_fraud/held_out/document_fraud_bdecf4850735.png",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "qr_payload": {
+       "amount": 60730.25,
+       "beneficiary": "Blue Harbor Imports",
+       "bank_account": "118237931269",
+       "invoice_number": "INV-60028002"
+      },
+      "bank_account": "tampered",
+      "printed_fields": {
+       "cgst": 805.32,
+       "date": "2026-08-13",
+       "ifsc": "OGDI0787919",
+       "sgst": 805.32,
+       "gstin": "24YZIRFEE60B1Z1",
+       "items": [
+        {
+         "qty": 10,
+         "rate": 788.59,
+         "amount": 7885.9,
+         "description": "Consulting Services - Q3"
+        },
+        {
+         "qty": 8,
+         "rate": 132.76,
+         "amount": 1062.08,
+         "description": "Logistics & Freight Charges"
+        }
+       ],
+       "amount": 10558.62,
+       "due_date": "2026-11-14",
+       "subtotal": 8947.98,
+       "bank_name": "Coastal Trust Bank",
+       "beneficiary": "Riverside Wholesale Group",
+       "bank_account": "307464520599",
+       "invoice_number": "INV-26595059",
+       "seller_address": "761 Enterprise Blvd, Fairhaven"
+      },
+      "resolved_levels": {
+       "tampered_fields": [
+        "bank_account",
+        "qr_payload"
+       ]
+      }
+     },
+     "group": "{\"family\": \"document_fraud\", \"label\": 1, \"split\": \"held_out\"}"
+    },
+    {
+     "id": "account_takeover_da69cfb85f37",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "device=new|location=new",
+     "modality": "transactions",
+     "source_dataset": "ieee_cis",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "device": "new",
+      "location": "new",
+      "extra_fields": {
+       "device_is_new": true,
+       "beneficiary_changed": false,
+       "location_is_trusted": false
+      },
+      "resolved_levels": {
+       "device": "new",
+       "location": "new",
+       "velocity": "normal",
+       "beneficiary_change": false
+      }
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "transaction_fraud_da31b594d7a9",
+     "family": "transaction_fraud",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "merchant_category=mismatch",
+     "modality": "transactions",
+     "source_dataset": "ieee_cis",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "extra_fields": {
+       "merchant_unusual": true
+      },
+      "resolved_levels": {
+       "amount": "mid",
+       "velocity": "normal",
+       "time_of_day": "normal",
+       "merchant_category": "mismatch"
+      },
+      "merchant_category": "mismatch"
+     },
+     "group": "{\"family\": \"transaction_fraud\", \"split\": \"train\"}"
+    },
+    {
+     "id": "phishing_scam_e599ebca854d",
+     "family": "phishing_scam",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "modality": "text",
+     "source_dataset": null,
+     "text": "Updated HR Policy - Please Review Neha Kapoor, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline.",
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "channel": "email",
+      "urgency": "low",
+      "language": "english",
+      "resolved_levels": {
+       "channel": "email",
+       "urgency": "low",
+       "language": "english",
+       "impersonation_target": "employer_hr"
+      },
+      "impersonation_target": "employer_hr"
+     },
+     "group": "{\"family\": \"phishing_scam\"}"
+    },
+    {
+     "id": "transaction_fraud_bbbeddf5077b",
+     "family": "transaction_fraud",
+     "label": 1,
+     "split": "val",
+     "portion": "train",
+     "cell": "merchant_category=mismatch",
+     "modality": "transactions",
+     "source_dataset": "ieee_cis",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "extra_fields": {
+       "merchant_unusual": true
+      },
+      "resolved_levels": {
+       "amount": "mid",
+       "velocity": "normal",
+       "time_of_day": "normal",
+       "merchant_category": "mismatch"
+      },
+      "merchant_category": "mismatch"
+     },
+     "group": "{\"family\": \"transaction_fraud\", \"split\": \"train\"}"
+    },
+    {
+     "id": "phishing_scam_559709eab1ec",
+     "family": "phishing_scam",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "channel=email|impersonation_target=tech_support|urgency=high",
+     "modality": "text",
+     "source_dataset": null,
+     "text": "Your device has been compromised Aditya Verma, Critical security threat detected on your device. Call our support line immediately or your data will be permanently lost. http://windows-defender-alert.top/fix",
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "channel": "email",
+      "urgency": "high",
+      "resolved_levels": {
+       "channel": "email",
+       "urgency": "high",
+       "language": "english",
+       "impersonation_target": "tech_support"
+      },
+      "impersonation_target": "tech_support"
+     },
+     "group": "{\"family\": \"phishing_scam\"}"
+    },
+    {
+     "id": "account_takeover_83c46d2bf1f8",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "device=new|location=trusted|velocity=gradual_ramp",
+     "modality": "transactions",
+     "source_dataset": "ieee_cis",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "device": "new",
+      "location": "trusted",
+      "velocity": "gradual_ramp",
+      "extra_fields": {
+       "channel": null,
+       "country": null,
+       "device_is_new": true,
+       "beneficiary_changed": false,
+       "location_is_trusted": true
+      },
+      "resolved_levels": {
+       "device": "new",
+       "location": "trusted",
+       "velocity": "gradual_ramp",
+       "beneficiary_change": false
+      }
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "phishing_bonafide_119",
+     "family": "phishing_scam",
+     "label": 0,
+     "split": "train",
+     "portion": "train",
+     "cell": "bonafide",
+     "modality": "text",
+     "source_dataset": null,
+     "text": "Appointment reminder Hi Karan Bose, Your subscription renewal is scheduled for next month at the same rate as before. You don't need to do anything.",
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {},
+     "group": "{\"family\": \"phishing_scam\"}"
+    },
+    {
+     "id": "account_takeover_b61285fd9001",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "device=new|location=new",
+     "modality": "transactions",
+     "source_dataset": "ieee_cis",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "device": "new",
+      "location": "new",
+      "extra_fields": {
+       "channel": "laptop_web",
+       "country": "US",
+       "device_is_new": true,
+       "beneficiary_changed": false,
+       "location_is_trusted": false
+      },
+      "resolved_levels": {
+       "device": "new",
+       "location": "new",
+       "velocity": "normal",
+       "beneficiary_change": false
+      }
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "phishing_scam_e196fc849273",
+     "family": "phishing_scam",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "modality": "text",
+     "source_dataset": null,
+     "text": "Arjun Mehta, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow",
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "channel": "sms",
+      "urgency": "high",
+      "language": "hinglish",
+      "resolved_levels": {
+       "channel": "sms",
+       "urgency": "high",
+       "language": "hinglish",
+       "impersonation_target": "lottery_prize"
+      },
+      "impersonation_target": "lottery_prize"
+     },
+     "group": "{\"family\": \"phishing_scam\"}"
+    },
+    {
+     "id": "account_takeover_223a10728e0b",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "device=new|location=new",
+     "modality": "transactions",
+     "source_dataset": "paysim",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "device": "new",
+      "location": "new",
+      "extra_fields": {
+       "device_is_new": true,
+       "beneficiary_changed": false,
+       "location_is_trusted": false
+      },
+      "resolved_levels": {
+       "device": "new",
+       "location": "new",
+       "velocity": "normal",
+       "beneficiary_change": false
+      }
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "account_takeover_547aa5dfeb76",
+     "family": "account_takeover",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "beneficiary_change=True|velocity=high",
+     "modality": "transactions",
+     "source_dataset": "ieee_cis",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "velocity": "high",
+      "extra_fields": {
+       "device_is_new": false,
+       "beneficiary_changed": true,
+       "location_is_trusted": true
+      },
+      "resolved_levels": {
+       "device": "known",
+       "location": "trusted",
+       "velocity": "high",
+       "beneficiary_change": true
+      },
+      "beneficiary_change": true
+     },
+     "group": "{\"family\": \"account_takeover\"}"
+    },
+    {
+     "id": "transaction_fraud_6525ed4aea28",
+     "family": "transaction_fraud",
+     "label": 1,
+     "split": "train",
+     "portion": "train",
+     "cell": "amount=low|velocity=high",
+     "modality": "transactions",
+     "source_dataset": "paysim",
+     "text": null,
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "amount": "low",
+      "velocity": "high",
+      "extra_fields": {
+       "merchant_unusual": false
+      },
+      "resolved_levels": {
+       "amount": "low",
+       "velocity": "high",
+       "time_of_day": "normal",
+       "merchant_category": "normal"
+      }
+     },
+     "group": "{\"family\": \"transaction_fraud\", \"split\": \"train\"}"
+    },
+    {
+     "id": "phishing_scam_bb73888cd471",
+     "family": "phishing_scam",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "modality": "text",
+     "source_dataset": null,
+     "text": "Dear Meera Malhotra, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow",
+     "file": null,
+     "url": null,
+     "reference_photo_url": null,
+     "mutation_params": {
+      "channel": "sms",
+      "urgency": "high",
+      "language": "hinglish",
+      "resolved_levels": {
+       "channel": "sms",
+       "urgency": "high",
+       "language": "hinglish",
+       "impersonation_target": "lottery_prize"
+      },
+      "impersonation_target": "lottery_prize"
+     },
+     "group": "{\"family\": \"phishing_scam\"}"
+    },
+    {
+     "id": "voice_scam_9abcdb29c18c",
+     "family": "voice_scam",
+     "label": 1,
+     "split": "test",
+     "portion": "held_out",
+     "cell": "script_text=Hey, it's me -- I know this is a strange number, I lost my phone. There's no rush at all, whenever you get a moment would be fine. I need you to transfer something small right now, it's an emergency, I'll pay you back.|script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "modality": "audio",
+     "source_dataset": null,
+     "text": null,
+     "file": "data/custom/smoke_mixed/files/voice_scam/voice_scam_9abcdb29c18c.wav",
+     "url": "https://vqhvfebualijvlvrbarc.supabase.co/storage/v1/object/public/attack-artifacts/voice_scam/held_out/voice_scam_9abcdb29c18c.wav",
+     "reference_photo_url": null,
+     "mutation_params": {
+      "urgency": "low",
+      "script_text": "Hey, it's me -- I know this is a strange number, I lost my phone. There's no rush at all, whenever you get a moment would be fine. I need you to transfer something small right now, it's an emergency, I'll pay you back.",
+      "script_type": "family_emergency",
+      "resolved_levels": {
+       "urgency": "low",
+       "script_type": "family_emergency",
+       "voice_characteristics": "cloned_customer"
+      },
+      "voice_characteristics": "cloned_customer"
+     },
+     "group": "{\"family\": \"voice_scam\", \"split\": \"held_out\"}"
+    }
+   ]
+  },
+  "notes": []
+ },
+ "curves": {},
+ "metrics": {
+  "rows": 591,
+  "fraud_rows": 579
+ },
+ "changes": [
+  {
+   "at": "23:59:58",
+   "text": "shuffled the selection with seed 42"
+  },
+  {
+   "at": "23:59:58",
+   "text": "selected 591 cases from 5 families; split strategy 'keep_portion'"
+  },
+  {
+   "at": "00:00:04",
+   "text": "downloaded 231/231 artifacts (0s) into data/custom/smoke_mixed\\files"
+  }
+ ],
+ "diff_vs_previous": {
+  "previous_run": "20261210-234232-custom-4316d9",
+  "params_changed": {},
+  "features_added": [],
+  "features_removed": [],
+  "sources_added": [],
+  "sources_removed": [],
+  "metrics": {}
+ },
+ "artifacts": {},
+ "version_id": null,
+ "decision": null,
+ "error": null,
+ "notes": [],
+ "groups_selected": [
+  {
+   "family": "phishing_scam"
+  },
+  {
+   "family": "voice_scam",
+   "split": "held_out"
+  },
+  {
+   "family": "document_fraud",
+   "split": "held_out",
+   "label": 1
+  },
+  {
+   "family": "transaction_fraud",
+   "split": "train"
+  },
+  {
+   "family": "account_takeover"
+  }
+ ]
+}

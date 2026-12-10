@@ -44,3 +44,16 @@ colab_document_fraud_package.tar.gz
 
 # Tiny tabular attack tables shipped in the image (see backend/tools/ensure_processed.py)
 !backend/seed_data/processed/*.parquet
+
+# FraudShield desktop (Tauri) build output
+desktop/dist/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+# v2 smoke-run models (never champions; regenerate any time)
+backend/defend/models/v2/*__smoke/
+
+# v2 setup script outputs
+dist_app/
+data/custom/
+data/generated/setup_markers/
+data/generated/setup_logs/

@@ -1,0 +1,4 @@
+[run] 20261210-222246-ieee_cis-e442f7 · redteam · ieee_cis · red team init
+probe set: 1,613 rows, 288 episodes over 36 cells (4 held out) -> /home/claude/repo/data/generated/redteam_v2/ieee_cis/probe.parquet
+[change] probe set: 1,613 rows, 288 episodes over 36 cells (4 held out) -> /home/claude/repo/data/generated/redteam_v2/ieee_cis/probe.parquet
+[run] 20261210-222246-ieee_cis-e442f7 succeeded in 8.3s

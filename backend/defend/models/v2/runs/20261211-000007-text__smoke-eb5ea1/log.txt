@@ -1,0 +1,11 @@
+[run] 20261211-000007-text__smoke-eb5ea1 · smoke · text__smoke · tfidf_lr (phishing / scam text)
+[change] trained on 60 of our own train-portion scam cases (held-out cells stay test-only)
+   tfidf_lr C=0.5: val PR-AUC 0.9722
+   tfidf_lr C=2.0: val PR-AUC 0.9802
+   tfidf_lr C=8.0: val PR-AUC 0.9835
+   tfidf_lr C=32.0: val PR-AUC 0.9844
+[change] thresholds calibrated per source: each test set uses the 1%-FPR threshold of its own validation slice
+   [difraud_test] n=2000 pos=678 recall_at_global_val_threshold=0.9012 roc_auc=0.9938 pr_auc=0.9896 eer=0.0415 recall_at_1pct_fpr=0.9012 fpr_at_val_1pct_threshold=0.0113 recall_at_0.1pct_fpr=0.7611
+   [own] n=52 pos=50 recall_at_global_val_threshold=0.4000 roc_auc=0.5200 pr_auc=0.9603 eer=0.5800 recall_at_1pct_fpr=0.4000 fpr_at_val_1pct_threshold=0.5000 recall_at_0.1pct_fpr=0.0000
+[registry] text__smoke-20261211-000052-0963: test set differs from the champion's (different data range or --nrows); not comparable, champion kept
+[run] 20261211-000007-text__smoke-eb5ea1 succeeded in 44.1s

@@ -1,0 +1,174 @@
+{
+  "rounds": 1,
+  "posterior": {
+    "card_testing|low|burst|keep": [
+      1.0,
+      1.0
+    ],
+    "card_testing|low|burst|swap": [
+      1.0,
+      1.0
+    ],
+    "card_testing|low|spread|keep": [
+      1.0,
+      1.0
+    ],
+    "card_testing|low|spread|swap": [
+      1.0,
+      1.0
+    ],
+    "card_testing|mid|burst|keep": [
+      1.0,
+      1.0
+    ],
+    "card_testing|mid|burst|swap": [
+      1.0,
+      1.0
+    ],
+    "card_testing|mid|spread|keep": [
+      1.0,
+      1.0
+    ],
+    "card_testing|mid|spread|swap": [
+      1.0,
+      1.0
+    ],
+    "card_testing|high|burst|keep": [
+      1.0,
+      1.0
+    ],
+    "card_testing|high|burst|swap": [
+      1.0,
+      1.0
+    ],
+    "card_testing|high|spread|keep": [
+      1.0,
+      1.0
+    ],
+    "account_takeover|low|burst|keep": [
+      1.0,
+      1.0
+    ],
+    "account_takeover|low|burst|swap": [
+      1.0,
+      1.0
+    ],
+    "account_takeover|low|spread|keep": [
+      1.0,
+      1.0
+    ],
+    "account_takeover|low|spread|swap": [
+      1.0,
+      1.0
+    ],
+    "account_takeover|mid|burst|keep": [
+      1.0,
+      1.0
+    ],
+    "account_takeover|mid|burst|swap": [
+      1.0,
+      1.0
+    ],
+    "account_takeover|mid|spread|swap": [
+      1.0,
+      1.0
+    ],
+    "account_takeover|high|burst|keep": [
+      1.0,
+      1.0
+    ],
+    "account_takeover|high|spread|keep": [
+      1.0,
+      1.0
+    ],
+    "account_takeover|high|spread|swap": [
+      1.0,
+      1.0
+    ],
+    "bust_out|low|burst|keep": [
+      1.0,
+      1.0
+    ],
+    "bust_out|low|spread|keep": [
+      1.0,
+      1.0
+    ],
+    "bust_out|low|spread|swap": [
+      1.0,
+      1.0
+    ],
+    "bust_out|mid|burst|keep": [
+      1.0,
+      1.0
+    ],
+    "bust_out|mid|burst|swap": [
+      1.0,
+      1.0
+    ],
+    "bust_out|mid|spread|keep": [
+      1.0,
+      1.0
+    ],
+    "bust_out|mid|spread|swap": [
+      1.0,
+      1.0
+    ],
+    "bust_out|high|burst|keep": [
+      1.0,
+      1.0
+    ],
+    "bust_out|high|burst|swap": [
+      1.0,
+      1.0
+    ],
+    "bust_out|high|spread|keep": [
+      1.0,
+      1.0
+    ],
+    "bust_out|high|spread|swap": [
+      1.0,
+      1.0
+    ]
+  },
+  "history": [
+    {
+      "round": 1,
+      "budget": 300,
+      "allocation": {
+        "account_takeover|low|spread|keep": 16,
+        "card_testing|low|spread|keep": 14,
+        "bust_out|high|burst|swap": 13,
+        "bust_out|low|burst|keep": 12,
+        "account_takeover|mid|burst|swap": 12,
+        "card_testing|mid|spread|keep": 12,
+        "card_testing|high|spread|keep": 12,
+        "card_testing|high|burst|swap": 12,
+        "bust_out|mid|spread|keep": 11,
+        "bust_out|low|spread|keep": 11,
+        "bust_out|low|spread|swap": 11,
+        "account_takeover|mid|burst|keep": 11,
+        "account_takeover|mid|spread|swap": 10,
+        "card_testing|high|burst|keep": 10,
+        "card_testing|mid|burst|swap": 10,
+        "card_testing|low|burst|keep": 10,
+        "card_testing|low|burst|swap": 9,
+        "bust_out|mid|burst|keep": 9,
+        "account_takeover|high|spread|keep": 9,
+        "account_takeover|low|spread|swap": 9,
+        "bust_out|mid|burst|swap": 8,
+        "account_takeover|high|burst|keep": 8,
+        "card_testing|mid|spread|swap": 8,
+        "bust_out|high|spread|keep": 7,
+        "card_testing|low|spread|swap": 7,
+        "account_takeover|low|burst|swap": 7,
+        "account_takeover|high|spread|swap": 7,
+        "bust_out|high|burst|keep": 7,
+        "account_takeover|low|burst|keep": 5,
+        "bust_out|mid|spread|swap": 5,
+        "bust_out|high|spread|swap": 4,
+        "card_testing|mid|burst|keep": 4
+      },
+      "rows": 1780
+    }
+  ]
+}

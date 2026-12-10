@@ -1,0 +1,8 @@
+[run] 20261210-222233-ibm_aml__smoke-e779cf · smoke · ibm_aml__smoke · lightgbm / full
+=== ibm_aml / full / lightgbm: 21 features | train 16,277 (2,725 fraud, 2,278 synthetic) | val 2,989 | test 3,012 | probes 4,566
+[change] added 2,278 red-team training rows from rounds 1..1 and scored 4,566 frozen probe rows separately
+[change] adaptive loop round 1: bandit-targeted red-team batch added to training
+[test] ROC-AUC 0.4830  PR-AUC 0.0301 (random 0.0272)  recall@0.1%FPR 0.0122  best_iter 12  0s
+   red-team probes @0.1%FPR: recall 1.000 (train cells 1.0, held-out 1.0)
+[registry] ibm_aml__smoke-20261210-222235-cbd8: promoted: PR-AUC +0.0016, recall@0.1%FPR +0.0122, adversarial-probe recall +1.0000 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)
+[run] 20261210-222233-ibm_aml__smoke-e779cf succeeded in 0.3s

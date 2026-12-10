@@ -1,0 +1,10 @@
+[run] 20261210-231301-text__smoke-ed4038 · smoke · text__smoke · tfidf_lr (phishing / scam text)
+[change] trained on 373 of our own train-portion scam cases (held-out cells stay test-only)
+   tfidf_lr C=0.5: val PR-AUC 0.9792
+   tfidf_lr C=2.0: val PR-AUC 0.9860
+   tfidf_lr C=8.0: val PR-AUC 0.9887
+   tfidf_lr C=32.0: val PR-AUC 0.9894
+   [difraud_test] n=2186 pos=736 roc_auc=0.9954 pr_auc=0.9922 eer=0.0349 recall_at_1pct_fpr=0.9185 fpr_at_val_1pct_threshold=0.0090 recall_at_0.1pct_fpr=0.8166
+   [own] n=339 pos=300 roc_auc=0.9856 pr_auc=0.9981 eer=0.0996 recall_at_1pct_fpr=0.5467 fpr_at_val_1pct_threshold=0.0000 recall_at_0.1pct_fpr=0.1133
+[registry] text__smoke-20261210-231404-38a3: first version for this domain
+[run] 20261210-231301-text__smoke-ed4038 succeeded in 61.5s

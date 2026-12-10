@@ -1,0 +1,15 @@
+[run] 20261210-222306-ieee_cis__smoke-0fa09d · smoke · ieee_cis__smoke · lightgbm / full
+=== ieee_cis / full / lightgbm: 448 features | train 84,000 (2,235 fraud, 0 synthetic) | val 18,000 | test 18,000 | probes 1,613
+[200]	train's average_precision: 0.994171	val's average_precision: 0.608014
+[400]	train's average_precision: 0.999997	val's average_precision: 0.626264
+[600]	train's average_precision: 1	val's average_precision: 0.632571
+[800]	train's average_precision: 1	val's average_precision: 0.634491
+[1000]	train's average_precision: 1	val's average_precision: 0.636142
+[1200]	train's average_precision: 1	val's average_precision: 0.638199
+[1400]	train's average_precision: 1	val's average_precision: 0.639248
+[change] added 0 red-team training rows from rounds 1..0 and scored 1,613 frozen probe rows separately
+[change] adaptive loop round 0: real data only, probes attached
+[test] ROC-AUC 0.8990  PR-AUC 0.4596 (random 0.0152)  recall@0.1%FPR 0.2591  best_iter 1462  151s
+   red-team probes @0.1%FPR: recall 0.000 (train cells 0.0, held-out 0.0)
+[registry] ieee_cis__smoke-20261210-222550-1424: first version for this domain
+[run] 20261210-222306-ieee_cis__smoke-0fa09d succeeded in 163.2s

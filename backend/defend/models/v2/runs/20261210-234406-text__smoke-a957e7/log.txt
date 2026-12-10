@@ -1,0 +1,10 @@
+[run] 20261210-234406-text__smoke-a957e7 · smoke · text__smoke · tfidf_lr (phishing / scam text)
+[change] trained on 61 of our own train-portion scam cases (held-out cells stay test-only)
+   tfidf_lr C=0.5: val PR-AUC 0.9721
+   tfidf_lr C=2.0: val PR-AUC 0.9804
+   tfidf_lr C=8.0: val PR-AUC 0.9832
+   tfidf_lr C=32.0: val PR-AUC 0.9843
+[change] thresholds calibrated per source: each test set uses the 1%-FPR threshold of its own validation slice
+   [difraud_test] n=2000 pos=678 recall_at_global_val_threshold=0.8997 roc_auc=0.9939 pr_auc=0.9897 eer=0.0415 recall_at_1pct_fpr=0.9027 fpr_at_val_1pct_threshold=0.0113 recall_at_0.1pct_fpr=0.7625
+   [own] n=50 pos=50 recall_at_1pct_fpr=0.4200
+[run] 20261210-234406-text__smoke-a957e7 succeeded in 50.3s

@@ -1,0 +1,6 @@
+[run] 20261210-234232-custom-4316d9 · dataset · custom · build dataset smoke_mixed
+[change] shuffled the selection with seed 42
+[change] selected 591 cases from 5 families; split strategy 'keep_portion'
+[change] downloaded 231/231 artifacts (81s) into data/custom/smoke_mixed\files
+built /home/claude/repo/data/custom/smoke_mixed with 591 cases
+[run] 20261210-234232-custom-4316d9 succeeded in 86.4s

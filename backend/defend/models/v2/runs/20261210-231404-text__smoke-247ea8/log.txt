@@ -1,0 +1,23 @@
+[run] 20261210-231404-text__smoke-247ea8 · smoke · text__smoke · minilm_lr (phishing / scam text)
+[change] trained on 373 of our own train-portion scam cases (held-out cells stay test-only)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+   embedded 64/3,329 texts (5s)
+   embedded 1,344/3,329 texts (108s)
+   embedded 2,624/3,329 texts (226s)
+[change] embedded 3,329 new texts with sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (cached)
+   embedded 64/2,242 texts (6s)
+   embedded 1,344/2,242 texts (105s)
+[change] embedded 2,242 new texts with sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (cached)
+   minilm_lr C=0.05: val PR-AUC 0.9524
+   minilm_lr C=0.2: val PR-AUC 0.9513
+   minilm_lr C=1.0: val PR-AUC 0.9479
+   minilm_lr C=5.0: val PR-AUC 0.9412
+   embedded 64/2,179 texts (5s)
+   embedded 1,344/2,179 texts (112s)
+[change] embedded 2,179 new texts with sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (cached)
+   embedded 64/229 texts (1s)
+[change] embedded 229 new texts with sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (cached)
+   [difraud_test] n=2186 pos=736 roc_auc=0.9853 pr_auc=0.9762 eer=0.0578 recall_at_1pct_fpr=0.7283 fpr_at_val_1pct_threshold=0.0041 recall_at_0.1pct_fpr=0.1902
+   [own] n=339 pos=300 roc_auc=0.7681 pr_auc=0.9575 eer=0.2404 recall_at_1pct_fpr=0.0133 fpr_at_val_1pct_threshold=0.0000 recall_at_0.1pct_fpr=0.0000
+[registry] text__smoke-20261210-232509-3c0f: kept champion: PR-AUC -0.0405, recall@0.1%FPR -0.1133, adversarial-probe recall -0.5333 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)
+[run] 20261210-231404-text__smoke-247ea8 succeeded in 665.1s

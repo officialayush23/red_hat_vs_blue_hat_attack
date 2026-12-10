@@ -1,0 +1,8 @@
+[run] 20261210-222223-ibm_aml__smoke-82163c · smoke · ibm_aml__smoke · lightgbm / full
+=== ibm_aml / full / lightgbm: 21 features | train 13,999 (447 fraud, 0 synthetic) | val 2,989 | test 3,012 | probes 4,566
+[change] added 0 red-team training rows from rounds 1..0 and scored 4,566 frozen probe rows separately
+[change] adaptive loop round 0: real data only, probes attached
+[test] ROC-AUC 0.4840  PR-AUC 0.0286 (random 0.0272)  recall@0.1%FPR 0.0000  best_iter 9  0s
+   red-team probes @0.1%FPR: recall 0.000 (train cells 0.0, held-out 0.0)
+[registry] ibm_aml__smoke-20261210-222225-9678: first version for this domain
+[run] 20261210-222223-ibm_aml__smoke-82163c succeeded in 0.4s

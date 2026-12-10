@@ -1,0 +1,7 @@
+[run] 20261210-232509-text__smoke-1bd163 · smoke · text__smoke · hybrid_lgbm (phishing / scam text)
+[change] trained on 373 of our own train-portion scam cases (held-out cells stay test-only)
+[200]	train's average_precision: 1	val's average_precision: 0.976836
+   [difraud_test] n=2186 pos=736 roc_auc=0.9869 pr_auc=0.9778 eer=0.0613 recall_at_1pct_fpr=0.8084 fpr_at_val_1pct_threshold=0.0083 recall_at_0.1pct_fpr=0.6019
+   [own] n=339 pos=300 roc_auc=0.7953 pr_auc=0.9641 eer=0.2810 recall_at_1pct_fpr=0.0733 fpr_at_val_1pct_threshold=0.0000 recall_at_0.1pct_fpr=0.0000
+[registry] text__smoke-20261210-232516-6fc4: kept champion: PR-AUC -0.0340, recall@0.1%FPR -0.1133, adversarial-probe recall -0.4733 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)
+[run] 20261210-232509-text__smoke-1bd163 succeeded in 6.8s

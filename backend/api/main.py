@@ -90,6 +90,10 @@ app = FastAPI(title="FraudShield Evaluation & Generation API", version="0.2.0")
 _default_origins = [
     "http://localhost:5173", "http://127.0.0.1:5173",
     "http://localhost:4173", "http://127.0.0.1:4173",
+    # FraudShield desktop (desktop/): Vite dev on 5174, and the Tauri window's
+    # own origin (http://tauri.localhost on Windows, tauri://localhost elsewhere)
+    "http://localhost:5174", "http://127.0.0.1:5174",
+    "http://tauri.localhost", "https://tauri.localhost", "tauri://localhost",
 ]
 _extra_origins = [o.strip() for o in os.environ.get("CORS_ALLOWED_ORIGINS", "").split(",") if o.strip()]
 # Vercel mints a brand-new hostname for every preview deploy, so pinning
@@ -108,6 +112,14 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# v2: model registry, improvement ledger, red-team state and local training
+# jobs (docs/RESEARCH_ROADMAP_V2.md). Read by the desktop app's Model Lab.
+try:  # started from backend/ (uvicorn api.main:app) or from the repo root (uvicorn backend.api.main:app)
+    from api.v2_routes import router as v2_router  # noqa: E402
+except ImportError:
+    from backend.api.v2_routes import router as v2_router  # noqa: E402
+app.include_router(v2_router)
 
 # run_id -> run state dict, one registry per job type. In-memory by
 # design -- see module docstring.

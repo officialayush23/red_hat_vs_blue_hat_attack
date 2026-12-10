@@ -1,0 +1,4 @@
+[run] 20261210-233612-text-549751 · redteam · text · text red team: fill urgency x link cells + hard negatives
+[change] generated 1200 scam messages over 240 cells (urgency x link x channel x language; held-out targets excluded) and 800 hard legitimate look-alikes
+wrote 1200 scams -> /home/claude/repo/data/generated/phishing_attacks_v2/train and 800 legit -> /home/claude/repo/data/generated/phishing_bonafide_v2
+[run] 20261210-233612-text-549751 succeeded in 0.2s

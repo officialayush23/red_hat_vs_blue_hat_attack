@@ -1,0 +1,14 @@
+[run] 20261210-221551-paysim__smoke-077674 · smoke · paysim__smoke · catboost / no_balance_artifacts
+=== paysim / no_balance_artifacts / catboost: 23 features | train 1,647,402 (1,796 fraud, 0 synthetic) | val 360,911 | test 373,869 | probes 0
+0:	learn: 0.0008020	test: 0.0004878	best: 0.0004878 (0)	total: 1s	remaining: 13m 21s
+200:	learn: 0.9715107	test: 0.9446670	best: 0.9455131 (190)	total: 3m 37s	remaining: 10m 49s
+Stopped by overfitting detector  (80 iterations wait)
+
+bestTest = 0.9455130768
+bestIteration = 190
+
+Shrink model to first 191 iterations.
+[change] model family lightgbm -> catboost
+[test] ROC-AUC 0.9994  PR-AUC 0.9302 (random 0.0006)  recall@0.1%FPR 0.9862  best_iter 191  306s
+[registry] paysim__smoke-20261210-222059-94ae: promoted: PR-AUC +0.0087, recall@0.1%FPR +0.0092 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)
+[run] 20261210-221551-paysim__smoke-077674 succeeded in 307.8s

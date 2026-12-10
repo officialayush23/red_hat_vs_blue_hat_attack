@@ -1,0 +1,4 @@
+[run] 20261210-222227-ibm_aml-1d0f4b · redteam · ibm_aml · red team round
+round 1: generated 2,278 rows / 300 episodes; bandit allocation (top): fan_in|high|spread|cross=13, fan_in|mid|spread|cross=10, scatter_gather|mid|spread|same=10, fan_out|high|burst|same=10, bipartite|mid|spread|cross=9, scatter_gather|high|spread|same=9
+[change] round 1: generated 2,278 rows / 300 episodes; bandit allocation (top): fan_in|high|spread|cross=13, fan_in|mid|spread|cross=10, scatter_gather|mid|spread|same=10, fan_out|high|burst|same=10, bipartite|mid|spread|cross=9, scatter_gather|high|spread|same=9
+[run] 20261210-222227-ibm_aml-1d0f4b succeeded in 0.1s

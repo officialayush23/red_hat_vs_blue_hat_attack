@@ -86,3 +86,8 @@ qrcode>=7.4
 # additional install: it falls back to a direct REST call over `requests`
 # (already a dependency above).
 google-genai>=1.0.0
+
+# v2 (2026-12-10): CatBoost baseline family (defend/v2/train_v2.py) and streamed
+# Hugging Face datasets for the media detectors (defend/v2/train_voice_v2.py, train_face_v2.py)
+catboost>=1.2
+huggingface_hub>=0.24

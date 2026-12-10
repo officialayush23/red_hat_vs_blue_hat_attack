@@ -1,0 +1,284 @@
+{
+  "rounds": 1,
+  "posterior": {
+    "fan_out|low|burst|same": [
+      1.0,
+      1.0
+    ],
+    "fan_out|low|burst|cross": [
+      1.0,
+      1.0
+    ],
+    "fan_out|low|spread|same": [
+      1.0,
+      1.0
+    ],
+    "fan_out|low|spread|cross": [
+      1.0,
+      1.0
+    ],
+    "fan_out|mid|burst|same": [
+      1.0,
+      1.0
+    ],
+    "fan_out|mid|burst|cross": [
+      1.0,
+      1.0
+    ],
+    "fan_out|mid|spread|same": [
+      1.0,
+      1.0
+    ],
+    "fan_out|mid|spread|cross": [
+      1.0,
+      1.0
+    ],
+    "fan_out|high|burst|same": [
+      1.0,
+      1.0
+    ],
+    "fan_out|high|burst|cross": [
+      1.0,
+      1.0
+    ],
+    "fan_out|high|spread|cross": [
+      1.0,
+      1.0
+    ],
+    "fan_in|low|burst|same": [
+      1.0,
+      1.0
+    ],
+    "fan_in|low|burst|cross": [
+      1.0,
+      1.0
+    ],
+    "fan_in|low|spread|cross": [
+      1.0,
+      1.0
+    ],
+    "fan_in|mid|burst|same": [
+      1.0,
+      1.0
+    ],
+    "fan_in|mid|burst|cross": [
+      1.0,
+      1.0
+    ],
+    "fan_in|mid|spread|same": [
+      1.0,
+      1.0
+    ],
+    "fan_in|mid|spread|cross": [
+      1.0,
+      1.0
+    ],
+    "fan_in|high|burst|same": [
+      1.0,
+      1.0
+    ],
+    "fan_in|high|burst|cross": [
+      1.0,
+      1.0
+    ],
+    "fan_in|high|spread|same": [
+      1.0,
+      1.0
+    ],
+    "fan_in|high|spread|cross": [
+      1.0,
+      1.0
+    ],
+    "cycle|low|burst|cross": [
+      1.0,
+      1.0
+    ],
+    "cycle|low|spread|same": [
+      1.0,
+      1.0
+    ],
+    "cycle|low|spread|cross": [
+      1.0,
+      1.0
+    ],
+    "cycle|mid|burst|same": [
+      1.0,
+      1.0
+    ],
+    "cycle|mid|burst|cross": [
+      1.0,
+      1.0
+    ],
+    "cycle|mid|spread|same": [
+      1.0,
+      1.0
+    ],
+    "cycle|mid|spread|cross": [
+      1.0,
+      1.0
+    ],
+    "cycle|high|burst|same": [
+      1.0,
+      1.0
+    ],
+    "cycle|high|burst|cross": [
+      1.0,
+      1.0
+    ],
+    "cycle|high|spread|same": [
+      1.0,
+      1.0
+    ],
+    "scatter_gather|low|burst|same": [
+      1.0,
+      1.0
+    ],
+    "scatter_gather|low|burst|cross": [
+      1.0,
+      1.0
+    ],
+    "scatter_gather|low|spread|same": [
+      1.0,
+      1.0
+    ],
+    "scatter_gather|low|spread|cross": [
+      1.0,
+      1.0
+    ],
+    "scatter_gather|mid|burst|same": [
+      1.0,
+      1.0
+    ],
+    "scatter_gather|mid|burst|cross": [
+      1.0,
+      1.0
+    ],
+    "scatter_gather|mid|spread|same": [
+      1.0,
+      1.0
+    ],
+    "scatter_gather|high|burst|same": [
+      1.0,
+      1.0
+    ],
+    "scatter_gather|high|burst|cross": [
+      1.0,
+      1.0
+    ],
+    "scatter_gather|high|spread|same": [
+      1.0,
+      1.0
+    ],
+    "scatter_gather|high|spread|cross": [
+      1.0,
+      1.0
+    ],
+    "bipartite|low|burst|same": [
+      1.0,
+      1.0
+    ],
+    "bipartite|low|burst|cross": [
+      1.0,
+      1.0
+    ],
+    "bipartite|low|spread|same": [
+      1.0,
+      1.0
+    ],
+    "bipartite|low|spread|cross": [
+      1.0,
+      1.0
+    ],
+    "bipartite|mid|burst|same": [
+      1.0,
+      1.0
+    ],
+    "bipartite|mid|spread|same": [
+      1.0,
+      1.0
+    ],
+    "bipartite|mid|spread|cross": [
+      1.0,
+      1.0
+    ],
+    "bipartite|high|burst|same": [
+      1.0,
+      1.0
+    ],
+    "bipartite|high|burst|cross": [
+      1.0,
+      1.0
+    ],
+    "bipartite|high|spread|same": [
+      1.0,
+      1.0
+    ],
+    "bipartite|high|spread|cross": [
+      1.0,
+      1.0
+    ]
+  },
+  "history": [
+    {
+      "round": 1,
+      "budget": 300,
+      "allocation": {
+        "fan_in|high|spread|cross": 13,
+        "fan_in|mid|spread|cross": 10,
+        "scatter_gather|mid|spread|same": 10,
+        "fan_out|high|burst|same": 10,
+        "bipartite|mid|spread|cross": 9,
+        "scatter_gather|high|spread|same": 9,
+        "bipartite|low|burst|same": 8,
+        "scatter_gather|mid|burst|same": 8,
+        "fan_in|high|burst|cross": 8,
+        "fan_out|high|spread|cross": 8,
+        "fan_in|low|burst|same": 8,
+        "cycle|low|spread|cross": 8,
+        "fan_out|low|spread|cross": 7,
+        "bipartite|high|burst|same": 7,
+        "scatter_gather|low|spread|same": 7,
+        "fan_out|mid|spread|cross": 7,
+        "fan_in|mid|spread|same": 7,
+        "cycle|mid|burst|same": 7,
+        "fan_in|low|burst|cross": 7,
+        "scatter_gather|low|burst|cross": 6,
+        "scatter_gather|high|burst|cross": 6,
+        "bipartite|low|spread|same": 6,
+        "fan_in|mid|burst|cross": 6,
+        "scatter_gather|mid|burst|cross": 6,
+        "bipartite|mid|burst|same": 6,
+        "cycle|high|burst|cross": 6,
+        "fan_out|mid|spread|same": 6,
+        "bipartite|low|spread|cross": 5,
+        "cycle|high|spread|same": 5,
+        "fan_in|high|burst|same": 5,
+        "fan_out|low|burst|cross": 5,
+        "bipartite|high|burst|cross": 5,
+        "fan_out|mid|burst|same": 5,
+        "cycle|mid|burst|cross": 4,
+        "fan_in|mid|burst|same": 4,
+        "scatter_gather|low|burst|same": 4,
+        "bipartite|low|burst|cross": 4,
+        "fan_in|low|spread|cross": 4,
+        "fan_out|low|spread|same": 4,
+        "bipartite|mid|spread|same": 4,
+        "cycle|mid|spread|cross": 4,
+        "scatter_gather|high|spread|cross": 3,
+        "bipartite|high|spread|same": 3,
+        "cycle|low|spread|same": 3,
+        "fan_out|low|burst|same": 3,
+        "fan_out|mid|burst|cross": 3,
+        "cycle|high|burst|same": 3,
+        "scatter_gather|high|burst|same": 3,
+        "cycle|mid|spread|same": 3,
+        "cycle|low|burst|cross": 2,
+        "fan_out|high|burst|cross": 2,
+        "bipartite|high|spread|cross": 2,
+        "fan_in|high|spread|same": 1,
+        "scatter_gather|low|spread|cross": 1
+      },
+      "rows": 2278
+    }
+  ]
+}

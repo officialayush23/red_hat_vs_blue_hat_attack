@@ -1,0 +1,8 @@
+[run] 20261210-222059-paysim__smoke-eb4abb · smoke · paysim__smoke · logreg / no_balance_artifacts
+=== paysim / no_balance_artifacts / logreg: 23 features | train 1,647,402 (1,796 fraud, 0 synthetic) | val 360,911 | test 373,869 | probes 0
+   logreg C=0.01: val PR-AUC 0.1501
+   logreg C=0.1: val PR-AUC 0.1236
+   logreg C=1.0: val PR-AUC 0.1205
+   logreg C=10.0: val PR-AUC 0.1167
+[run] FAILED: Can't pickle <function fit_logreg.<locals>.<lambda> at 0x7fe213f9c680>: it's not found as __main__.fit_logreg.<locals>.<lambda>
+[run] 20261210-222059-paysim__smoke-eb4abb failed in 22.0s

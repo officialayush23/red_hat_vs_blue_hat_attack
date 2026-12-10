@@ -1,0 +1,18 @@
+[run] 20261210-223941-document__smoke-ebb2b8 · smoke · document__smoke · forensics_lgbm (invoice tampering)
+train 324 val 86 test 270; computing forensic features ...
+   features 100/324
+   features 200/324
+   features 300/324
+   features 100/270
+   features 200/270
+   features 100/270
+   features 200/270
+   features 100/324
+   features 200/324
+   features 300/324
+[change] added 324 laundered copies (JPEG 60-80, 0.7-0.9x resize, blur) of training images
+[200]	train's average_precision: 0.996507	val's average_precision: 0.723174
+   [own] n=270 pos=240 roc_auc=0.6108 pr_auc=0.9196 eer=0.4292 recall_at_1pct_fpr=0.0583 fpr_at_val_1pct_threshold=0.0333 recall_at_0.1pct_fpr=0.0583
+   [own_laundered] n=270 pos=240 roc_auc=0.5075 pr_auc=0.9030 eer=0.5083 recall_at_1pct_fpr=0.0083 fpr_at_val_1pct_threshold=0.0000 recall_at_0.1pct_fpr=0.0083
+[registry] document__smoke-20261210-224227-ea2e: first version for this domain
+[run] 20261210-223941-document__smoke-ebb2b8 succeeded in 164.5s

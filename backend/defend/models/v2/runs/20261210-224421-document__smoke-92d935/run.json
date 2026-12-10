@@ -1,0 +1,3443 @@
+{
+ "run_id": "20261210-224421-document__smoke-92d935",
+ "kind": "smoke",
+ "domain": "document__smoke",
+ "name": "forensics_lgbm+content (invoice tampering)",
+ "model_family": "forensics_lgbm+content",
+ "tags": [
+  "document",
+  "forensics"
+ ],
+ "status": "succeeded",
+ "started_at": "2026-12-10T22:44:21",
+ "ended_at": "2026-12-10T23:08:53",
+ "duration_s": 1470.2,
+ "command": "python3 backend/defend/v2/train_document_v2.py --smoke --max-per-split 150 --note content features (OCR fields vs QR, arithmetic, vendor master) added after the forensics-only smoke run scored ROC-AUC 0.61",
+ "git": {
+  "commit": null,
+  "dirty": false
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "machine": "vm",
+  "cpu_count": 2,
+  "gpu": null,
+  "packages": {
+   "numpy": "2.5.3",
+   "pandas": "3.0.5",
+   "scikit-learn": "1.9.1",
+   "lightgbm": "4.7.0",
+   "xgboost": "3.4.1",
+   "catboost": "1.2.10",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.27.0",
+   "librosa": "1.0.1",
+   "fastapi": "0.166.0"
+  },
+  "where": "cloud sandbox (smoke test)"
+ },
+ "params": {
+  "with_v1_ocr": false,
+  "content_features": true,
+  "launder_train": true,
+  "block": 32,
+  "max_per_split": 150,
+  "hp.objective": "binary",
+  "hp.learning_rate": 0.03,
+  "hp.num_leaves": 15,
+  "hp.min_child_samples": 10,
+  "hp.feature_fraction": 0.8,
+  "hp.bagging_fraction": 0.8,
+  "hp.bagging_freq": 1,
+  "hp.lambda_l2": 1.0,
+  "hp.verbose": -1,
+  "hp.seed": 42,
+  "hp.metric": "average_precision",
+  "best_iteration": 26
+ },
+ "data": {
+  "sources": [
+   {
+    "kind": "own_generated",
+    "name": "FraudShield generated invoices (attacks + bonafide)",
+    "rows": 386,
+    "fraud_rows": 275,
+    "held_out_cells": [
+     "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "bank_account=tampered|qr_payload=tampered"
+    ],
+    "fingerprint": "own_docs:386"
+   }
+  ],
+  "splits": {
+   "train": {
+    "n": 300,
+    "n_pos": 176,
+    "pos_rate": 0.5866666666666667
+   },
+   "val": {
+    "n": 86,
+    "n_pos": 52,
+    "pos_rate": 0.6046511627906976
+   },
+   "test: own": {
+    "n": 150,
+    "n_pos": 135,
+    "pos_rate": 0.9
+   },
+   "test: own_laundered": {
+    "n": 150,
+    "n_pos": 135,
+    "pos_rate": 0.9
+   }
+  },
+  "features": [
+   {
+    "feature": "ela_block_mean",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.14696026729922215,
+    "std": 0.024078208259593902,
+    "min": 0.06570633133133133,
+    "p50": 0.1528629036836846,
+    "max": 0.19559097290039062,
+    "mean_fraud": 0.14871868431692206,
+    "mean_legit": 0.1444644495966803
+   },
+   {
+    "feature": "ela_block_std",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.3387077416991482,
+    "std": 0.06260679000052086,
+    "min": 0.1372483637693344,
+    "p50": 0.3708410495473539,
+    "max": 0.43700445094649415,
+    "mean_fraud": 0.3431682574596399,
+    "mean_legit": 0.33237668707135365
+   },
+   {
+    "feature": "ela_block_p99",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 1.38207431640625,
+    "std": 0.2601037268937171,
+    "min": 0.5284570312499999,
+    "p50": 1.4921875,
+    "max": 1.9290722656250006,
+    "mean_fraud": 1.404303311434659,
+    "mean_legit": 1.350523484753024
+   },
+   {
+    "feature": "ela_block_max",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 1.6114518229166668,
+    "std": 0.3105878243905925,
+    "min": 0.6455078125,
+    "p50": 1.7099609375,
+    "max": 2.1748046875,
+    "mean_fraud": 1.637451171875,
+    "mean_legit": 1.5745495211693548
+   },
+   {
+    "feature": "ela_block_max_over_median",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 1611451.8229166667,
+    "std": 310587.8243905925,
+    "min": 645507.8125,
+    "p50": 1709960.9375,
+    "max": 2174804.6875,
+    "mean_fraud": 1637451.171875,
+    "mean_legit": 1574549.521169355
+   },
+   {
+    "feature": "ela_block_top1pct_over_median",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 1493485.230942018,
+    "std": 283750.1762800502,
+    "min": 563693.5763888889,
+    "p50": 1579740.0841346155,
+    "max": 2044122.8693181816,
+    "mean_fraud": 1517662.6842728471,
+    "mean_legit": 1459168.8455692285
+   },
+   {
+    "feature": "ela_global_mean",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.14155708019932112,
+    "std": 0.02274211132888322,
+    "min": 0.06289922446012497,
+    "p50": 0.14650646597146988,
+    "max": 0.1930064558982849,
+    "mean_fraud": 0.14319683179597964,
+    "mean_legit": 0.13922969083632192
+   },
+   {
+    "feature": "noise_block_var_mean",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 189.30846339548464,
+    "std": 103.29264778961965,
+    "min": 25.842488104423868,
+    "p50": 230.54093573322743,
+    "max": 308.2121489768804,
+    "mean_fraud": 191.39650936125716,
+    "mean_legit": 186.3447852505172
+   },
+   {
+    "feature": "noise_block_var_std",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 458.002943799427,
+    "std": 258.7012048591582,
+    "min": 69.76737184262419,
+    "p50": 547.6872893080762,
+    "max": 734.5754168230561,
+    "mean_fraud": 462.1352425771562,
+    "mean_legit": 452.13774553426305
+   },
+   {
+    "feature": "noise_block_var_p99",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 2057.798233365885,
+    "std": 1067.9812364759734,
+    "min": 277.3632421874998,
+    "p50": 2445.9324267578127,
+    "max": 3429.052734375,
+    "mean_fraud": 2075.454835094105,
+    "mean_legit": 2032.7372502677672
+   },
+   {
+    "feature": "noise_block_var_max",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 2703.0071419270835,
+    "std": 1369.993369547576,
+    "min": 528.6240234375,
+    "p50": 2982.94091796875,
+    "max": 4699.072265625,
+    "mean_fraud": 2746.287031693892,
+    "mean_legit": 2641.577620967742
+   },
+   {
+    "feature": "noise_block_var_max_over_median",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 2703007141.9270835,
+    "std": 1369993369.547576,
+    "min": 528624023.4375,
+    "p50": 2982940917.96875,
+    "max": 4699072265.625,
+    "mean_fraud": 2746287031.693892,
+    "mean_legit": 2641577620.967742
+   },
+   {
+    "feature": "noise_block_var_top1pct_over_median",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 2366280175.2507024,
+    "std": 1165712706.1061006,
+    "min": 473335720.4861111,
+    "p50": 2729667582.4175825,
+    "max": 3742414362.980769,
+    "mean_fraud": 2393018765.3541307,
+    "mean_legit": 2328328628.007127
+   },
+   {
+    "feature": "edge_block_mean",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.028137813543928972,
+    "std": 0.004481789845191461,
+    "min": 0.02204291765079942,
+    "p50": 0.026932018090914188,
+    "max": 0.037324410501402526,
+    "mean_fraud": 0.028123167327873934,
+    "mean_legit": 0.028158601721555467
+   },
+   {
+    "feature": "edge_block_std",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.059348192804053,
+    "std": 0.008027418055747939,
+    "min": 0.04892462754629451,
+    "p50": 0.05751993396894347,
+    "max": 0.07317664703194504,
+    "mean_fraud": 0.05935537544307623,
+    "mean_legit": 0.05933799809060067
+   },
+   {
+    "feature": "edge_block_p99",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.25772451171874994,
+    "std": 0.045788045996214506,
+    "min": 0.197265625,
+    "p50": 0.23512695312499998,
+    "max": 0.3479199218750001,
+    "mean_fraud": 0.25786221590909086,
+    "mean_legit": 0.25752906060987896
+   },
+   {
+    "feature": "edge_block_max",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.3018489583333333,
+    "std": 0.05821632421061355,
+    "min": 0.2314453125,
+    "p50": 0.28466796875,
+    "max": 0.404296875,
+    "mean_fraud": 0.30214066938920453,
+    "mean_legit": 0.30143491683467744
+   },
+   {
+    "feature": "edge_block_max_over_median",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 301848.9583333333,
+    "std": 58216.32421061355,
+    "min": 231445.3125,
+    "p50": 284667.96875,
+    "max": 404296.875,
+    "mean_fraud": 302140.66938920453,
+    "mean_legit": 301434.9168346774
+   },
+   {
+    "feature": "edge_block_top1pct_over_median",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 283388.80435608956,
+    "std": 55988.96830732614,
+    "min": 217923.6778846154,
+    "p50": 264945.1622596154,
+    "max": 371372.76785714284,
+    "mean_fraud": 283218.431352004,
+    "mean_legit": 283630.6241038238
+   },
+   {
+    "feature": "copymove_matches",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 59.196666666666665,
+    "std": 33.32443531237835,
+    "min": 4.0,
+    "p50": 58.5,
+    "max": 131.0,
+    "mean_fraud": 59.09659090909091,
+    "mean_legit": 59.33870967741935
+   },
+   {
+    "feature": "copymove_per_kp",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.03943357721781661,
+    "std": 0.022178820691041042,
+    "min": 0.0026666666666666666,
+    "p50": 0.03898667554963357,
+    "max": 0.08641160949868074,
+    "mean_fraud": 0.039361144285226635,
+    "mean_legit": 0.03953638525117013
+   },
+   {
+    "feature": "img_w",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 943.6866666666666,
+    "std": 114.35614757803312,
+    "min": 737.0,
+    "p50": 997.0,
+    "max": 1050.0,
+    "mean_fraud": 944.1193181818181,
+    "mean_legit": 943.0725806451613
+   },
+   {
+    "feature": "img_h",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 1258.3266666666666,
+    "std": 152.3889758334098,
+    "min": 983.0,
+    "p50": 1329.5,
+    "max": 1400.0,
+    "mean_fraud": 1258.8806818181818,
+    "mean_legit": 1257.5403225806451
+   },
+   {
+    "feature": "content_n_lines",
+    "dtype": "int64",
+    "null_rate": 0.0,
+    "mean": 34.52,
+    "std": 2.9102577205464124,
+    "min": 30.0,
+    "p50": 35.0,
+    "max": 40.0,
+    "mean_fraud": 34.64204545454545,
+    "mean_legit": 34.346774193548384
+   },
+   {
+    "feature": "content_qr_decoded",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.8,
+    "std": 0.4,
+    "min": 0.0,
+    "p50": 1.0,
+    "max": 1.0,
+    "mean_fraud": 0.8181818181818182,
+    "mean_legit": 0.7741935483870968
+   },
+   {
+    "feature": "content_mismatch_invoice_number",
+    "dtype": "float64",
+    "null_rate": 0.19999999999999996,
+    "mean": 0.2916666666666667,
+    "std": 0.4545296714431548,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 1.0,
+    "mean_fraud": 0.4861111111111111,
+    "mean_legit": 0.0
+   },
+   {
+    "feature": "content_mismatch_beneficiary",
+    "dtype": "float64",
+    "null_rate": 0.3566666666666667,
+    "mean": 0.35751295336787564,
+    "std": 0.4792676095273442,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 1.0,
+    "mean_fraud": 0.5,
+    "mean_legit": 0.1518987341772152
+   },
+   {
+    "feature": "content_mismatch_amount",
+    "dtype": "float64",
+    "null_rate": 0.19999999999999996,
+    "mean": 0.21666666666666667,
+    "std": 0.4119735698102758,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 1.0,
+    "mean_fraud": 0.3611111111111111,
+    "mean_legit": 0.0
+   },
+   {
+    "feature": "content_mismatch_bank_account",
+    "dtype": "float64",
+    "null_rate": 0.20333333333333337,
+    "mean": 0.2510460251046025,
+    "std": 0.4336149425282549,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 1.0,
+    "mean_fraud": 0.4166666666666667,
+    "mean_legit": 0.0
+   },
+   {
+    "feature": "content_total_err",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.05381613131751755,
+    "std": 0.23305964399988852,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 2.0761016425187484,
+    "mean_fraud": 0.09173204201849577,
+    "mean_legit": 6.032451681640955e-17
+   },
+   {
+    "feature": "content_cgst_ne_sgst",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.0033333333333333335,
+    "std": 0.057638721552635275,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 1.0,
+    "mean_fraud": 0.005681818181818182,
+    "mean_legit": 0.0
+   },
+   {
+    "feature": "content_tax_ratio",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.18363333469868312,
+    "std": 0.06282621699546125,
+    "min": 0.1799990881005751,
+    "p50": 0.1800000047014057,
+    "max": 1.2700001829703402,
+    "mean_fraud": 0.18619317409449704,
+    "mean_legit": 0.18000001426591491
+   },
+   {
+    "feature": "content_line_errors",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 1.1033333333333333,
+    "std": 0.9760407550689447,
+    "min": 0.0,
+    "p50": 1.0,
+    "max": 3.0,
+    "mean_fraud": 1.1136363636363635,
+    "mean_legit": 1.0887096774193548
+   },
+   {
+    "feature": "content_items_vs_subtotal_err",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.530099965616059,
+    "std": 0.3898031155437793,
+    "min": 0.0,
+    "p50": 0.542382936502116,
+    "max": 0.9996716561461928,
+    "mean_fraud": 0.53598342727396,
+    "mean_legit": 0.5217492458435544
+   },
+   {
+    "feature": "content_gstin_valid",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 0.0,
+    "mean_fraud": 0.0,
+    "mean_legit": 0.0
+   },
+   {
+    "feature": "content_ifsc_valid",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 1.0,
+    "std": 0.0,
+    "min": 1.0,
+    "p50": 1.0,
+    "max": 1.0,
+    "mean_fraud": 1.0,
+    "mean_legit": 1.0
+   },
+   {
+    "feature": "content_vendor_known",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.7233333333333334,
+    "std": 0.4473502232280903,
+    "min": 0.0,
+    "p50": 1.0,
+    "max": 1.0,
+    "mean_fraud": 0.7386363636363636,
+    "mean_legit": 0.7016129032258065
+   },
+   {
+    "feature": "content_vendor_account_on_file",
+    "dtype": "float64",
+    "null_rate": 0.28,
+    "mean": 0.39351851851851855,
+    "std": 0.48853013632887465,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 1.0,
+    "mean_fraud": 0.0,
+    "mean_legit": 0.9883720930232558
+   }
+  ],
+  "preview": {},
+  "samples": {
+   "train": [
+    {
+     "id": "document_bonafide_047",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_047.png"
+    },
+    {
+     "id": "document_bonafide_115",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_115.png"
+    },
+    {
+     "id": "document_fraud_7dd6fb4c4f98",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_7dd6fb4c4f98.png"
+    },
+    {
+     "id": "document_fraud_2782dedf0d33",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_2782dedf0d33.png"
+    },
+    {
+     "id": "document_fraud_ab8b136d152f",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_ab8b136d152f.png"
+    },
+    {
+     "id": "document_bonafide_104",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_104.png"
+    },
+    {
+     "id": "document_bonafide_128",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_128.png"
+    },
+    {
+     "id": "document_fraud_b18738c856f5",
+     "label": 1,
+     "cell": "amount=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_b18738c856f5.png"
+    },
+    {
+     "id": "document_fraud_0b5b5d0c767d",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_0b5b5d0c767d.png"
+    },
+    {
+     "id": "document_fraud_88acdce4b5a2",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_88acdce4b5a2.png"
+    },
+    {
+     "id": "document_bonafide_038",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_038.png"
+    },
+    {
+     "id": "document_fraud_c49b16ddd168",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_c49b16ddd168.png"
+    },
+    {
+     "id": "document_fraud_27ca7b263f4b",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_27ca7b263f4b.png"
+    },
+    {
+     "id": "document_bonafide_142",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_142.png"
+    },
+    {
+     "id": "document_fraud_9be6b13e0e12",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_9be6b13e0e12.png"
+    },
+    {
+     "id": "document_fraud_bcf27d15ed57",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_bcf27d15ed57.png"
+    },
+    {
+     "id": "document_fraud_a7a62e4e1c26",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_a7a62e4e1c26.png"
+    },
+    {
+     "id": "document_bonafide_103",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_103.png"
+    },
+    {
+     "id": "document_bonafide_111",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_111.png"
+    },
+    {
+     "id": "document_bonafide_126",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_126.png"
+    },
+    {
+     "id": "document_bonafide_174",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_174.png"
+    },
+    {
+     "id": "document_fraud_c93c9943bf98",
+     "label": 1,
+     "cell": "amount=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_c93c9943bf98.png"
+    },
+    {
+     "id": "document_fraud_473346e7cf84",
+     "label": 1,
+     "cell": "qr_payload=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_473346e7cf84.png"
+    },
+    {
+     "id": "document_fraud_8974930b1ec6",
+     "label": 1,
+     "cell": "qr_payload=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_8974930b1ec6.png"
+    },
+    {
+     "id": "document_bonafide_066",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_066.png"
+    },
+    {
+     "id": "document_bonafide_046",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_046.png"
+    },
+    {
+     "id": "document_fraud_deb973676732",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_deb973676732.png"
+    },
+    {
+     "id": "document_fraud_910aee096f97",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_910aee096f97.png"
+    },
+    {
+     "id": "document_bonafide_071",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_071.png"
+    },
+    {
+     "id": "document_bonafide_095",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_095.png"
+    },
+    {
+     "id": "document_bonafide_125",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_125.png"
+    },
+    {
+     "id": "document_bonafide_090",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_090.png"
+    },
+    {
+     "id": "document_fraud_0796e6b8a242",
+     "label": 1,
+     "cell": "amount=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_0796e6b8a242.png"
+    },
+    {
+     "id": "document_fraud_f15c656d080f",
+     "label": 1,
+     "cell": "qr_payload=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_f15c656d080f.png"
+    },
+    {
+     "id": "document_bonafide_084",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_084.png"
+    },
+    {
+     "id": "document_bonafide_020",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_020.png"
+    },
+    {
+     "id": "document_fraud_6436f9864342",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_6436f9864342.png"
+    },
+    {
+     "id": "document_fraud_0dc502b374b6",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_0dc502b374b6.png"
+    },
+    {
+     "id": "document_fraud_4d9db795bfc6",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_4d9db795bfc6.png"
+    },
+    {
+     "id": "document_fraud_555e0081146b",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_555e0081146b.png"
+    }
+   ],
+   "val": [
+    {
+     "id": "document_bonafide_018",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_018.png"
+    },
+    {
+     "id": "document_fraud_152ebab1889b",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_152ebab1889b.png"
+    },
+    {
+     "id": "document_bonafide_144",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_144.png"
+    },
+    {
+     "id": "document_fraud_4faab18ec4d8",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_4faab18ec4d8.png"
+    },
+    {
+     "id": "document_bonafide_101",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_101.png"
+    },
+    {
+     "id": "document_bonafide_180",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_180.png"
+    },
+    {
+     "id": "document_fraud_0a121c2e3094",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_0a121c2e3094.png"
+    },
+    {
+     "id": "document_bonafide_158",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_158.png"
+    },
+    {
+     "id": "document_fraud_d63ae4ee80bd",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_d63ae4ee80bd.png"
+    },
+    {
+     "id": "document_bonafide_040",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_040.png"
+    },
+    {
+     "id": "document_bonafide_198",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_198.png"
+    },
+    {
+     "id": "document_bonafide_004",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_004.png"
+    },
+    {
+     "id": "document_fraud_a27f807bd5bc",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_a27f807bd5bc.png"
+    },
+    {
+     "id": "document_bonafide_191",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_191.png"
+    },
+    {
+     "id": "document_fraud_6bfdd8f759d3",
+     "label": 1,
+     "cell": "amount=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_6bfdd8f759d3.png"
+    },
+    {
+     "id": "document_fraud_1c318cdd6d27",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_1c318cdd6d27.png"
+    },
+    {
+     "id": "document_bonafide_008",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_008.png"
+    },
+    {
+     "id": "document_fraud_ff3eed21c488",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_ff3eed21c488.png"
+    },
+    {
+     "id": "document_fraud_7107be980521",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_7107be980521.png"
+    },
+    {
+     "id": "document_bonafide_152",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_152.png"
+    },
+    {
+     "id": "document_fraud_c9978ab36e3a",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_c9978ab36e3a.png"
+    },
+    {
+     "id": "document_fraud_3529a5354311",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_3529a5354311.png"
+    },
+    {
+     "id": "document_fraud_fa6a371e03a7",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_fa6a371e03a7.png"
+    },
+    {
+     "id": "document_fraud_83839dabd593",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_83839dabd593.png"
+    },
+    {
+     "id": "document_bonafide_118",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_118.png"
+    },
+    {
+     "id": "document_fraud_ae410ba72e82",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_ae410ba72e82.png"
+    },
+    {
+     "id": "document_bonafide_063",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_063.png"
+    },
+    {
+     "id": "document_bonafide_119",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_119.png"
+    },
+    {
+     "id": "document_fraud_84f599d1aab9",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_84f599d1aab9.png"
+    },
+    {
+     "id": "document_fraud_6757a6e4134d",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_6757a6e4134d.png"
+    },
+    {
+     "id": "document_fraud_1190a76a715b",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_1190a76a715b.png"
+    },
+    {
+     "id": "document_fraud_77f46439c637",
+     "label": 1,
+     "cell": "qr_payload=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_77f46439c637.png"
+    },
+    {
+     "id": "document_fraud_f668ab92c56b",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_f668ab92c56b.png"
+    },
+    {
+     "id": "document_fraud_aea77b61b822",
+     "label": 1,
+     "cell": "amount=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_aea77b61b822.png"
+    },
+    {
+     "id": "document_fraud_f9561decedff",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_f9561decedff.png"
+    },
+    {
+     "id": "document_fraud_9e2d3b598489",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_9e2d3b598489.png"
+    },
+    {
+     "id": "document_fraud_5270370d6ab9",
+     "label": 1,
+     "cell": "amount=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_5270370d6ab9.png"
+    },
+    {
+     "id": "document_fraud_7aa688798772",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "/home/claude/repo/data/generated/document_attacks/train/document_fraud_7aa688798772.png"
+    },
+    {
+     "id": "document_bonafide_085",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_085.png"
+    },
+    {
+     "id": "document_bonafide_147",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_147.png"
+    }
+   ],
+   "test: own": [
+    {
+     "id": "document_fraud_074d1927f38a",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_074d1927f38a.png"
+    },
+    {
+     "id": "document_fraud_52ef90ea0457",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_52ef90ea0457.png"
+    },
+    {
+     "id": "document_fraud_56b647852651",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_56b647852651.png"
+    },
+    {
+     "id": "document_fraud_353585449da4",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_353585449da4.png"
+    },
+    {
+     "id": "document_fraud_79b477441106",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_79b477441106.png"
+    },
+    {
+     "id": "document_fraud_dd980eecd4cc",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_dd980eecd4cc.png"
+    },
+    {
+     "id": "document_fraud_8daac9e6c286",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_8daac9e6c286.png"
+    },
+    {
+     "id": "document_fraud_fd8ba1cdea6d",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_fd8ba1cdea6d.png"
+    },
+    {
+     "id": "document_fraud_752b0c2ba50a",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_752b0c2ba50a.png"
+    },
+    {
+     "id": "document_fraud_aa2894e4f526",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_aa2894e4f526.png"
+    },
+    {
+     "id": "document_fraud_7ceba4fa00b0",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_7ceba4fa00b0.png"
+    },
+    {
+     "id": "document_fraud_e0572f5c8a57",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_e0572f5c8a57.png"
+    },
+    {
+     "id": "document_fraud_e46909052e60",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_e46909052e60.png"
+    },
+    {
+     "id": "document_fraud_e766151497dd",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_e766151497dd.png"
+    },
+    {
+     "id": "document_bonafide_110",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_110.png"
+    },
+    {
+     "id": "document_fraud_a9a96d3a258c",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_a9a96d3a258c.png"
+    },
+    {
+     "id": "document_fraud_ea759dd6ecee",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_ea759dd6ecee.png"
+    },
+    {
+     "id": "document_fraud_e1465c9f8b06",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_e1465c9f8b06.png"
+    },
+    {
+     "id": "document_fraud_5a7b625e836e",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_5a7b625e836e.png"
+    },
+    {
+     "id": "document_fraud_f324b0284b0a",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_f324b0284b0a.png"
+    },
+    {
+     "id": "document_fraud_5ae02ccdde5a",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_5ae02ccdde5a.png"
+    },
+    {
+     "id": "document_bonafide_041",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_041.png"
+    },
+    {
+     "id": "document_fraud_f074512c2c02",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_f074512c2c02.png"
+    },
+    {
+     "id": "document_fraud_83b80299849a",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_83b80299849a.png"
+    },
+    {
+     "id": "document_fraud_41c839e01809",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_41c839e01809.png"
+    },
+    {
+     "id": "document_fraud_3f6b497510dd",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_3f6b497510dd.png"
+    },
+    {
+     "id": "document_fraud_ed5018ac3160",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_ed5018ac3160.png"
+    },
+    {
+     "id": "document_bonafide_173",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_173.png"
+    },
+    {
+     "id": "document_bonafide_056",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_056.png"
+    },
+    {
+     "id": "document_bonafide_197",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "/home/claude/repo/data/generated/document_bonafide/document_bonafide_197.png"
+    },
+    {
+     "id": "document_fraud_dc4b77903e00",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_dc4b77903e00.png"
+    },
+    {
+     "id": "document_fraud_aff12f316a1f",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_aff12f316a1f.png"
+    },
+    {
+     "id": "document_fraud_8fd67bb020f4",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_8fd67bb020f4.png"
+    },
+    {
+     "id": "document_fraud_3f2887de75eb",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_3f2887de75eb.png"
+    },
+    {
+     "id": "document_fraud_1e799218b1fc",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_1e799218b1fc.png"
+    },
+    {
+     "id": "document_fraud_11899b78b023",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_11899b78b023.png"
+    },
+    {
+     "id": "document_fraud_a207d98f2f77",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_a207d98f2f77.png"
+    },
+    {
+     "id": "document_fraud_d622b560cd60",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_d622b560cd60.png"
+    },
+    {
+     "id": "document_fraud_04c82bf5cdd5",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_04c82bf5cdd5.png"
+    },
+    {
+     "id": "document_fraud_7c10495330c3",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "/home/claude/repo/data/generated/document_attacks/held_out/document_fraud_7c10495330c3.png"
+    }
+   ]
+  },
+  "notes": []
+ },
+ "curves": {
+  "PR-AUC (average precision)": {
+   "train": [
+    [
+     1,
+     0.9830990572287983
+    ],
+    [
+     2,
+     0.98885833244288
+    ],
+    [
+     3,
+     0.9899331244788424
+    ],
+    [
+     4,
+     0.9914465458460956
+    ],
+    [
+     5,
+     0.997616030319837
+    ],
+    [
+     6,
+     0.9975306595384001
+    ],
+    [
+     7,
+     0.9975061480192763
+    ],
+    [
+     8,
+     0.9975028531403723
+    ],
+    [
+     9,
+     0.9973362722365807
+    ],
+    [
+     10,
+     0.9973620069847637
+    ],
+    [
+     11,
+     0.998406950299874
+    ],
+    [
+     12,
+     0.9984297390341116
+    ],
+    [
+     13,
+     0.9984941393256821
+    ],
+    [
+     14,
+     0.9983988899220967
+    ],
+    [
+     15,
+     0.9983719726328674
+    ],
+    [
+     16,
+     0.9985173045710142
+    ],
+    [
+     17,
+     0.998526791258371
+    ],
+    [
+     18,
+     0.9984625796804774
+    ],
+    [
+     19,
+     0.9984003618308214
+    ],
+    [
+     20,
+     0.9983861200987065
+    ],
+    [
+     21,
+     0.9983349247005303
+    ],
+    [
+     22,
+     0.9983393207001785
+    ],
+    [
+     23,
+     0.998400417279585
+    ],
+    [
+     24,
+     0.998526791258371
+    ],
+    [
+     25,
+     0.998526791258371
+    ],
+    [
+     26,
+     0.9985843117863428
+    ],
+    [
+     27,
+     0.9985749824423361
+    ],
+    [
+     28,
+     0.9986304541340135
+    ],
+    [
+     29,
+     0.9986304541340135
+    ],
+    [
+     30,
+     0.9987309028072358
+    ],
+    [
+     31,
+     0.9986944709947849
+    ],
+    [
+     32,
+     0.9986236361543592
+    ],
+    [
+     33,
+     0.998685252697517
+    ],
+    [
+     34,
+     0.998685252697517
+    ],
+    [
+     35,
+     0.998685252697517
+    ],
+    [
+     36,
+     0.998685252697517
+    ],
+    [
+     37,
+     0.998685252697517
+    ],
+    [
+     38,
+     0.998685252697517
+    ],
+    [
+     39,
+     0.998685252697517
+    ],
+    [
+     40,
+     0.9987456337016531
+    ],
+    [
+     41,
+     0.9987152773177055
+    ],
+    [
+     42,
+     0.9987152773177055
+    ],
+    [
+     43,
+     0.9987763273787557
+    ],
+    [
+     44,
+     0.9987763273787557
+    ],
+    [
+     45,
+     0.998807364001971
+    ],
+    [
+     46,
+     0.9987456337016531
+    ],
+    [
+     47,
+     0.9988152439416449
+    ],
+    [
+     48,
+     0.9987456337016531
+    ],
+    [
+     49,
+     0.998853895766011
+    ],
+    [
+     50,
+     0.9989928414098674
+    ],
+    [
+     51,
+     0.9989614560605485
+    ],
+    [
+     52,
+     0.9989614560605485
+    ],
+    [
+     53,
+     0.9989993348484273
+    ],
+    [
+     54,
+     0.9989993348484273
+    ],
+    [
+     55,
+     0.9989993348484273
+    ],
+    [
+     56,
+     0.9990683481327252
+    ],
+    [
+     57,
+     0.9990683481327252
+    ],
+    [
+     58,
+     0.9991057285155002
+    ],
+    [
+     59,
+     0.9991057285155002
+    ],
+    [
+     60,
+     0.9990743431661813
+    ],
+    [
+     61,
+     0.999142864582048
+    ],
+    [
+     62,
+     0.999142864582048
+    ],
+    [
+     63,
+     0.999142864582048
+    ],
+    [
+     64,
+     0.999142864582048
+    ],
+    [
+     65,
+     0.999142864582048
+    ],
+    [
+     66,
+     0.9992164163968021
+    ],
+    [
+     67,
+     0.9993249891075174
+    ],
+    [
+     68,
+     0.9993249891075174
+    ],
+    [
+     69,
+     0.9993249891075174
+    ],
+    [
+     70,
+     0.9993249891075174
+    ],
+    [
+     71,
+     0.9993962351766998
+    ],
+    [
+     72,
+     0.9993962351766998
+    ],
+    [
+     73,
+     0.9993962351766998
+    ],
+    [
+     74,
+     0.9993962351766998
+    ],
+    [
+     75,
+     0.9994315259728601
+    ],
+    [
+     76,
+     0.9994315259728601
+    ],
+    [
+     77,
+     0.9994315259728601
+    ],
+    [
+     78,
+     0.9994665989245998
+    ],
+    [
+     79,
+     0.9995014567048564
+    ],
+    [
+     80,
+     0.9994665989245998
+    ],
+    [
+     81,
+     0.9995361019376723
+    ],
+    [
+     82,
+     0.9995361019376723
+    ],
+    [
+     83,
+     0.9995705371993803
+    ],
+    [
+     84,
+     0.9996047650197526
+    ],
+    [
+     85,
+     0.9995705371993803
+    ],
+    [
+     86,
+     0.9996047650197526
+    ],
+    [
+     87,
+     0.9996387878831168
+    ],
+    [
+     88,
+     0.9996047650197526
+    ],
+    [
+     89,
+     0.9996705278691511
+    ],
+    [
+     90,
+     0.999636505005787
+    ],
+    [
+     91,
+     0.999636505005787
+    ],
+    [
+     92,
+     0.999636505005787
+    ],
+    [
+     93,
+     0.999636505005787
+    ],
+    [
+     94,
+     0.999636505005787
+    ],
+    [
+     95,
+     0.9996705278691511
+    ],
+    [
+     96,
+     0.9997043482154715
+    ],
+    [
+     97,
+     0.9997379684413993
+    ],
+    [
+     98,
+     0.9997379684413993
+    ],
+    [
+     99,
+     0.9997379684413993
+    ],
+    [
+     100,
+     0.9997379684413993
+    ],
+    [
+     101,
+     0.9997379684413993
+    ],
+    [
+     102,
+     0.9997379684413993
+    ],
+    [
+     103,
+     0.9997713909012923
+    ],
+    [
+     104,
+     0.9998046179082035
+    ],
+    [
+     105,
+     0.9998046179082035
+    ],
+    [
+     106,
+     0.9998046179082035
+    ],
+    [
+     107,
+     0.9998046179082035
+    ],
+    [
+     108,
+     0.9998046179082035
+    ],
+    [
+     109,
+     0.999837651734842
+    ],
+    [
+     110,
+     0.9999031487419874
+    ],
+    [
+     111,
+     0.9999031487419874
+    ],
+    [
+     112,
+     0.9999031487419874
+    ],
+    [
+     113,
+     0.9999031487419874
+    ],
+    [
+     114,
+     0.9999031487419874
+    ],
+    [
+     115,
+     0.9999031487419874
+    ],
+    [
+     116,
+     0.9999031487419874
+    ],
+    [
+     117,
+     0.9999031487419874
+    ],
+    [
+     118,
+     0.9999031487419874
+    ],
+    [
+     119,
+     0.9999356162744548
+    ],
+    [
+     120,
+     0.9999356162744548
+    ],
+    [
+     121,
+     0.9999356162744548
+    ],
+    [
+     122,
+     0.9999356162744548
+    ],
+    [
+     123,
+     0.9999356162744548
+    ],
+    [
+     124,
+     0.9999356162744548
+    ],
+    [
+     125,
+     0.9999678993323061
+    ],
+    [
+     126,
+     0.9999678993323061
+    ],
+    [
+     127,
+     0.9999678993323061
+    ],
+    [
+     128,
+     0.9999678993323061
+    ],
+    [
+     129,
+     0.9999678993323061
+    ],
+    [
+     130,
+     0.9999678993323061
+    ],
+    [
+     131,
+     0.9999678993323061
+    ],
+    [
+     132,
+     0.9999678993323061
+    ],
+    [
+     133,
+     0.9999678993323061
+    ],
+    [
+     134,
+     0.9999678993323061
+    ],
+    [
+     135,
+     0.9999678993323061
+    ],
+    [
+     136,
+     0.9999678993323061
+    ],
+    [
+     137,
+     0.9999678993323061
+    ],
+    [
+     138,
+     0.9999678993323061
+    ],
+    [
+     139,
+     0.9999678993323061
+    ],
+    [
+     140,
+     0.9999678993323061
+    ],
+    [
+     141,
+     0.9999678993323061
+    ],
+    [
+     142,
+     0.9999678993323061
+    ],
+    [
+     143,
+     0.9999678993323061
+    ],
+    [
+     144,
+     0.9999678993323061
+    ],
+    [
+     145,
+     0.9999678993323061
+    ],
+    [
+     146,
+     0.9999678993323061
+    ],
+    [
+     147,
+     0.9999678993323061
+    ],
+    [
+     148,
+     0.9999678993323061
+    ],
+    [
+     149,
+     0.9999678993323061
+    ],
+    [
+     150,
+     0.9999678993323061
+    ],
+    [
+     151,
+     0.9999678993323061
+    ],
+    [
+     152,
+     0.9999678993323061
+    ],
+    [
+     153,
+     0.9999678993323061
+    ],
+    [
+     154,
+     0.9999678993323061
+    ],
+    [
+     155,
+     0.9999678993323061
+    ],
+    [
+     156,
+     0.9999678993323061
+    ],
+    [
+     157,
+     0.9999678993323061
+    ],
+    [
+     158,
+     0.9999678993323061
+    ],
+    [
+     159,
+     0.9999678993323061
+    ],
+    [
+     160,
+     0.9999678993323061
+    ],
+    [
+     161,
+     0.9999678993323061
+    ],
+    [
+     162,
+     0.9999678993323061
+    ],
+    [
+     163,
+     0.9999678993323061
+    ],
+    [
+     164,
+     0.9999678993323061
+    ],
+    [
+     165,
+     0.9999678993323061
+    ],
+    [
+     166,
+     0.9999678993323061
+    ],
+    [
+     167,
+     1.0
+    ],
+    [
+     168,
+     1.0
+    ],
+    [
+     169,
+     1.0
+    ],
+    [
+     170,
+     1.0
+    ],
+    [
+     171,
+     1.0
+    ],
+    [
+     172,
+     1.0
+    ],
+    [
+     173,
+     1.0
+    ],
+    [
+     174,
+     1.0
+    ],
+    [
+     175,
+     1.0
+    ],
+    [
+     176,
+     1.0
+    ],
+    [
+     177,
+     1.0
+    ],
+    [
+     178,
+     1.0
+    ],
+    [
+     179,
+     1.0
+    ],
+    [
+     180,
+     1.0
+    ],
+    [
+     181,
+     1.0
+    ],
+    [
+     182,
+     1.0
+    ],
+    [
+     183,
+     1.0
+    ],
+    [
+     184,
+     1.0
+    ],
+    [
+     185,
+     1.0
+    ],
+    [
+     186,
+     1.0
+    ],
+    [
+     187,
+     1.0
+    ],
+    [
+     188,
+     1.0
+    ],
+    [
+     189,
+     1.0
+    ],
+    [
+     190,
+     1.0
+    ],
+    [
+     191,
+     1.0
+    ],
+    [
+     192,
+     1.0
+    ],
+    [
+     193,
+     1.0
+    ],
+    [
+     194,
+     1.0
+    ],
+    [
+     195,
+     1.0
+    ],
+    [
+     196,
+     1.0
+    ],
+    [
+     197,
+     1.0
+    ],
+    [
+     198,
+     1.0
+    ],
+    [
+     199,
+     1.0
+    ],
+    [
+     200,
+     1.0
+    ],
+    [
+     201,
+     1.0
+    ],
+    [
+     202,
+     1.0
+    ],
+    [
+     203,
+     1.0
+    ],
+    [
+     204,
+     1.0
+    ],
+    [
+     205,
+     1.0
+    ],
+    [
+     206,
+     1.0
+    ],
+    [
+     207,
+     1.0
+    ],
+    [
+     208,
+     1.0
+    ],
+    [
+     209,
+     1.0
+    ],
+    [
+     210,
+     1.0
+    ],
+    [
+     211,
+     1.0
+    ],
+    [
+     212,
+     1.0
+    ],
+    [
+     213,
+     1.0
+    ],
+    [
+     214,
+     1.0
+    ],
+    [
+     215,
+     1.0
+    ],
+    [
+     216,
+     1.0
+    ],
+    [
+     217,
+     1.0
+    ],
+    [
+     218,
+     1.0
+    ],
+    [
+     219,
+     1.0
+    ],
+    [
+     220,
+     1.0
+    ],
+    [
+     221,
+     1.0
+    ],
+    [
+     222,
+     1.0
+    ],
+    [
+     223,
+     1.0
+    ],
+    [
+     224,
+     1.0
+    ],
+    [
+     225,
+     1.0
+    ],
+    [
+     226,
+     1.0
+    ]
+   ],
+   "val": [
+    [
+     1,
+     0.6297164894725871
+    ],
+    [
+     2,
+     0.6297164894725871
+    ],
+    [
+     3,
+     0.6297164894725871
+    ],
+    [
+     4,
+     0.6297164894725871
+    ],
+    [
+     5,
+     0.919094456556382
+    ],
+    [
+     6,
+     0.919094456556382
+    ],
+    [
+     7,
+     0.919094456556382
+    ],
+    [
+     8,
+     0.919094456556382
+    ],
+    [
+     9,
+     0.919094456556382
+    ],
+    [
+     10,
+     0.919094456556382
+    ],
+    [
+     11,
+     0.9742712993166062
+    ],
+    [
+     12,
+     0.9742712993166062
+    ],
+    [
+     13,
+     0.9742712993166062
+    ],
+    [
+     14,
+     0.9742712993166062
+    ],
+    [
+     15,
+     0.9742712993166062
+    ],
+    [
+     16,
+     0.9742712993166062
+    ],
+    [
+     17,
+     0.9736968382158293
+    ],
+    [
+     18,
+     0.9736968382158293
+    ],
+    [
+     19,
+     0.9736968382158293
+    ],
+    [
+     20,
+     0.9736968382158293
+    ],
+    [
+     21,
+     0.9617236884435519
+    ],
+    [
+     22,
+     0.9617236884435519
+    ],
+    [
+     23,
+     0.9742105369065585
+    ],
+    [
+     24,
+     0.985794074770291
+    ],
+    [
+     25,
+     0.985794074770291
+    ],
+    [
+     26,
+     0.989756634512732
+    ],
+    [
+     27,
+     0.989756634512732
+    ],
+    [
+     28,
+     0.989756634512732
+    ],
+    [
+     29,
+     0.989756634512732
+    ],
+    [
+     30,
+     0.989756634512732
+    ],
+    [
+     31,
+     0.989756634512732
+    ],
+    [
+     32,
+     0.989756634512732
+    ],
+    [
+     33,
+     0.989364169834553
+    ],
+    [
+     34,
+     0.989364169834553
+    ],
+    [
+     35,
+     0.989364169834553
+    ],
+    [
+     36,
+     0.989364169834553
+    ],
+    [
+     37,
+     0.989364169834553
+    ],
+    [
+     38,
+     0.989364169834553
+    ],
+    [
+     39,
+     0.989364169834553
+    ],
+    [
+     40,
+     0.9889946374061971
+    ],
+    [
+     41,
+     0.9889946374061971
+    ],
+    [
+     42,
+     0.9889946374061971
+    ],
+    [
+     43,
+     0.988593996380556
+    ],
+    [
+     44,
+     0.988593996380556
+    ],
+    [
+     45,
+     0.988593996380556
+    ],
+    [
+     46,
+     0.988593996380556
+    ],
+    [
+     47,
+     0.9878080649867219
+    ],
+    [
+     48,
+     0.987110833989824
+    ],
+    [
+     49,
+     0.987110833989824
+    ],
+    [
+     50,
+     0.9842402851802642
+    ],
+    [
+     51,
+     0.9842402851802642
+    ],
+    [
+     52,
+     0.9842402851802642
+    ],
+    [
+     53,
+     0.9842402851802642
+    ],
+    [
+     54,
+     0.9842402851802642
+    ],
+    [
+     55,
+     0.9842402851802642
+    ],
+    [
+     56,
+     0.9814501548527013
+    ],
+    [
+     57,
+     0.9814501548527013
+    ],
+    [
+     58,
+     0.9807169059459178
+    ],
+    [
+     59,
+     0.9807169059459178
+    ],
+    [
+     60,
+     0.9807169059459178
+    ],
+    [
+     61,
+     0.9807169059459178
+    ],
+    [
+     62,
+     0.9794417996870628
+    ],
+    [
+     63,
+     0.9794417996870628
+    ],
+    [
+     64,
+     0.9783654112867308
+    ],
+    [
+     65,
+     0.9783654112867308
+    ],
+    [
+     66,
+     0.9779003439873896
+    ],
+    [
+     67,
+     0.9777451589825211
+    ],
+    [
+     68,
+     0.9777451589825211
+    ],
+    [
+     69,
+     0.9777451589825211
+    ],
+    [
+     70,
+     0.9777451589825211
+    ],
+    [
+     71,
+     0.9777451589825211
+    ],
+    [
+     72,
+     0.9777451589825211
+    ],
+    [
+     73,
+     0.9777451589825211
+    ],
+    [
+     74,
+     0.9777451589825211
+    ],
+    [
+     75,
+     0.9787450819911624
+    ],
+    [
+     76,
+     0.9787450819911624
+    ],
+    [
+     77,
+     0.9787450819911624
+    ],
+    [
+     78,
+     0.9786349072415645
+    ],
+    [
+     79,
+     0.9792766087228184
+    ],
+    [
+     80,
+     0.9792766087228184
+    ],
+    [
+     81,
+     0.9790863139429713
+    ],
+    [
+     82,
+     0.9783203537127255
+    ],
+    [
+     83,
+     0.9783203537127255
+    ],
+    [
+     84,
+     0.9783203537127255
+    ],
+    [
+     85,
+     0.9783203537127255
+    ],
+    [
+     86,
+     0.9760739269463772
+    ],
+    [
+     87,
+     0.974934311394997
+    ],
+    [
+     88,
+     0.974934311394997
+    ],
+    [
+     89,
+     0.9748782717294145
+    ],
+    [
+     90,
+     0.9748782717294145
+    ],
+    [
+     91,
+     0.9748782717294145
+    ],
+    [
+     92,
+     0.9743351995043743
+    ],
+    [
+     93,
+     0.9743351995043743
+    ],
+    [
+     94,
+     0.9743351995043743
+    ],
+    [
+     95,
+     0.9752747369922719
+    ],
+    [
+     96,
+     0.9754018625457465
+    ],
+    [
+     97,
+     0.9735784922026393
+    ],
+    [
+     98,
+     0.9734193280950817
+    ],
+    [
+     99,
+     0.9734193280950817
+    ],
+    [
+     100,
+     0.9734193280950817
+    ],
+    [
+     101,
+     0.9734193280950817
+    ],
+    [
+     102,
+     0.9734193280950817
+    ],
+    [
+     103,
+     0.9734193280950817
+    ],
+    [
+     104,
+     0.9729852173654395
+    ],
+    [
+     105,
+     0.9723164447765781
+    ],
+    [
+     106,
+     0.9723164447765781
+    ],
+    [
+     107,
+     0.9723164447765781
+    ],
+    [
+     108,
+     0.9723164447765781
+    ],
+    [
+     109,
+     0.9729099489129452
+    ],
+    [
+     110,
+     0.9718169490732199
+    ],
+    [
+     111,
+     0.9697115801516987
+    ],
+    [
+     112,
+     0.9697115801516987
+    ],
+    [
+     113,
+     0.9697115801516987
+    ],
+    [
+     114,
+     0.9693987760966182
+    ],
+    [
+     115,
+     0.9693987760966182
+    ],
+    [
+     116,
+     0.968959662285966
+    ],
+    [
+     117,
+     0.9687600521097397
+    ],
+    [
+     118,
+     0.9687600521097397
+    ],
+    [
+     119,
+     0.9687600521097397
+    ],
+    [
+     120,
+     0.9671055929512492
+    ],
+    [
+     121,
+     0.9671055929512492
+    ],
+    [
+     122,
+     0.9671055929512492
+    ],
+    [
+     123,
+     0.9660147003260954
+    ],
+    [
+     124,
+     0.9660147003260954
+    ],
+    [
+     125,
+     0.9667952070388055
+    ],
+    [
+     126,
+     0.9667952070388055
+    ],
+    [
+     127,
+     0.9656290165131509
+    ],
+    [
+     128,
+     0.9657966120754833
+    ],
+    [
+     129,
+     0.9681378858544534
+    ],
+    [
+     130,
+     0.9681378858544534
+    ],
+    [
+     131,
+     0.9681378858544534
+    ],
+    [
+     132,
+     0.9658908358189335
+    ],
+    [
+     133,
+     0.9653138502373226
+    ],
+    [
+     134,
+     0.9653138502373226
+    ],
+    [
+     135,
+     0.9647509739252815
+    ],
+    [
+     136,
+     0.9656889588233682
+    ],
+    [
+     137,
+     0.9656889588233682
+    ],
+    [
+     138,
+     0.965827279958484
+    ],
+    [
+     139,
+     0.9657098728117248
+    ],
+    [
+     140,
+     0.9657098728117248
+    ],
+    [
+     141,
+     0.9648289311413094
+    ],
+    [
+     142,
+     0.965514095857706
+    ],
+    [
+     143,
+     0.9646461253615234
+    ],
+    [
+     144,
+     0.9642192266788108
+    ],
+    [
+     145,
+     0.9642192266788108
+    ],
+    [
+     146,
+     0.9649102534018058
+    ],
+    [
+     147,
+     0.9649102534018058
+    ],
+    [
+     148,
+     0.9649102534018058
+    ],
+    [
+     149,
+     0.9649102534018058
+    ],
+    [
+     150,
+     0.965007192865448
+    ],
+    [
+     151,
+     0.9646461253615234
+    ],
+    [
+     152,
+     0.9644740605841954
+    ],
+    [
+     153,
+     0.9644740605841954
+    ],
+    [
+     154,
+     0.9644740605841954
+    ],
+    [
+     155,
+     0.9642992173675565
+    ],
+    [
+     156,
+     0.9642992173675565
+    ],
+    [
+     157,
+     0.9636261490838355
+    ],
+    [
+     158,
+     0.9636261490838355
+    ],
+    [
+     159,
+     0.9636261490838355
+    ],
+    [
+     160,
+     0.9636261490838355
+    ],
+    [
+     161,
+     0.9621101140029868
+    ],
+    [
+     162,
+     0.9633769931630772
+    ],
+    [
+     163,
+     0.9629934006917188
+    ],
+    [
+     164,
+     0.9617975106239658
+    ],
+    [
+     165,
+     0.9628661532249919
+    ],
+    [
+     166,
+     0.9628661532249919
+    ],
+    [
+     167,
+     0.9628661532249919
+    ],
+    [
+     168,
+     0.962694088447664
+    ],
+    [
+     169,
+     0.9630854639546732
+    ],
+    [
+     170,
+     0.9630854639546732
+    ],
+    [
+     171,
+     0.9629674841384825
+    ],
+    [
+     172,
+     0.9629674841384825
+    ],
+    [
+     173,
+     0.9629674841384825
+    ],
+    [
+     174,
+     0.9618108017589321
+    ],
+    [
+     175,
+     0.963422708738444
+    ],
+    [
+     176,
+     0.9619933814824306
+    ],
+    [
+     177,
+     0.9613508028601848
+    ],
+    [
+     178,
+     0.9615275180369
+    ],
+    [
+     179,
+     0.9619742258006809
+    ],
+    [
+     180,
+     0.9617220189910971
+    ],
+    [
+     181,
+     0.9607692907161727
+    ],
+    [
+     182,
+     0.9607692907161727
+    ],
+    [
+     183,
+     0.9607692907161727
+    ],
+    [
+     184,
+     0.961656976871716
+    ],
+    [
+     185,
+     0.9605280445071845
+    ],
+    [
+     186,
+     0.9614157306627279
+    ],
+    [
+     187,
+     0.962043995114915
+    ],
+    [
+     188,
+     0.9599442741081481
+    ],
+    [
+     189,
+     0.9604784621423362
+    ],
+    [
+     190,
+     0.9592897307233051
+    ],
+    [
+     191,
+     0.9592897307233051
+    ],
+    [
+     192,
+     0.9592897307233051
+    ],
+    [
+     193,
+     0.9599442741081481
+    ],
+    [
+     194,
+     0.9601033939481189
+    ],
+    [
+     195,
+     0.9601033939481189
+    ],
+    [
+     196,
+     0.9581041272455562
+    ],
+    [
+     197,
+     0.9579122484109546
+    ],
+    [
+     198,
+     0.958210098708805
+    ],
+    [
+     199,
+     0.9580496845335488
+    ],
+    [
+     200,
+     0.9580496845335488
+    ],
+    [
+     201,
+     0.9580496845335488
+    ],
+    [
+     202,
+     0.9580496845335488
+    ],
+    [
+     203,
+     0.9580496845335488
+    ],
+    [
+     204,
+     0.958615960566193
+    ],
+    [
+     205,
+     0.958615960566193
+    ],
+    [
+     206,
+     0.9574774367662721
+    ],
+    [
+     207,
+     0.956090165881587
+    ],
+    [
+     208,
+     0.9558564586166297
+    ],
+    [
+     209,
+     0.9552737080338791
+    ],
+    [
+     210,
+     0.9552737080338791
+    ],
+    [
+     211,
+     0.9558030499890191
+    ],
+    [
+     212,
+     0.9542442553666765
+    ],
+    [
+     213,
+     0.9566139257421581
+    ],
+    [
+     214,
+     0.9557841868421472
+    ],
+    [
+     215,
+     0.9557841868421472
+    ],
+    [
+     216,
+     0.9557841868421472
+    ],
+    [
+     217,
+     0.9557841868421472
+    ],
+    [
+     218,
+     0.9553040664227554
+    ],
+    [
+     219,
+     0.9553040664227554
+    ],
+    [
+     220,
+     0.9553040664227554
+    ],
+    [
+     221,
+     0.9540024043385782
+    ],
+    [
+     222,
+     0.9540370643449676
+    ],
+    [
+     223,
+     0.9534361028065061
+    ],
+    [
+     224,
+     0.9521747297709395
+    ],
+    [
+     225,
+     0.9541203543015434
+    ],
+    [
+     226,
+     0.9550599953167066
+    ]
+   ]
+  }
+ },
+ "metrics": {
+  "test_sets": {
+   "own": {
+    "n": 150,
+    "n_pos": 135,
+    "roc_auc": 0.9980246913580247,
+    "pr_auc": 0.9997829302037117,
+    "eer": 0.007407407407407418,
+    "recall_at_1pct_fpr": 0.9481481481481482,
+    "fpr_at_val_1pct_threshold": 0.0,
+    "recall_at_0.1pct_fpr": 0.9481481481481482,
+    "segments": {
+     "bank_account=tampered|qr_payload=tampered": {
+      "n_fraud": 58,
+      "recall": 0.8793103448275862
+     },
+     "amount=tampered|beneficiary=tampered|qr_payload=tampered": {
+      "n_fraud": 77,
+      "recall": 1.0
+     }
+    }
+   },
+   "own_laundered": {
+    "n": 150,
+    "n_pos": 135,
+    "roc_auc": 0.9259259259259258,
+    "pr_auc": 0.9914822176627621,
+    "eer": 0.2037037037037037,
+    "recall_at_1pct_fpr": 0.4444444444444444,
+    "fpr_at_val_1pct_threshold": 0.0,
+    "recall_at_0.1pct_fpr": 0.4444444444444444,
+    "segments": {
+     "bank_account=tampered|qr_payload=tampered": {
+      "n_fraud": 58,
+      "recall": 0.3793103448275862
+     },
+     "amount=tampered|beneficiary=tampered|qr_payload=tampered": {
+      "n_fraud": 77,
+      "recall": 0.4935064935064935
+     }
+    }
+   }
+  },
+  "threshold_val_1pct_fpr": 0.7727639322444421,
+  "threshold_val_0_1pct_fpr": 0.7727639322444421,
+  "pr_auc": 0.9997829302037117,
+  "roc_auc": 0.9980246913580247,
+  "eer": 0.007407407407407418,
+  "primary_test_set": "own",
+  "recall_at_1pct_fpr": 0.9481481481481482,
+  "recall_at_0.1pct_fpr": 0.9481481481481482,
+  "operating_points": {
+   "best_f1_on_val": {
+    "threshold": 0.7704431895297784,
+    "precision": 1.0,
+    "recall": 0.9555555555555556,
+    "f1": 0.9772727272727273,
+    "false_positive_rate": 0.0,
+    "tp": 129,
+    "fp": 0,
+    "fn": 6,
+    "tn": 15
+   },
+   "fpr_1pct_on_val": {
+    "threshold": 0.7727639322444421,
+    "precision": 1.0,
+    "recall": 0.9481481481481482,
+    "f1": 0.973384030418251,
+    "false_positive_rate": 0.0,
+    "tp": 128,
+    "fp": 0,
+    "fn": 7,
+    "tn": 15
+   },
+   "fpr_0.1pct_on_val": {
+    "threshold": 0.7727639322444421,
+    "precision": 1.0,
+    "recall": 0.9481481481481482,
+    "f1": 0.973384030418251,
+    "false_positive_rate": 0.0,
+    "tp": 128,
+    "fp": 0,
+    "fn": 7,
+    "tn": 15
+   }
+  },
+  "segments": {
+   "bank_account=tampered|qr_payload=tampered": {
+    "n_fraud": 58,
+    "recall": 0.8793103448275862
+   },
+   "amount=tampered|beneficiary=tampered|qr_payload=tampered": {
+    "n_fraud": 77,
+    "recall": 1.0
+   }
+  },
+  "adversarial": {
+   "threshold": "fpr_1pct_on_val",
+   "set": "own",
+   "per_cell": {
+    "bank_account=tampered|qr_payload=tampered": {
+     "n": 58,
+     "recall": 0.8793103448275862,
+     "mean_score": 0.7980954087100748
+    },
+    "amount=tampered|beneficiary=tampered|qr_payload=tampered": {
+     "n": 77,
+     "recall": 1.0,
+     "mean_score": 0.8009719158478543
+    }
+   },
+   "recall_at_fpr_0.1pct": 0.9481481481481482,
+   "recall_held_out_cells": 0.9481481481481482,
+   "recall_train_cells": null,
+   "n_probe_fraud_rows": 135
+  },
+  "adversarial_recall": 0.9481481481481482,
+  "adversarial_held_out_recall": 0.9481481481481482
+ },
+ "changes": [
+  {
+   "at": "22:46:49",
+   "text": "vendor master built from 62 TRAINING-split genuine invoices: 12 beneficiaries, 56 accounts on file"
+  },
+  {
+   "at": "23:08:53",
+   "text": "added 150 laundered copies (JPEG 60-80, 0.7-0.9x resize, blur) of training images"
+  },
+  {
+   "at": "23:08:53",
+   "text": "content features (OCR fields vs QR, arithmetic, vendor master) added after the forensics-only smoke run scored ROC-AUC 0.61"
+  }
+ ],
+ "diff_vs_previous": null,
+ "artifacts": {
+  "model": "/home/claude/repo/backend/defend/models/v2/document__smoke/20261210-224421-document__smoke-92d935.lgbm.txt"
+ },
+ "version_id": "document__smoke-20261210-230853-8733",
+ "decision": "test set differs from the champion's (different data range or --nrows); not comparable, champion kept",
+ "error": null,
+ "notes": [],
+ "top_features": [
+  {
+   "feature": "content_vendor_account_on_file",
+   "importance": 1683.1119966506958
+  },
+  {
+   "feature": "content_mismatch_bank_account",
+   "importance": 281.4743760228157
+  },
+  {
+   "feature": "content_mismatch_invoice_number",
+   "importance": 176.9989094734192
+  },
+  {
+   "feature": "content_vendor_known",
+   "importance": 130.99953031539917
+  },
+  {
+   "feature": "content_tax_ratio",
+   "importance": 50.89613902568817
+  },
+  {
+   "feature": "content_mismatch_beneficiary",
+   "importance": 48.44268012046814
+  },
+  {
+   "feature": "content_total_err",
+   "importance": 47.263109028339386
+  },
+  {
+   "feature": "edge_block_std",
+   "importance": 45.81947731971741
+  },
+  {
+   "feature": "content_mismatch_amount",
+   "importance": 31.16075038909912
+  },
+  {
+   "feature": "ela_block_max",
+   "importance": 25.531723499298096
+  },
+  {
+   "feature": "noise_block_var_max",
+   "importance": 23.691756576299667
+  },
+  {
+   "feature": "copymove_matches",
+   "importance": 23.32526957988739
+  },
+  {
+   "feature": "noise_block_var_std",
+   "importance": 18.92096972465515
+  },
+  {
+   "feature": "content_items_vs_subtotal_err",
+   "importance": 18.2957900762558
+  },
+  {
+   "feature": "ela_block_top1pct_over_median",
+   "importance": 15.347484409809113
+  },
+  {
+   "feature": "noise_block_var_mean",
+   "importance": 13.23231303691864
+  },
+  {
+   "feature": "content_n_lines",
+   "importance": 13.172362834215164
+  },
+  {
+   "feature": "copymove_per_kp",
+   "importance": 12.53406110405922
+  },
+  {
+   "feature": "edge_block_mean",
+   "importance": 11.283400058746338
+  },
+  {
+   "feature": "edge_block_max",
+   "importance": 9.223649978637695
+  }
+ ]
+}

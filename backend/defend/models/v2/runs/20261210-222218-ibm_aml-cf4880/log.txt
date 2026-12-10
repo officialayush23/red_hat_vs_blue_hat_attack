@@ -1,0 +1,4 @@
+[run] 20261210-222218-ibm_aml-cf4880 · redteam · ibm_aml · red team init
+probe set: 4,566 rows, 600 episodes over 60 cells (6 held out) -> /home/claude/repo/data/generated/redteam_v2/ibm_aml/probe.parquet
+[change] probe set: 4,566 rows, 600 episodes over 60 cells (6 held out) -> /home/claude/repo/data/generated/redteam_v2/ibm_aml/probe.parquet
+[run] 20261210-222218-ibm_aml-cf4880 succeeded in 0.1s

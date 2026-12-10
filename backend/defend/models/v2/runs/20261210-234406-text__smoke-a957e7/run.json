@@ -1,0 +1,1386 @@
+{
+ "run_id": "20261210-234406-text__smoke-a957e7",
+ "kind": "smoke",
+ "domain": "text__smoke",
+ "name": "tfidf_lr (phishing / scam text)",
+ "model_family": "tfidf_lr",
+ "tags": [
+  "phishing",
+  "sms",
+  "text"
+ ],
+ "status": "succeeded",
+ "started_at": "2026-12-10T23:44:06",
+ "ended_at": "2026-12-10T23:44:58",
+ "duration_s": 50.3,
+ "command": "python3 backend/defend/v2/train_text_v2.py --model tfidf_lr --max-difraud 2000 --smoke --custom smoke_mixed",
+ "git": {
+  "commit": null,
+  "dirty": false
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "machine": "vm",
+  "cpu_count": 2,
+  "gpu": null,
+  "packages": {
+   "numpy": "2.5.3",
+   "pandas": "3.0.5",
+   "scikit-learn": "1.9.1",
+   "lightgbm": "4.7.0",
+   "xgboost": "3.4.1",
+   "catboost": "1.2.10",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.27.0",
+   "librosa": "1.0.1",
+   "fastapi": "0.166.0"
+  },
+  "where": "cloud sandbox (smoke test)"
+ },
+ "params": {
+  "model_family": "tfidf_lr",
+  "own_train": true,
+  "sms_spam": false,
+  "primary": "own",
+  "redteam_text": true,
+  "hp.C": 32.0,
+  "hp.word_ngrams": "1-2",
+  "hp.char_ngrams": "3-5",
+  "hp.class_weight": "balanced"
+ },
+ "data": {
+  "sources": [
+   {
+    "kind": "real",
+    "name": "difraud train",
+    "rows": 2000,
+    "fraud_rows": 646,
+    "fingerprint": "difraud train:2000"
+   },
+   {
+    "kind": "real",
+    "name": "difraud validation",
+    "rows": 2000,
+    "fraud_rows": 670,
+    "fingerprint": "difraud validation:2000"
+   },
+   {
+    "kind": "real",
+    "name": "difraud test",
+    "rows": 2000,
+    "fraud_rows": 678,
+    "fingerprint": "difraud test:2000"
+   },
+   {
+    "kind": "real",
+    "name": "custom dataset smoke_mixed",
+    "rows": 120,
+    "fraud_rows": 108,
+    "fingerprint": "custom dataset smoke_mixed:120"
+   }
+  ],
+  "splits": {
+   "train": {
+    "n": 2061,
+    "n_pos": 697,
+    "pos_rate": 0.3381853469189714,
+    "by_source": {
+     "custom:smoke_mixed": {
+      "count": 61,
+      "sum": 51
+     },
+     "difraud/phishing/train": {
+      "count": 1401,
+      "sum": 535
+     },
+     "difraud/sms/train": {
+      "count": 599,
+      "sum": 111
+     }
+    }
+   },
+   "val": {
+    "n": 2009,
+    "n_pos": 677,
+    "pos_rate": 0.3369835739173718,
+    "by_source": {
+     "custom:smoke_mixed": {
+      "count": 9,
+      "sum": 7
+     },
+     "difraud/phishing/validation": {
+      "count": 1409,
+      "sum": 558
+     },
+     "difraud/sms/validation": {
+      "count": 591,
+      "sum": 112
+     }
+    }
+   },
+   "test: difraud_test": {
+    "n": 2000,
+    "n_pos": 678,
+    "pos_rate": 0.339
+   },
+   "test: own": {
+    "n": 50,
+    "n_pos": 50,
+    "pos_rate": 1.0
+   }
+  },
+  "features": [],
+  "preview": {},
+  "samples": {
+   "train": [
+    {
+     "id": "difraud:phishing:train:4202",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "2016: $3,912,458 DNC + Hope: $7,805,762 April: $830,288 $75,410 since yesterday Debt: $4,891,419 - 2015 $3,893,304 - 2016 $8,784,723 - Total HVF: $8,439,436 ------------- Daniel Parrish Democratic National Committee Finance | Director of Data & Strategic Initiatives Phone: (202) 479-5141 | Mobile: (717) 283-7521 430 South Capitol Street, SE | Washington, DC 20003"
+    },
+    {
+     "id": "difraud:sms:train:15983",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Hello. Damn this christmas thing. I think i have decided to keep this mp3 that doesnt work."
+    },
+    {
+     "id": "difraud:sms:train:17204",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "So wats ur opinion abt him and how abt is character?"
+    },
+    {
+     "id": "difraud:phishing:train:2092",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "This is to inform you that your mailbox has exceeds its storage limit and you will be unable to receive and send emails, To re-set your Account Space on our database to 20.9G, CLICK HERE to upgrade your email account. Warm Regards, IT Service Desk ________________________________ CONFIDENTIALITY NOTICE: This e-mail message and all attachments may contain legally privileged and confidential information intended solely for the use of the addressee. If the reader of this message is not the intended recipient, any reading, dissemination, distribution, copying, or other use of this message or its attachments is prohibited. If you have received this communication in error, please notify the sender immediately by telephone at 704.844.3100 and delete this message and all copies and backups thereof. Thank you."
+    },
+    {
+     "id": "difraud:phishing:train:5720",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Tom - thanks. Good points regarding regional labeling. Defn stick to Tibetan Plateau! best, peck >Keith, if you can find more I see no problem - it seems that a lot >of the data you used was via Cook and colleagues - I was unable to >locate a full length record from Quebec in that time series, but >maybe you are relying on something else - if so can I have it!? > >other suggestions: provide a more general label to sites - eg, >mangazeyek (sp)/yamal could be listed as polar urals - taimyr >central Siberia. > >China shoudl be relabeled as east Asia as it does include some >information from Japan and the Tibetan Plateau (L. Thompson) and we >don't want to get into some political to-do by calling Tibet >\"Chinese\". > >that's all I can think of for present, good sailing, tom > >Keith Briffa wrote: > >>Hi all >>think this is resolved now (virtually) - >> >>We use series that total to Tom/Gabi composite , and we can cite >>this as an example of the scatter of regional records \"in a typical >>reconstruction\". This avoids very difficult issue of what is the >>best way to aggregate certain data sets - we are simply >>illustrating the point with one published (by then) data set. >>The issue of the composite is then not an issue either , because it >>is not a new (unpublished) composite that we were concerned about - >>though I still believe it is a distraction to put the composite in. >>It would be best to use data from 800 or 850 at least , and go to >>1500 (?) and presumably normalise over the whole period of data >>shown. OK? Even though you guys all wish to go with the reduced >>period (ie not up the present) , but my own instinct is that this >>might later come back to haunt us - but will take your lead. >>I agree the look of the Figure should match the others. >>So, if Tom will send the data sets (his regional curves) , Tim will >>plot and send back asap for scrutiny. Thanks Tom and thanks for >>your help with this - further comments on latest version of 6.5 >>(last 2000 years) still welcome , though will be incorporating a >>few changes in response to David and Fortunat input , and SH bit >>(from Ricardo and Ed) still to go in and regional section to be >>revised (after input from Peck et al.) >>cheers >>Keith >>. >> >> >> At 21:42 19/07/2005, Jonathan Overpeck wrote: >> >>>Hi Keith and Tim: Just got off the phone with Eystein, and >>>hopefully he will sleep ok knowing that we have a plan for the MWP >>>fig and Tom... >>> >>>Please ask questions if we don't cover all the key points, but >>>here's what we think: >>> >>>1) the MWP fig should span the MWP only, and should emphasize >>>variation in regional amplitude (we agree that we must be clear >>>that this fig is not a reconstruction) - that is, it is best to >>>use time series representing regions, assuming that the regional >>>series do represent a region ok with one or more input series. We >>>want to avoid a regional bias if we can - this is what got us into >>>all the MWP misunderstanding in the first place, perhaps (e.g., >>>nice MWP in Europe/Atlantic region - must be global) >>> >>>2) If you guys could agree on the series and the interval, that'd >>>be great. We agree it would be good to start before 1000 and end >>>before the Renaissance (15th century?). If you want more feedback >>>on these issues, we're happy to provide, but it seems logical that >>>you pick series and intervals so that each series covers the >>>entire interval selected. >>> >>>3) Don't use the Chesapeak record - it is likely biased by salinity >>> >>>4) We'd like Keith and Tim to draft the final figure so that it >>>matches the look and style of the other two figs they have made. >>>Hope this is doable. Tom, does Keith have all the data? Thanks for >>>sending if not. >>> >>>5) We agree that Tom should NOT be a CA given that he was >>>officially one of the ZOD reviewers. Of course, this doesn't >>>represent a real conflict, but we need to avoid even the >>>appearance of conflict. We greatly appreciate all the feedback >>>that Tom is providing! Is this plan ok w/ you Tom? We think you're >>>cool with it, but just want to check one more time. >>> >>>That... it is. Please let us know if there are any more questions. >>>Keith - feel free to try and get Eystein on his cell doing your >>>work hours if you want quick feedback. Or we can do this by email >>>- he's not in a very email friendly place right now, but the >>>fishing appears to be ok. >>> >>>Again, thanks to you both for all the discussion and thought that >>>has gone into this figure. >>> >>>Best, peck >>>-- >>>Jonathan T. Overpeck >>>Director, Institute for the Study of Planet Earth >>>Professor, Department of Geosciences >>>Professor, Department of Atmospheric Sciences >>> >>>Mail and Fedex Address: >>> >>>Institute for the Study of Planet Earth >>>715 N. Park Ave. 2nd Floor >>>University of Arizona >>>Tucson, AZ 85721 >>>direct tel: +1 520 622-9065 >>>fax: +1 520 792-8795 >>> >>> >> >> >>-- >>Professor Keith Briffa, >>Climatic Research Unit >>University of East Anglia >>Norwich, NR4 7TJ, U.K. >> >>Phone: +44-1603-593909 >>Fax: +44-1603-507784 >> >> -- Jonathan T. Overpeck Director, Institute for the Study of Planet Earth Professor, Department of Geosciences Professor, Department of Atmospheric Sciences Mail and Fedex Address: Institute for the Study of Planet Earth 715 N. Park Ave. 2nd Floor University of Arizona Tucson, AZ 85721 direct tel: +1 520 622-9065 fax: +1 520 792-8795"
+    },
+    {
+     "id": "difraud:phishing:train:3822",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Hilton HHonors /* Based on The MailChimp Reset INLINE: Yes. */ /* Client-specific Styles */ #outlook a {padding:0;} /* Force Outlook to provide a \"view in browser\" menu link. */ /* Prevent Webkit and Windows Mobile platforms from changing default font sizes.*/ .ExternalClass {width:100%;} /* Force Hotmail to display emails at full width */ .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {line-height: 100%;} /* Forces Hotmail to display normal line spacing. More on that:  */ #backgroundTable {margin:0; padding:0; width:100% !important; line-height: 100% !important;} /* End reset */ /* Some sensible defaults for images Bring inline: Yes. */ img {outline:none; text-decoration:none; -ms-interpolation-mode: bicubic;} a img {border:none;} .image_fix {display:block;} /* Yahoo paragraph fix Bring inline: Yes. */ p {margin: 1em 0;} /* Outlook 07, 10 Padding issue fix Bring inline: No.*/ table td {border-collapse: collapse;} /* Remove spacing around Outlook 07, 10 tables Bring inline: Yes */ table {border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; } /* Styling your links has become much simpler with the new Yahoo. In fact, it falls in line with the main credo of styling in email and make sure to bring your styles inline. Your link colors will be uniform across clients when brought inline. Bring inline: Yes. */ a {color: orange;} /* --- Desktop Styles --- */ .mobilebrands { max-height: 0px; font-size: 0; display: none; } /* --- Mobile Styles --- */ @media only screen and (max-width: 480px){ .mobile { display:block !important; margin: 0; padding:0; overflow : visible !important; width:auto !important; max-height:inherit !important; } table[class=emailnomob],td[class=emailnomob],img[class=emailnomob], span[class=emailnomob] {display:none !important;} .mobilebrands { max-height: none !important; font-size: 12px !important; display: block !important;} table[class=\"main-table\"] { width: 420px !important; padding:0 !important; } table[class=\"main-table460\"] { width: 460px !important; padding:0 !important; } table[class=\"main-table450\"] { width: 450px !important; padding:0 !important; } table[class=\"main-table480\"] { width: 480px !important; padding:0 !important; } td[class=\"main-table460\"] { width: 460px !important; padding:0 !important;} *[class=\"table460nav\"] { display:block !important; width: 470px !important; height:auto !important; } td[class=\"hidden\"] { display:none !important; } img[class=\"img_460\"] { width:460px !important;} img[class=\"img_480\"] { width:480px; height:182px !important;} img[class=\"img_CTA\"] { width:200px; height:36px !important;} img[class=\"img_CTA2ndary\"] { width:95px; height:25px !important;} td[class=\"td_10\"] { width: 10px !important;} img[class=\"img_10\"] { width: 10px !important;} p[class=\"bodycontent\"] {font-family: Arial, Helvetica, sans-serif;color: #333333; font-size:18px !important; line-height:22px !important;} span[class=\"smallwords\"] {font-family: Arial, Helvetica, sans-serif; font-size:18px !important; line-height:32px !important;} span[class=\"bigwords\"] {font-family: Arial, Helvetica, sans-serif; font-size:32px !important; line-height:34px !important;} td[class=\"rateTable\"] { padding-bottom: 0 !important;} td[class=\"rate\"] { display: inline-block; width: 45% !important; height: 115px !important; margin-bottom: 10px;} td[class=\"rateDest\"] { font-size:15px !important; } td[class=\"rateTxt\"] { font-size:14px !important; } td[class=\"rateDollar\"] { font-size:26px !important; } td[class=\"ratePrice\"] { font-size:42px !important; } table[class=\"tbl_appbox\"] { width:400px !important;} table[class=\"content_tbl\"] { width:480px !important;} img[class=\"img_appbox\"] { width:400px !important;} td[class=\"td_appbox\"] { width:400px !important;} img[class=\"img_applogo\"] { width:170px; height:48px; text-align:center !important;} img[class=\"img_appboxH\"] { height:100% !important;} td[class=\"td_appboxH\"] { height:100% !important;} div[class=\"center\"] {margin-left:auto !important; margin-right:auto !important; text-align:center !important; width:400px ; } td[class=\"app_logo\"] {width:400px !important;} img[class=\"app_img\"] {margin-left: 30px !important; margin-bottom: 10px !important;} span[class=\"pinkbox\"] {font-size:20px !important; line-height:21px !important; text-align:center !important; display:block !important;} span[class=\"pinkbox_small\"] {font-size:15px !important; line-height:17px !important; text-align:center !important; display:block !important;} td[class=\"ftr\"] {font-family: Arial, Helvetica, sans-serif; font-size:16px;font-weight:normal !important; background-color:#f5f7f7!important; } img[class=emailimageresize465] {width:465px !important; height:auto !important; padding:0;} img[class=emailimageresizebutton] {width:149px !important; height:41px !important; padding:0;} } /* Target Outlook 2007 and 2010 */ Hurry, Sale Ends 1st September Save up to 33% Trouble Viewing? | Add to Address Book | Forward to a Friend Hello: Serge HHonors Status: SILVER Points as of 16-AUG-2014 122,000 Account: 323815365 LOGIN >> My Account | Explore HHonors | download app | View Offers HURRY, SALE ENDS 1 ST SEPTEMBER SAVE UP TO 33% AND ENJOY A MORE SPONTANEOUS SUMMER Haven't booked your break yet? There's still time to make this summer the best yet. With hundreds of hotels across Europe, the Middle East and Africa, there's a perfect summer escape waiting for you. But not for long\u2026 Don't miss out! Haven't booked your break yet? There's still time to make this summer the best yet. With hundreds of hotels across Europe, the Middle East and Africa, there's a perfect summer escape waiting for you. But not for long\u2026 Don't miss out! Book between May 13, 2014 and September 30, 2014 for participating hotels in the Hilton Worldwide portfolio in Middle East & Africa and stay between May 18, 2014 and October 5, 2014. For participating hotels in UK & Europe, book between 3 June 2014 and 1 September 2014 and stay on weekends between 27 June 2014 and 30 September 2014. Subject to availability. Full non-refundable prepayment required at time of booking. Your credit card will be charged immediately for the total amount quoted for the entire stay as reserved and refunds or credits will not be issued unless otherwise indicated by local law. Charges cannot be applied to other stays, services or merchandise. Booking cannot be changed. Must book at least five (5) days in advance of arrival for hotels in Middle East & Africa and three (3) days in advance of arrival for hotels in UK & Europe. Discount is up to 33% off Best Available Rate and Bed & Breakfast Rate for select rooms at participating hotels. Blackout dates may apply and vary by property. Additional restrictions apply. Rates featured are 'from rates' and are the lowest rates available for next 60 day arrival period. For more details click here . Hilton HHonors\u2122 membership, earning of Points & Miles\u2122 and redemption of Points are subject to HHonors Terms and Conditions . View Our Privacy Statement  |   Contact Us This email was delivered to s.woon@hackingteam.com . Unsubscribe Unsubscribing from all marketing email will prevent you from receiving your HHonors Monthly Statement. You can continue to check your account by logging into your profile or by calling 1-800-HHONORS.  Outside the United States and Canada, please dial + 800 44 45 86 67  for assistance. \u2122 indicates a trademark of Hilton Worldwide \u00a92014 Hilton Worldwide. All rights reserved. HH_SUMMERSALE_IT_EN --"
+    },
+    {
+     "id": "difraud:sms:train:14360",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Oops, I'll let you know when my roommate's done"
+    },
+    {
+     "id": "difraud:phishing:train:1136",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Cell Booster Antenna BOOST Your Reception on any cell phone or cordless 300% More Clarity! Don't buy another phone because of bad recepiton. Improve your communication instantly by simply installing this small chip. Powerful Reception Booster Save 70%... As Seen On T.V.! No other product compares! Ultra-thin and transparent Installs in a second! Power of a 4ft antenna! No more dropped or interrupted calls Work any place your singal may be weak! Advertised on T.V. for over 3 times the price. Click Here Now \"...it was so easy to install...\" To be removed from our database, click here."
+    },
+    {
+     "id": "difraud:phishing:train:1358",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Re: Will you be here for a while today? Tues. Ur the best\u00c2 Sent on the run\u00c2 On May 23, 2014, at 1:03 PM, \"Sortomme, Lara\" wrote: I have something for you to sign, but I won't go crazy to get it together if I know I can just wait until Tuesday\u2026 \u00c2 J \u00c2 Lara Sortomme |Sony Pictures Television|Event Planning P: 310-244-2184 F: 310-244-9368 \u00c2"
+    },
+    {
+     "id": "difraud:phishing:train:3151",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "SS Probate Herring, You want to do this interview? I have about 3 others I am doing, thought you may want to handle a couple. 88 On 2/5/08, Matt Kennard wrote: > > Dear Jeff, > > I'm a student at Columbia University and would really like to do an > interview with you about your organisation and various subjects > pertaining to it. > > Would this be possible? > > Thanks so much, Matt Kennard > -- Commander Jeff Schoep \"If you are not part of the solution, you are part of the problem.\" National Socialist Movement www.nsm88.org The information in this email is confidential and may be legally privileged. Furthermore, the NSM is not responsible for the content of this e-mail, and anything written in this e-mail does not necessarily reflect the NSM's views or opinions. Access to this email by anyone other than the intended addressee is unauthorized. If you are not the intended recipient of this message, any review, disclosure, copying, distribution, retention, or any action taken or omitted to be taken in reliance on it is prohibited and may be unlawful. If you have received this mail in error, please destroy the copy in your possession and notify: commander@newsaxon.org"
+    },
+    {
+     "id": "difraud:sms:train:12989",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "So what do you guys do."
+    },
+    {
+     "id": "difraud:phishing:train:7657",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Adding the Chair and Mark, Sanders camp are sending a release about the letter Jeff sent to the chairwoman about the committee appointments. No chance to respond. Ken Thomas at AP has a story he is going to hit send on then Sanders sending his release. We should've gone first. -------- Original message -------- From: Leah Daughtry Date: 05/06/2016 10:00 AM (GMT-05:00) To: Patrice Taylor , \"Dacey, Amy\" , \"Miranda, Luis\" Subject: Update I know things are swirling. I am engaged in shuttle diplomacy with all parties right now ... will keep you posted if further action is needed. Let me know if you have questions."
+    },
+    {
+     "id": "difraud:phishing:train:1569",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Hello You may have seen this business before and ignored it. I know I did - many times! However, please take a few moments to read this letter. I was amazed when the profit potential of this business finally sunk in... and it works! With easy-to-use e-mail tools and opt-in e-mail, success in this business is now fast, easy and well within the capabilities of ordinary people who know little about internet marketing. And the earnings potential is truly staggering! I'll make you a promise. READ THIS E-MAIL TO THE END! - follow what it says to the letter - and you will not worry whether a RECESSION is coming or not, who is President, or whether you keep your current job or not. Yes, I know what you are thinking. I never responded to one of these before either. One day though, something just said: \"You throw away $25.00 going to a movie for 2 hours with your wife. What the heck.\" Believe me, no matter where you believe those \"feelings\" come from, I thank every day that I had that feeling. I cannot imagine where I would be or what I would be doing had I not. Read on. It's true. Every word of it. It is legal. I checked. Simply because you are buying and selling something of value. AS SEEN ON NATIONAL TV: Making over half a million dollars every 4 to 5 months from your home. THANKS TO THE COMPUTER AGE AND THE INTERNET! ================================================== BE AN INTERNET MILLIONAIRE LIKE OTHERS WITHIN A YEAR!!! Before you say \"Bull\", please read the following. This is the letter you have been hearing about on the news lately. Due to the popularity of this letter on the internet, a national weekly news program recently devoted an entire show to the investigation of this program described below, to see if it really can make people money. The show also investigated whether or not the program was legal. Their findings proved once and for all that there are \"absolutely NO laws prohibiting the participation in the program and if people can 'follow the simple instructions' they are bound to make some mega bucks with only $25 out of pocket cost\". DUE TO THE RECENT INCREASE OF POPULARITY & RESPECT THIS PROGRAM HAS ATTAINED, IT IS CURRENTLY WORKING BETTER THAN EVER. This is what one had to say: \"Thanks to this profitable opportunity. I was approached many times before but each time I passed on it. I am so glad I finally joined just to see what one could expect in return for the minimal effort and money required. To my astonishment, I received a total $610,470.00 in 21 weeks, with money still coming in.\" Pam Hedland, Fort Lee, New Jersey. ================================================== Another said: \"This program has been around for a long time but I never believed in it. But one day when I received this again in the mail I decided to gamble my $25 on it. I followed the simple instructions and walaa ..... 3 weeks later the money started to come in. First month I only made $240.00 but the next 2 months after that I made a total of $290,000.00. So far, in the past 8 months by re-entering the program, I have made over $710,000.00 and I am playing it again. The key to success in this program is to follow the simple steps and NOT change anything.\" More testimonials later but first, ======= ==== PRINT THIS NOW FOR YOUR FUTURE REFERENCE ==== $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ If you would like to make at least $500,000 every 4 to 5 months easily and comfortably, please read the following...THEN READ IT AGAIN and AGAIN!!! $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ FOLLOW THE SIMPLE INSTRUCTION BELOW AND YOUR FINANCIAL DREAMS WILL COME TRUE, GUARANTEED! INSTRUCTIONS: =====Order all 5 reports shown on the list below ===== For each report, send $5 CASH, THE NAME & NUMBER OF THE REPORT YOU ARE ORDERING and YOUR E-MAIL ADDRESS to the person whose name appears ON THAT LIST next to the report. MAKE SURE YOUR RETURN ADDRESS IS ON YOUR ENVELOPE TOP LEFT CORNER in case of any mail problems. ===WHEN YOU PLACE YOUR ORDER, MAKE SURE === ===YOU ORDER EACH OF THE 5 REPORTS! === You will need all 5 reports so that you can save them on your computer and resell them. YOUR TOTAL COST $5 X 5 = $25.00. Within a few days you will receive, via e-mail, each of the 5 reports from these 5 different individuals. Save them on your computer so they will be accessible for you to send to the 1,000's of people who will order them from you. Also make a floppy of these reports and keep it on your desk in case something happens to your computer. IMPORTANT - DO NOT alter the names of the people who are listed next to each report, or their sequence on the list, in any way other than what is instructed below in steps 1 through 6 or you will lose out on the majority of your profits. Once you understand the way this works, you will also see how it will not work if you change it. Remember, this method has been tested, and if you alter it, it will NOT work!!! People have tried to put their friends'/relatives' names on all five thinking they could get all the money. But it does not work this way. Believe us, some have tried to be greedy and then nothing happened. So Do Not try to change anything other than what is instructed. Because if you do, it will not work for you. Remember, honesty reaps the reward!!! This IS a legitimate BUSINESS. You are offering a product for sale and getting paid for it. Treat it as such and you will be VERY profitable in a short period of time. 1.. After you have ordered all 5 reports, take this advertisement and REMOVE the name & address of the person in REPORT # 5. This person has made it through the cycle and is no doubt counting their fortune. 2.. Move the name & address in REPORT # 4 down TO REPORT # 5. 3.. Move the name & address in REPORT # 3 down TO REPORT # 4. 4.. Move the name & address in REPORT # 2 down TO REPORT # 3. 5.. Move the name & address in REPORT # 1 down TO REPORT # 2 6.... Insert YOUR name & address in the REPORT # 1 Position. PLEASE MAKE SURE you copy every name & address ACCURATELY! This is critical to YOUR success. ================================================== **** Take this entire letter, with the modified list of names, and save it on your computer. DO NOT MAKE ANY OTHER CHANGES. Save this on a disk as well just in case you lose any data. To assist you with marketing your business on the internet, the 5 reports you purchase will provide you with invaluable marketing information which includes how to send bulk e-mails legally, where to find thousands of free classified ads and much more. There are 2 primary methods to get this venture going: METHOD # 1: BY SENDING BULK E-MAIL LEGALLY ================================================== Let's say that you decide to start small, just to see how it goes, and we will assume you and those involved send out only 5,000 e-mails each. Let's also assume that the mailing receives only a 0.2% (2/10 of 1%) response (the response could be much better but let's just say it is only 0.2%). Also many people will send out hundreds of thousands of e-mails instead of only 5,000 each. Continuing with this example, you send out only 5,000 e-mails. With a 0.2% response, that is only 10 orders for report # 1. Those 10 people responded by sending out 5,000 e-mails each for a total of 50,000. Out of those 50,000 e-mails only 0.2% responded with orders. That's 100 people who responded and ordered Report # 2. Those 100 people mail out 5,000 e-mails each for a total of 500,000 e-mails. The 0.2% response to that is 1000 orders for Report # 3. Those 1000 people send 5,000 e-mails each for a total of 5 million e-mails sent out. The 0.2% response is 10,000 orders for Report # 4. Those 10,000 people send out 5,000 e-mails each for a total of 50,000,000 (50 million) e-mails. The 0.2% response to that is 100,000 orders for Report # 5. THAT'S 100,000 ORDERS TIMES $5 EACH = $500,000.00 (half a million dollars). Your total income in this example is: 1..... $50 + 2..... $500 + 3.....$5,000 + 4..... $50,000 + 5.... $500,000 .... Grand Total=$555,550.00 NUMBERS DO NOT LIE. GET A PENCIL & PAPER AND FIGURE OUT THE WORST POSSIBLE RESPONSES AND NO MATTER HOW YOU CALCULATE IT, YOU WILL STILL MAKE A LOT OF MONEY! ================================================== REMEMBER FRIEND, THIS IS ASSUMING ONLY 10 PEOPLE ORDERING OUT OF 5,000 YOU MAILED TO. Dare to think for a moment what would happen if everyone or half or even one 4th of those people mailed 100,000 e-mails each or more? There are over 150 million people on the internet worldwide and counting, with thousands more coming online every day. Believe me, many people will do just that, and more! METHOD # 2: BY PLACING FREE ADS ON THE INTERNET ================================================== Advertising on the net is very, very inexpensive and there are hundreds of FREE places to advertise. Placing a lot of free ads on the internet will easily get a larger response. We strongly suggest you start with Method # 1 and add METHOD # 2 as you go along. For every $5 you receive, all you must do is e-mail them the report they ordered. That's it. Always provide same day service on all orders. This will guarantee that the e-mail they send out, with your name and address on it, will be prompt because they cannot advertise until they receive the report. ===========AVAILABLE REPORTS ==================== The reason for the \"cash\" is not because this is illegal or somehow \"wrong\". It is simply about time. Time for checks or credit cards to be cleared or approved, etc. Concealing it is simply so no one can SEE there is money in the envelope and steal it before it gets to you. ORDER EACH REPORT BY ITS NUMBER & NAME ONLY. Notes: Always send $5 cash (U.S. CURRENCY) for each report. Checks NOT accepted. Make sure the cash is concealed by wrapping it in at least 2 sheets of paper. On one of those sheets of paper, write the NUMBER & the NAME of the report you are ordering, YOUR E-MAIL ADDRESS and your name and postal address. PLACE YOUR ORDER FOR THESE REPORTS NOW : ================================================== REPORT # 1: \"The Insider's Guide To Advertising for Free On The Net\" Order Report #1 from: Robert Borowczyk ul. J. Olbrachta 118C m. 28 01-373 Warsaw Poland ______________________________________________________ REPORT # 2: \"The Insider's Guide To Sending Bulk Email On The Net\" Order Report # 2 from: Mohammad Faraziyan Engelbertstr. 25 40233 D\u00fcsseldorf Germany ______________________________________________________ REPORT # 3: \"Secret To Multilevel Marketing On The Net\" Order Report # 3 from: Luis Pastor Apartado 81 48080 Bilbao Spain ______________________________________________________ REPORT # 4: \"How To Become A Millionaire Using MLM & The Net\" Order Report # 4 from: Ali Reza Auf den Holln 68 44894 Bochum Germany ______________________________________________________ REPORT # 5: \"How To Send Out One Million Emails For Free\" Order Report # 5 From: J.siden krondikesv\u00e4gen 54 A 83147 \u00d6stersund Sweden ______________________________________________________ $$$$$$$$$ YOUR SUCCESS GUIDELINES $$$$$$$$$$$ Follow these guidelines to guarantee your success: === If you do not receive at least 10 orders for Report #1 within 2 weeks, continue sending e-mails until you do. === After you have received 10 orders, 2 to 3 weeks after that you should receive 100 orders or more for REPORT # 2. If you do not, continue advertising or sending e-mails until you do. ** Once you have received 100 or more orders for Report # 2, YOU CAN RELAX, because the system is already working for you, and the cash will continue to roll in ! THIS IS IMPORTANT TO REMEMBER: Every time your name is moved down on the list, you are placed in front of a different report. You can KEEP TRACK of your PROGRESS by watching which report people are ordering from you. IF YOU WANT TO GENERATE MORE INCOME SEND ANOTHER BATCH OF E-MAILS AND START THE WHOLE PROCESS AGAIN. There is NO LIMIT to the income you can generate from this business !!! ================================================= FOLLOWING IS A NOTE FROM THE ORIGINATOR OF THIS PROGRAM: You have just received information that can give you financial freedom for the rest of your life, with NO RISK and JUST A LITTLE BIT OF EFFORT. You can make more money in the next few weeks and months than you have ever imagined. Follow the program EXACTLY AS INSTRUCTED. Do Not change it in any way. It works exceedingly well as it is now. Remember to e-mail a copy of this exciting report after you have put your name and address in Report #1 and moved others to #2 .....# 5 as instructed above. One of the people you send this to may send out 100,000 or more e-mails and your name will be on every one of them. Remember though, the more you send out the more potential customers you will reach. So my friend, I have given you the ideas, information, materials and opportunity to become financially independent. IT IS UP TO YOU NOW ! =============MORE TESTIMONIALS=============== \"My name is Mitchell. My wife, Jody and I live in Chicago. I am an accountant with a major U.S. Corporation and I make pretty good money. When I received this program I grumbled to Jody about receiving 'junk mail'. I made fun of the whole thing, spouting my knowledge of the population and percentages involved. I 'knew' it wouldn't work. Jody totally ignored my supposed intelligence and few days later she jumped in with both feet. I made merciless fun of her, and was ready to lay the old 'I told you so' on her when the thing didn't work. Well, the laugh was on me! Within 3 weeks she had received 50 responses. Within the next 45 days she had received total $ 147,200.00 ......... all cash! I was shocked. I have joined Jody in her 'hobby'.\" Mitchell Wolf M.D., Chicago, Illinois ================================================ \"Not being the gambling type, it took me several weeks to make up my mind to participate in this plan. But conservative as I am, I decided that the initial investment was so little that there was just no way that I wouldn't get enough orders to at least get my money back. I was surprised when I found my medium size post office box crammed with orders. I made $319,210.00 in the first 12 weeks. The nice thing about this deal is that it does not matter where people live. There simply isn't a better investment with a faster return and so big.\" Dan Sondstrom, Alberta, Canada ================================================= \"I had received this program before. I deleted it, but later I wondered if I should have given it a try. Of course, I had no idea who to contact to get another copy, so I had to wait until I was e-mailed again by someone else......... 11 months passed then it luckily came again...... I did not delete this one! I made more than $490,000 on my first try and all the money came within 22 weeks.\" Susan De Suza, New York, N.Y. ================================================= \"It really is a great opportunity to make relatively easy money with little cost to you. I followed the simple instructions carefully and within 10 days the money started to come in. My first month I made $20, in the 2nd month I made $560.00 and by the end of the third month my total cash count was $362,840.00. Life is beautiful, Thanx to internet.\" Fred Dellaca, Westport, New Zealand ================================================= ORDER YOUR REPORTS TODAY AND GET STARTED ON YOUR ROAD TO FINANCIAL FREEDOM ! ================================================= If you have any questions of the legality of this program, contact the Office of Associate Director for Marketing Practices, Federal Trade Commission, Bureau of Consumer Protection, Washington, D.C. This message is sent in compliance of the proposed bill SECTION 301, paragraph (a)(2)(C) of S. 1618. * This message is not intended for residents in the State of Washington, Virginia or California, screening of addresses has been done to the best of our technical ability. * This is a one time mailing and this list will never be used again."
+    },
+    {
+     "id": "difraud:sms:train:13070",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Dear i am not denying your words please"
+    },
+    {
+     "id": "difraud:sms:train:13166",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Yunny i'm walking in citylink now \u00fc faster come down... Me very hungry..."
+    },
+    {
+     "id": "difraud:phishing:train:5633",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Your mailbox has exceeded the storage limit which is 20GB as set by your administrator, you are currently running on 20.9GB, you may not be able to send or receive new mail until you re-validate your mailbox. To re-validate your mailbox please click the link below: If the link above does not work please copy and paste the link below to your browser window Thanks System Administrator"
+    },
+    {
+     "id": "difraud:phishing:train:1069",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "It's official, the holidays are here. I got HTML mail from one of the little catalogs I've been known to purchase from....basically the front page of their first holiday catalog. Must have been released simultaneously with mailing for a delivery target of just after Labor Day. Ick. Eirikur"
+    },
+    {
+     "id": "difraud:sms:train:13279",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "IM FINE BABES AINT BEEN UP 2 MUCH THO! SAW SCARY MOVIE YEST ITS QUITE FUNNY! WANT 2MRW AFTERNOON? AT TOWN OR MALL OR SUMTHIN?xx"
+    },
+    {
+     "id": "difraud:phishing:train:7805",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Luis, How do you feel about doing a national press call ahead of the NRA Leadership Forum on Friday? The messaging would be that Trump, McConnell, Ryan et al are in the pockets of the NRA. We reach out to Rep. Esty who represents parts of Newtown, CT; Rep. Aguliar who represents parts of San Bernardino, CA; and a Rep from Chicago to speak on the call. Please let me know if this is a go! Deshundra [SigDems] Deshundra Jefferson, Southern Regional Communications Director Democratic National Committee JeffersonD@dnc.org | (202) 863-8112"
+    },
+    {
+     "id": "difraud:phishing:train:11503",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "The payment is a non-discretionary obligation for NNG. I am only suggesting we change the timing of the payment. In terms of the 2001 3rd Current Estimate, there would be an upside. I'm not sure why we can't afford it since we have been talking about a much larger base gas purchase transaction. Has the cash/earnings outlook changed? . -----Original Message----- From: Hayslett, Rod Sent: Monday, September 24, 2001 6:40 AM To: Saunders, James; Gilbert, Steve Cc: Cobb Jr., John; Geaccone, Tracy Subject: RE: NNG/Utilcorp $100,000 a month Reserve Biggest problem is I can't afford to pay out the $1.2 mm. Need to avoid, unless someone can show me a good cash return on the incremental investment of $.5 MM. -----Original Message----- From: Saunders, James Sent: Friday, September 21, 2001 4:02 PM To: Gilbert, Steve; Hayslett, Rod Cc: Cobb Jr., John Subject: RE: NNG/Utilcorp $100,000 a month Reserve Rod - fy your review Recommendation appears earnings management versus business event driven -----Original Message----- From: Gilbert, Steve Sent: Friday, September 21, 2001 2:45 PM To: Fancler, Dan; Jones, Dana Cc: Neubauer, Dave; Chandler, Bob; Cobb Jr., John; Saunders, James; Lagerstrom, Karen Subject: RE: NNG/Utilcorp $100,000 a month Reserve I have looked at the Utilicorp reserve, spoken with the Marketing account manager and would like to propose the following: Facts: ? As of August 2001, there is $1.0 million in the reserve account. ? The contractual obligation to pay UCU $1.2 million for 2001 can be offset by a $.7million \"credit\" for value given to UCU by NNG Marketing during the year. Thus the amount to be paid to UCU in October would be $.5 million. ? The Third Current Estimate now assumes a $.6 million payment.. Reserves are not needed to meet Third Current Estimate. ? UCU has expressed an interest in banking the $.7million credit from 2001 to 2002 Recommendation: ? Defer $.7 million 2001 credit to 2002 - (negotiate time value appropriately) ? Pay $1.2 million in October 2001(4th quarter) ? Reverse $1.0 reserve in September (3rd quarter), as it is not longer needed to meet Third Current Estimate. ? Upside from 3rd Current Estimate 2001 is $.4million. (for the year). ? No further reserve entries are necessary going forward. $ Millions Third CE 2001 Proposal 2001 Plan 2002 Proposal 2002 Payment -1.2 -1.2 -1.2 -1.2 Credit .6 0 .6 -.7 Sub Total -.6 -1.2 -.6 0 Reserve Reversal . 1.0 0 Net .-.6 -.2 -.6 -.5 Results: ? $1.0 million upside to Third Current Estimate for the month of September. ? -$.6 million downside to Third Current Estimate for the month of October. ? $.4 million upside to Third Current Estimate for the year. ? Shift $.7 million value from 2001 to 2002 for a $.1 upside in 2002. Steve Gilbert -----Original Message----- From: Fancler, Dan Sent: Tuesday, September 18, 2001 1:41 PM To: Jones, Dana; Gilbert, Steve Cc: Chandler, Bob; Cobb Jr., John; Saunders, James Subject: NNG/Utilcorp $100,000 a month Reserve Following up on the income statement meeting concerning the Utilicorp Contract and Reserve provisions. Finance would like a better estimate of the liability due Utilicorp under this contract. There is currently a $1,000,000 liability set up at the end of August. Dan"
+    },
+    {
+     "id": "difraud:sms:train:12469",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Dis is yijue. I jus saw ur mail. In case huiming havent sent u my num. Dis is my num."
+    },
+    {
+     "id": "difraud:phishing:train:1985",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Wells Fargo Primary Media Address Change We recently reviewed your account, and suspect that your Wells Fargo account may have been accessed by an unauthorized third party. Protecting the security of your account and of the Wells Fargo network is our primary concern. Therefore, as a preventative measure, we have temporarily limited access to sensitive account features. To restore your account access, please take the following steps to ensure that your account has not been compromised: We apologize for any inconvenience this may cause, and appreciate your assistance in helping us maintain the integrity of the entire Wells Fargo Online Banking system. Thank you. Because your reply will not be transmitted via secure e-mail, the e-mail address that generated this alert will not accept replies. If you would like to contact Wells Fargo with questions or comments, please sign in to Online Banking and visit the customer service section. Wells Fargo, N.A. Member FDIC. Equal Housing Lender \u00ffFFFFA9 2006 Wells Fargo Corporation. All rights reserved"
+    },
+    {
+     "id": "difraud:sms:train:16769",
+     "label": 1,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "GSOH? Good with SPAM the ladies?U could b a male gigolo? 2 join the uk's fastest growing mens club reply ONCALL. mjzgroup. 08714342399.2stop reply STOP. msg@\ufffd1.50rcvd"
+    },
+    {
+     "id": "difraud:phishing:train:9592",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "PayPal PayPal is committed to maintaining a safe environment for its community of customers. To protect the security of your account, PayPal employs some of the most advanced security systems in the world and our anti-fraud teams regularly screen the PayPal system for unusual activity. We are contacting you to remind you that on June 8 2006 our Account Review Team identified some unusual activity in your account. In accordance with PayPal's User Agreement and to ensure that your account has not been compromised, access to your account was limited. Your account access will remain limited until this issue has been resolved. To secure your account and quickly restore full access, we may require some additional information from you for the following reason: We have been notified that a card associated with your account has been reported as lost or stolen, or that there were additional problems with your card. This process is mandatory, and if not completed within the nearest time your account or credit card may be subject for temporary suspension. To securely confirm your PayPal information please click on the link bellow: We encourage you to log in and perform the steps necessary to restore your account access as soon as possible. Allowing your account access to remain limited for an extended period of time may result in further limitations on the use of your account and possible account closure. For more information about how to protect your account please visit PayPal Security Center. We apologize for any incovenience this may cause, and we apriciate your assistance in helping us to maintain the integrity of the entire PayPal system. Thank you for using PayPal! The PayPal Team"
+    },
+    {
+     "id": "difraud:sms:train:16383",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "We still on for tonight?"
+    },
+    {
+     "id": "difraud:phishing:train:5495",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "This is really helpful. Do you have it in an html/Outlook version that's easy to email out? I prefer to have it in the body of the email so people can scroll through without downloading PDF on their phones. [SigDems] Luis Miranda, Communications Director Democratic National Committee 202-863-8148 - MirandaL@dnc.org - @MiraLuisDC From: Compton, Matt Sent: Wednesday, May 04, 2016 11:01 AM To: Senior Staff Subject: Resource for digital surrogates Hi, all - We've put together this one pager with a quick description of all our social channels to share with potential surrogates, and Amy asked me to pass it along in case it's useful for all of you!"
+    },
+    {
+     "id": "difraud:sms:train:15419",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "I'm thinking that chennai forgot to come for auction.."
+    },
+    {
+     "id": "difraud:sms:train:16203",
+     "label": 1,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "FREE GAME. Get Rayman Golf 4 FREE from the O2 Games Arcade. 1st get UR games settings. Reply POST, then save & activ8. Press 0 key for Arcade. Termsapply"
+    },
+    {
+     "id": "difraud:phishing:train:1303",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Hi Rob, UBS have asked me for the following info from you: -Job title, job description and confirmed salary for offered position. Regards, Karen x54667"
+    },
+    {
+     "id": "difraud:phishing:train:1261",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "---------- Forwarded message ---------- From: HelsinkiRacer@aol.com Date: Jun 3, 2008 1:19 PM Subject: (no subject) To: commander@newsaxon.org Hallo, my name is Tessa and I live in Houston. I find it extremely hard to locate others with my similar beliefs and interest in White Supremacy. I was wondering is the NSM has members in Houston and the surrounding areas. I'm sorry if my English is not very well, it is my second language. I lived in Germany for most my life. I would love to talk more about NSM's involvement down here in Texas, if there is any. We are just about fed up with all these damn immigrants. ------------------------------ Get trade secrets for amazing burgers. Watch \"Cooking with Tyler Florence\" on AOL Food . -- Commander Jeff Schoep \"If you are not part of the solution, you are part of the problem.\" National Socialist Movement www.nsm88.org The information in this email is confidential and may be legally privileged. Furthermore, the NSM is not responsible for the content of this e-mail, and anything written in this e-mail does not necessarily reflect the NSM's views or opinions. Access to this email by anyone other than the intended addressee is unauthorized. If you are not the intended recipient of this message, any review, disclosure, copying, distribution, retention, or any action taken or omitted to be taken in reliance on it is prohibited and may be unlawful. If you have received this mail in error, please destroy the copy in your possession and notify: commander@newsaxon.org"
+    },
+    {
+     "id": "difraud:phishing:train:4235",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Here From: Bennett, Eric Sent: Wednesday, April 27, 2016 8:47 PM To: Comm_D Subject: Video Request: Fiorina on Mark Levin Sent from my iPhone Begin forwarded message: From: YouTube > Date: April 27, 2016 at 7:33:15 PM EDT To: ericbennett12@gmail.com Subject: Ted Cruz just uploaded a video Ted Cruz has uploaded Carly Fiorina on the Mark Levin Show | April 27, 2016 | #CruzCarly Learn more about Ted Cruz: ... [Image removed by sender.] ________________________________ Ted Cruz has uploaded Carly Fiorina on the Mark Levin Show | April 27, 2016 | #CruzCarly [Image removed by sender.] Carly Fiorina on the Mark Levin Show | April 27, 2016 | #CruzCarly [Image removed by sender.] Ted Cruz Learn more about Ted Cruz: www.tedcruz.org Follow Ted: twitter.com/tedcruz Like Ted: fb.com/tedcruzpage Ted's Instagram: instragram.com/cruzforpresident Donate: tedcruz.org/donate Volunteer: tedcruz.org/volunteer Download the app: tedcruzapp.org Ted on Snapchat: Cruz4President \u00a9 2016 YouTube, LLC 901 Cherry Ave, San Bruno, CA 94066 You were sent this email because you chose to receive updates from Ted Cruz . If you don't want these updates anymore, you can unsubscribe here ."
+    },
+    {
+     "id": "difraud:phishing:train:2919",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Keith and Phil, you will have seen Stephen McIntyre's request to us. We need to talk about it, though my initial feeling is that we should turn it down (with carefully worded/explained reason) as another interrim stage and prefer to make our input at the peer-review stage. In the meantime, here is an email (copied below) to Mike Mann from McIntyre, requesting data and programs (and making other criticisms). I do wish Mike had not rushed around sending out preliminary and incorrect early responses - the waters are really muddied now. He would have done better to have taken things slowly and worked out a final response before publicising this stuff. Excel files, other files being created early or now deleted is really confusing things! Anyway, because McIntyre has now asked Mann directly for his data and programs, his request that *we* send McIntyre's request to Mann has been dropped (I would have said \"no\" anyway). So it's just the second bit, that we review part 2 of this response, that needs to be answered. Cheers Tim >From: \"Steve McIntyre\" >To: \"Michael E. Mann\" >Cc: \"Tim Osborn\" , > \"Ross McKitrick\" >Subject: MBH98 >Date: Tue, 11 Nov 2003 23:39:46 -0500 > >November 11, 2003 > > > >Professor Michael E. Mann > >School of Earth Sciences > >University of Virginia > > > > > > > >Dear Professor Mann, > > > >We apologize for not sending you a copy of our recent paper (\"MM\") in >Energy and Environment for comment, as we understood from your email of >September 25, 2003 that time constraints prevented you from considering >our material. We notice that you seem to have subsequently changed your >mind and hope that you will both be able to clarify some points for us and >to rectify the public record on other points. > > > >1) You have claimed that we used the wrong data and the wrong >computational methodology. We would like to reconcile our results to >actual data and methodology used in MBH98. We would therefore appreciate >copies of the computer programs you actually used to read in data (the 159 >data series referred to in your recent comments) and construct the >temperature index shown in Nature (1998) (\"MBH98\"), either through email >or, preferably through public FTP or web posting. > > > >2) In some recent comments, you are reported as stating that we requested >an Excel file and that you instead directed us to an FTP site for the >MBH98 data. You are also reported as saying that despite having pointed us >to the FTP site, you and your colleague took trouble to prepare an Excel >spreadsheet, but inadvertently introduced some collation errors at that >time. In fact, as you no doubt recall, we did not request an Excel >spreadsheet, but specifically asked for an FTP location, which you were >unable or unwilling to provide. Nor was an Excel spreadsheet ever supplied >to us; instead we were given a text file, pcproxy.txt. Nor was this file >created in April 2003. After we learned on October 29, 2003 that the >pertinent data was reported to be located on your FTP site > ftp://holocene.evsc.virginia.edu/pub >(and that we were being faulted for not getting it from there), we >examined this site and found it contains the exact same file (pcproxy.txt) >as the one we received, bearing a date of creation of August 8, 2002. On >October 29, 2003, your FTP site also contained the file pcproxy.mat, a >Matlab file, the header to which read: \"MATLAB 5.0 MAT-file, Platform: >SOL2, Created on: Thu Aug 8 10:18:19 2002.\" Both files contain identical >data to the file pcproxy.txt emailed to one of us (McIntyre) in April >2003, including all collation errors, fills and other problems identified >in MM. It is therefore clear that the file pcproxy.txt as sent to us was >not prepared in April 2003 in response to our requests, nor was it >prepared as an Excel spreadsheet, but in fact it was prepared many months >earlier with Matlab. It is also clear that, had we gone to your FTP site >earlier, we would simply have found the same data collation as we received >from Scott Rutherford. Would you please forthwith issue a statement >withdrawing and correcting your earlier comments. > > > >3) In reported comments, you also claimed that we overlooked the collation >errors in pcproxy.txt and \"slid\" the incorrect data into our calculations, >a statement which is untrue and made without a reasonable basis. In MM, we >described numerous errors including, but not limited to, the collation >errors, indicating quite obviously that we noticed the data problems. We >then describe how we \"firewalled\" our data from the errors contained in >the data you provided us, by re-collating tree ring proxy data from >original sources and carrying out fresh principal component calculations. >We request that you forthwith withdraw the claim that we deliberately used >data we knew to be in error. > > > >4) On November 8, 2003, when we re-visited your FTP site, we noticed the >following changes since October 29, 2003: (1) the file pcproxy.mat had >been deleted from your FTP site; (2) the file pcproxy.txt no longer was >displayed under the /sdr directory, where it had previously been located, >although it could still be retrieved through an exact call if one >previously knew the exact file name; (3) without any notice, a new file >named \"mbhfilled.mat\" prepared on November 4, 2003 had been inserted into >the directory. Obviously, the files pcproxy.mat and pcproxy.txt are >pertinent to the comments referred to above and we view the deletion of >pcproxy.mat from the archival record under the current circumstances as >unjustifiable. Would you please restore these files to your FTP site, >together with an annotated text file documenting the dates of their >deletion and restoration. > > > >5) We note that the new file mbhfilled.mat is an array of dimension >381x2016. Could you state whether this file has any connection to MBH98, >and, if so, please explain the purpose of this file, why it has been >posted now and why it was not previously available at the FTP site. > > > >6) Can you advise us whether the directory MBH98 has been a subdirectory >within the folder \"pub\" since July 30, 2002 or whether it was transferred >from another (possibly private) directory at a date after July 30, 2002? >If the latter, could you advise on the date of such transfer. > > > > > >We have prepared a 3-part response to your reply to MM. The first, which >we have released publicly, goes over some of the matters raised in points >#2-#5 above. The second is undergoing review. It deals with additional >issues of data quality and disclosure, resulting from inspection of your >FTP site since October 29, 2003. The third part will consider the points >made in your response, both in terms of data and methodology, and will >attempt a careful reconciliation of our calculation methods, hence the >necessity of our request in point #1. Thank you for your attention. > > > > > >Yours truly, > > > >Stephen McIntyre Ross McKitrick > > > > >cc: Timothy Osborn Dr Timothy J Osborn Climatic Research Unit School of Environmental Sciences, University of East Anglia Norwich NR4 7TJ, UK e-mail: t.osborn@uea.ac.uk phone: +44 1603 592089 fax: +44 1603 507784 web: ~timo/ sunclock: ~timo/sunclock.htm"
+    },
+    {
+     "id": "phishing_scam_214cad889750",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=tech_support|urgency=high",
+     "text": "Immediate action required: Virus detected Dear Arjun Iyer, Your device is sending spam to your contacts right now. Download the fix tool immediately to stop it. http://windows-defender-alert.top/fix"
+    },
+    {
+     "id": "difraud:sms:train:16527",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "That's one of the issues but california is okay. No snow so its manageable"
+    },
+    {
+     "id": "difraud:sms:train:16440",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Goodmorning, today i am late for 1hr."
+    },
+    {
+     "id": "difraud:phishing:train:1785",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": ">>\"We're in this race to California, and we're proud of the campaign we ran.\" Mark Paustenbach National Press Secretary & Deputy Communications Director Democratic National Committee 202.863.8148 paustenbachm@dnc.org"
+    },
+    {
+     "id": "difraud:phishing:train:9290",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "PayPal June 2006 Track your expenses using PayPal. It's easy to track your expenses and stay organized when you use PayPal. All your incoming and outgoing payments are tracked on your Account History page. See sample. Your account has been flagged! PayPal Security Measures. Dear PayPal Member, Your account has been randomly flagged in our system as a part of our routine security measures. This is a must to ensure that only you have access and use of your Paypal account and to ensure a safe PayPal experience. We require all flagged accounts to verify their information on file with us. To verify your information at this time, please visit our secure server webform by clicking the hyperlink below: Click here to verify your Information If you choose to ignore our request, you leave us no choice but to temporarily suspend your account. Thank you for your patience as we work together to protect your account. Your PayPal Account in Action Use PayPal to purchase with cash. When you link your bank account to your PayPal account, you can fund your purchases with the money from your bank account. So get Verified\u2014it's just like spending cash. Learn more. Make FREE calls around the world. Reduce your phone bills\u2014with Skype software you can talk to other Skype users all over the world for free. Or make low-cost calls to any landline or cell phone with SkypeOutTM services you purchase with PayPal. Learn more. Pay or get paid back with PayPal. Start off the year with a clean slate. Easily pay your family and friends what you owe them, or request money that they owe you. See how easy it is to send or request money with PayPal. Special Offers for PayPal Customers Save 20% on Dell Inspiron Notebooks when you use PayPal. Enter code at checkout: SFW86WKM?16WSL Special Offer\u2014Use PayPal and get free Super Saver Shipping on ship-ments of $49 or more. Save 10% on over 300,000 products. Enter promo code: paysave. Plus Free Shipping, Free Returns, and No Sales Tax. Helpful Links: ID Theft Resources | Help Center | PayPal Shops | Password Help Please do not replay to this e-mail. To modify your notification preferences, log in to your PayPal account, click the Profile sub-tab, then click the Notifications link under Account Information. Changes may take up to 10 days to be reflected in our mailings. PayPal will not sell or rent any of your personally identifiable information to third parties. For more information about the security of your information, read our Privacy Policy at  Copyright \u00a9 2006 PayPal Inc. All rights reserved. Designated trademarks and brands are the property of their respective owners. PayPal is located at 2211 N. First St, San Jose, CA 95131."
+    },
+    {
+     "id": "difraud:phishing:train:8877",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "To whom it may concern: I need the Microsoft outlook web access icon downloaded to my computer thanks michael.yowman@enron.com"
+    },
+    {
+     "id": "difraud:sms:train:13920",
+     "label": 1,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "I am hot n horny and willing I live local to you - text a reply to hear strt back from me 150p per msg Netcollex LtdHelpDesk: 02085076972 reply Stop to end"
+    },
+    {
+     "id": "difraud:phishing:train:1554",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Tracy - As discussed. ----- Forwarded by David Glassford/HOU/AZURIX on 07/17/01 04:54 PM ----- David Glassford 07/17/01 04:32 PM To: Rod Hayslett/Enron@EnronXGate cc: Subject: AEL June Operating Reports Rod - Attached please find the June reports for AEL. I do not know if you or someone in your group would like to get these directly from Wessex or if you want them to continue coming in to us. Let me know and I will coordinate the transfer. If you have any questions, please let me know. Thanks! David"
+    }
+   ],
+   "val": [
+    {
+     "id": "difraud:sms:validation:2032",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Omg it could snow here tonite!"
+    },
+    {
+     "id": "difraud:phishing:validation:1231",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Your email Address require security updates and verification. Click here to proceed with your Email update."
+    },
+    {
+     "id": "difraud:phishing:validation:1300",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Enjoy the POWER of Plastic! CONGRATULATIONS username! $10,000 load limit on your card! Dear username, Records indicate that your financial status has made you eligible for the VIPAdvantage Visa offer. To receive your card, you must click here to confirm that you are 18 years old and a U.S. Citizen. Congratulations, Max Forster Manager VIP Advantage Processing Department The above is an advertisement sent by a VIP VISA CARD affiliate. If you have any questions or concerns, you may contact us at the following address: mpms. llc, b25 south rockford Tempe, AZ 85281 US To unsubscribe from any future mailings from VIP VISA CARD Should you wish to unsubscribe from the list owner who sent you this email, please follow the unsubscription information below: --------------------------------------- You received this email since you joined TheUseful or an affiliate site on 2005-02-18 for username@domain.com. If you no longer desire to receive coupons, gifts and discounts: 14545 J Military Trail #189 Delray Beach, FL 33484"
+    },
+    {
+     "id": "difraud:phishing:validation:1327",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "You have been assigned a user name and password and you can now begin using the AF&PA Statistics Mill web site at  StatMill is a restricted Web Site for members of the American Forest & Paper Association. The StatMill Web Site provides members of American Forest & Paper Association with immediate access to their statistical reports. It also provides the latest version of the Association's meetings calendar, newsletters, and presentations about important issues. Your User Name is: mcausholli Your Password is: petsrent Make sure to use lowercase letters as they are both case sensitive. If you wish to change your password you can do so after you login to the web site. Go to Edit Profiles and you will see options for changing your password. If you have any questions, please feel free to send an email to statmill@afandpa.org or call us at 1-888-STATMIL.Thank You for your interest in the StatMill web site. We hope you get all the information you are looking for, in StaMill"
+    },
+    {
+     "id": "difraud:phishing:validation:1471",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Box Office: 'Frozen' ices 'Paranormal Activity: Marked Ones' Los Angeles Times Entertainment Breaking News Box Office: 'Frozen' ices 'Paranormal Activity: Marked Ones' Los Angeles Times | January 5, 2014 | 10:57 AM Disney's neo-holiday classic, \"Frozen,\" packed snowbound theaters to narrowly beat out the weekend's only wide-release contender, \"Paranormal Activity: Marked Ones,\" for the inaugural No. 1 ranking of 2014. \"Paranormal Activity\" collected $18.2 million, while \"Frozen\" took in $20.7 million. For more box office coverage, go to latimes.com/companytown. ADVERTISEMENT"
+    },
+    {
+     "id": "difraud:phishing:validation:236",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "On Fri, 23 Aug 2002, Tom wrote: > from  > > \"There has mostly been talk thus far and little action, but the > Department of Justice says it may be ready to file criminal lawsuits > against individuals [1] who distribute or receive unauthorized > copyrighted material over the Internet. And yet STILL noone is out there creating _public domain_ content. Is there even one person out there can can even begin to talk without being a complete hypocrite? And no the \"open source\" people cant talk either, the GPL aint even close. I know I cant talk. If the creator didnt say you could have it without paying, it's theft, so simple, hell that's even in all the major holy books. Fair use needs to be clarified a bit and then I hope they start locking people up. How else do i ever have hope of finding a job working for someone that makes things people are supposed to ... *drumroll* pay for. - Adam L. \"Duncan\" Beberg ~beberg/ beberg@mithral.com"
+    },
+    {
+     "id": "difraud:sms:validation:1670",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Lol ok your forgiven :)"
+    },
+    {
+     "id": "difraud:phishing:validation:1041",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "eBay New Message Received from Buyer for Item #7615386080 Dear member: A dispute was opened for item 7615386080, on Mar-27-2006. The buyer has posted a new message. Click the link below to view the information submitted by the buyer and reply. Respond to this notification Learn more about eBay's Item Not Received or Significantly Not as Described Policy. You can view the status of this dispute at any time by visiting your Dispute Console, which is accessible here: Thank you for your patience and responsiveness in participating in this process. Regards, eBay"
+    },
+    {
+     "id": "difraud:phishing:validation:734",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "thanks Phil, I did take the liberty of discussing w/ Gavin, who can of course be trusted to maintain the confidentiality of this. We're in agreement that Keenan has wandered his way into dangerous territory here, and that in its current form this is clearly libellous; there is not even a pretense that he is only investigating the evidence. Furthermore, while many of us fall under the category of 'limited public figures' and therefore the threshold for proving libel is quite high, this is *not* the case for Wei-Chyung. He is not a public figure. I believe they have made a major miscalculation here in treating him as if he is. In the UK, where E&E is published, the threshold is even lower than it is in the states for proving libel. We both think he should seek legal advice on this, as soon as possible. With respect to Peiser's guest editing of E&E and your review, following up on Kevin's suggestions, we think there are two key points. First, if there are factual errors (other than the fraud allegation) it is very important that you point them out now. If not, Keenan could later allege that he made the claims in good faith, as he provided you an opportunity to respond and you did now. Secondly, we think you need to also focus on the legal implications. In particular, you should mention that the publisher of a libel is also liable for damages - that might make Sonja B-C be a little wary. Of course, if it does get published, maybe the resulting settlement would shut down E&E and Benny and Sonja all together! We can only hope, anyway. So maybe in an odd way its actually win-win for us, not them. Lets see how this plays out... RealClimate is of course always available to you as an outlet, if it seems an appropriate venue. But we should be careful not to jump the gun here. Kevin: very sorry to hear about Dennis. Please pass along my best wishes for a speedy recovery if and when it seems appropriate to do so... Mike Phil Jones wrote: > Mike, Kevin, > Thanks for your sets of thoughts. I've been in touch with Wei-Chyung, > who's in China at the moment. He forwarded the 'paper!' to the people > dealing > with Keenan's allegations at SUNY. He got a reply to say that Keenan > has now violated the confidentiality agreement related to > the allegation. So, it isn't right to respond whilst this is > ongoing. I will > draft something short though, whilst it's all fresh in my mind. Then > I can > get onto something else. > I did send the email below to Peiser clarifying whether he wanted > a review or just thoughts. I got the amazing reply - sent to three > reviewers! > So, letting the SUNY process run its course. Once finished, Real > Climate > may be one avenue to lay out all the facts/details. > > Away tomorrow. I think you have Monday off, so have a good long > weekend! > > Cheers > Phil > >> Subject: RE: review of E&E paper on alleged Wang fraud >> Date: Wed, 29 Aug 2007 17:48:43 +0100 >> X-MS-Has-Attach: >> X-MS-TNEF-Correlator: >> Thread-Topic: review of E&E paper on alleged Wang fraud >> thread-index: AcfqVG3NykjMc9doTBWIfTqkHPH+xwACAfp3 >> From: \"Peiser, Benny\" >> To: \"Phil Jones\" >> X-OriginalArrivalTime: 29 Aug 2007 16:53:26.0748 (UTC) >> FILETIME=[1E7969C0:01C7EA5D] >> X-UEA-Spam-Score: 0.0 >> X-UEA-Spam-Level: / >> X-UEA-Spam-Flag: NO >> >> Dear Phil >> >> The paper has been sent to three reviewers. Of course I will take >> your comments and assessment into consideration. Indeed, if the >> claims are unsubtantiated, I would certainly reject the paper. >> >> I hope this clarifies your query. >> >> With best regards >> Benny >> >> >> >> >> ________________________________ >> >> From: Phil Jones >> Sent: Wed 8/29/2007 16:51 >> To: Peiser, Benny >> Subject: Re: review of E&E paper on alleged Wang fraud >> >> >> >> >> Benny, >> Energy and Environment is presumably a peer-review journal. Your >> email wasn't clear as to whether you want me to review the paper? >> If you >> want me to, will you take any notice of what I might say - such as >> reject the paper? Or has the contribution already been reviewed? >> >> Phil >> >> >> At 15:18 29/08/2007, you wrote: >> >Dear Dr Jones >> > >> >I have attached a copy of Doug Keenan's paper on the alleged Wang fraud >> >that was submitted for the forthcoming issue of Energy & Environment >> > >> > >> > >> >I was wondering whether you would be happy to comment on its content >> and >> >factual accuracy. Your comments and suggestions would be much >> >appreciated. We would need your feedback by Sept 17. >> > >> >I look forward to hearing from you. >> > >> >Yours sincerely >> > >> >Benny Peiser >> >Guest editor, E&E >> >Liverpool John Moores University, UK >> > >> > >> >> Prof. Phil Jones >> Climatic Research Unit Telephone +44 (0) 1603 592090 >> School of Environmental Sciences Fax +44 (0) 1603 507784 >> University of East Anglia >> Norwich Email p.jones@uea.ac.uk >> NR4 7TJ >> UK >> ---------------------------------------------------------------------------- >> > > Prof. Phil Jones > Climatic Research Unit Telephone +44 (0) 1603 592090 > School of Environmental Sciences Fax +44 (0) 1603 507784 > University of East Anglia > Norwich Email p.jones@uea.ac.uk > NR4 7TJ > UK > ---------------------------------------------------------------------------- > -- Michael E. Mann Associate Professor Director, Earth System Science Center (ESSC) Department of Meteorology Phone: (814) 863-4075 503 Walker Building FAX: (814) 865-3663 The Pennsylvania State University email: mann@psu.edu University Park, PA 16802-5013"
+    },
+    {
+     "id": "difraud:phishing:validation:771",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "3D\"Homepage\" --------------------------------------------------------------------- Dear Valued Customer, - Our new security system will help you to avoid frequently fraud transactions and to keep your Credit/Debit Card details in safety. - Due to technical update we recommend you to reactivate your card. Please click on the link below to proceed: Update MasterCard We appreciate your business. It's truly our pleasure to serve you. MasterCard Customer Care This email is for notification purposes only. msg-id: 824841 atmluarcruanynemyedvwdbjjq Copyright \u00a9 2006 MasterCard All rights reserved."
+    },
+    {
+     "id": "difraud:phishing:validation:238",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "-----Original Message----- From: Dan Salter Sent: Friday, October 05, 2001 2:47 PM To: Imai, Rika Subject: RE: fyi-another strike Rika, According to our sources, the union and FirstEnergy management are still negotiating and they won't strike until negotiations break down. The union has committed to giving management a 36 hour notice before a strike begins. Since that is true, it is very likely the unit will complete the refueling outage prior to a strike (if one occurs at all). The unit is now in hot shutdown and we expect restart by late Sunday or some time on Monday. If a strike occurs, non-essential personnel will be sent home while essential personnel will prepare to remain \"locked in\" at the site until the strike concludes. This is for the safety of the essential personnel, so they don't have to cross picket lines. Dan -----Original Message----- From: Holman, Kelly Sent: Friday, October 05, 2001 2:14 PM To: Imai, Rika Subject: fyi-another strike"
+    },
+    {
+     "id": "difraud:sms:validation:1689",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Oh ok\ufffdI'm watching here:) I know what to do"
+    },
+    {
+     "id": "difraud:phishing:validation:791",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Heil yours, comrades! We have a friends from famoust in Russia band named Mad Head and they wants to join NSM Russia. But they asking me and i must asking you. What you think about finance music rac band named Mad Head? We need 400 dollars for the recording disks and new album of the band. I think its would be a very good propoganda of the NSM, i meen a buklets of the disks, songs about NSM and interviw vocalist of the band in the rac-radio. This band have a split with another band named Division 600, records on BH label. Band have big musical material. What you think about it?"
+    },
+    {
+     "id": "difraud:phishing:validation:481",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Watch From: Haxo, Chris Sent: Tuesday, May 03, 2016 8:09 PM To: Comm_D Subject: RE: Video Request: CNN Chain ~8:06 Panelist talking about Cruz torching the senate to try to be president ________________________________ From: Haxo, Chris Sent: Tuesday, May 03, 2016 7:05 PM To: Comm_D Subject: Video Request: CNN Chain ~7:02 Panelists discussing the stages of grief of Trump nominee"
+    },
+    {
+     "id": "difraud:sms:validation:1853",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Wat time do u wan 2 meet me later?"
+    },
+    {
+     "id": "difraud:phishing:validation:989",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Thanks for the clarification Tim, doesn't change the fact the the attack was inappropriate and unfair of course, but perhaps not as despicable as at first might appear, M -- Michael E. Mann Professor Director, Earth System Science Center (ESSC) ~mann/Mann/index.html On Sep 29, 2009, at 9:50 AM, Tim Osborn wrote: > At 14:30 29/09/2009, Gavin Schmidt wrote: >> The fact is that they launched an assault on Keith knowing full >> well he isn't in a position to respond. This is despicable. > > Gavin, > > be careful here, I think it more likely that McIntye only learned of > Keith's absence after he started posting about Yamal and the real > reason for the timing of all this is that we made the Yamal tree- > core measurements available about 2-3 weeks ago (in fact Keith had > thought they had been made available before he fell ill, and only > realised in early September that they weren't -- and asked for that > to be rectified). > > Cheers > > Tim > > > > > > Dr Timothy J Osborn, Academic Fellow > Climatic Research Unit > School of Environmental Sciences > University of East Anglia > Norwich NR4 7TJ, UK > > e-mail: t.osborn@uea.ac.uk > phone: +44 1603 592089 > fax: +44 1603 507784 > web: ~timo/ > sunclock: ~timo/sunclock.htm > >"
+    },
+    {
+     "id": "difraud:phishing:validation:1526",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Thursday, May 10 at 10 a.m. Houston time, join Billy Lemmons on eSpeak. Billy, vice president of the Associate/Analyst Program will answer your questions in an \"open mike\" event. Have a question, but you can't make the live event? Pre-submit your questions now on eSpeak , and come back to read the transcript later."
+    },
+    {
+     "id": "difraud:sms:validation:1859",
+     "label": 1,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Dear Customer,U've been selected to stay in F1VE STAR hotels - FOR T0DAY'S DRAW! Holiday valued at INR 5,00,000.Dial 6200992462 to claim"
+    },
+    {
+     "id": "difraud:sms:validation:1952",
+     "label": 1,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Welcome! Please reply with your AGE and GENDER to begin. e.g 24M"
+    },
+    {
+     "id": "difraud:phishing:validation:846",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "May 19, 2016 Contact: Drew Hammill/Evangeline George 202-226-7616 Pelosi Statement on Introduction of Bipartisan Puerto Rico Legislation Washington, D.C. \u2013 Democratic Leader Nancy Pelosi released the following statement on the introduction of bipartisan legislation to address Puerto Rico's fiscal crisis and unsustainable debt burden: \"Today, three million of our fellow Americans in Puerto Rico are facing a desperate fiscal and public debt emergency that threatens their economy, their communities and their families. Only Congress can provide Puerto Rico with the tools it needs to emerge from this crisis. \"After long bipartisan negotiations, we believe we have achieved a restructuring process that can work. We will do our part to act expeditiously in providing President Obama with a list of qualified candidates for appointment to the oversight board. Democrats are also pleased that Republicans removed the Vieques land transfer from the legislation. While we would have preferred for the bill not to include extraneous minimum wage and overtime rule provisions that harm working families, these provisions are less harmful than originally proposed. \"We cannot shirk our responsibility to our fellow citizens in their hour of need. We hope that we can move swiftly through the committee markup, and pass the bipartisan legislation Puerto Rico so urgently needs.\" # # # ________________________________ Press Release Link: DemocraticLeader.gov \u2013 Twitter \u2013 YouTube \u2013 Flickr \u2013 Facebook \u2013 The Gavel"
+    },
+    {
+     "id": "difraud:phishing:validation:1377",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Congratulations, You won a MacBook Pro ID Number: #225330807 | 18/07/2014 Dear Apple Customer, Failed to verify Your Account. Click Here to Verify Your Identity and enter your billing adresse. Before log in your account will be Confirmed let us know right away Reporting it is important because it helps us prevent fraudsters from stealing your information Yours sincerely, Apple Store . copyright 2014 Apple Inc. Please do not reply to this email because we are not monitoring this inbox Once you have updated your account records we will try again to validate your information and your account suspension will be lifted. This will help protect your account in the future. This process does not take more than 3 minutes. To proceed to confirm your account details please click on the link below and follow the instructions We apologise for any inconvenience caused.Your sincerely, Apple Distribution International, Hollyhill Industrial Estate, Hollyhill, Cork, Republic of Ireland. Copyright \u00a9 2013 Apple Inc. All rights reserved."
+    },
+    {
+     "id": "difraud:phishing:validation:290",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Good evening, A note, there was an error: the primaries in Delaware will not occur until September. AP has called the Maryland 4th congressional district Republican primary race for George McDermott. AP has called the Maryland 8th congressional district Republican primary race for Dan Cox. AP has called the Pennsylvania 8th congressional district Republican primary race for Brian Fitzpatrick. AP has called the Pennsylvania 8th congressional district Democratic primary race for Steven Santasiero. AP has called the Pennsylvania Democratic primary race for Attorney General in favor of Josh Shapiro. Mayoral - Baltimore, MD (Democratic Primary) 0% Reporting Mack Clifton 0% of total vote 0 Votes Gersham Cupid 0% of total vote 0 Votes Sheila Dixon 0% of total vote 0 Votes Elizabeth Embry 0% of total vote 0 Votes Patrick Gutierrez 0% of total vote 0 Votes DeRay Mckesson 0% of total vote 0 Votes Nick Mosby 0% of total vote 0 Votes Catherine Pugh 0% of total vote 0 Votes Carl Stokes 0% of total vote 0 Votes Cindy Walsh 0% of total vote 0 Votes David Warnock 0% of total vote 0 Votes Wilton Wilson 0% of total vote 0 Votes Calvin Young 0% of total vote 0 Votes Mayoral - Baltimore, MD (Republican Primary) 0% Reporting Armand Girard 0% of total vote 0 Votes Chancellor Torbit 0% of total vote 0 Votes Brian Vaeth 0% of total vote 0 Votes Alan Walden 0% of total vote 0 Votes Larry Wardlow 0% of total vote 0 Votes Maryland-4th Congressional District (Democratic Primary) 76% Reporting Anthony Brown 41% of total vote 37,791 Votes Warren Christopher 3% of total vote 2,953 Votes Matthew Fogg 1% of total vote 1,073 Votes Glenn Ivey 35% of total vote 32,051 Votes Joseline Pena-Melnyk 19% of total vote 17,118 Votes Terrence Strait 1% of total vote 567 Votes Maryland-4th Congressional District (Republican Primary) 75% Reporting Robert Broadus 17% of total vote 2,731 Votes Rob Buck 11% of total vote 1,849 Votes George McDermott 46% of total vote 7,537 Votes David Therrien 26% of total vote 4,171 Votes Maryland-8th Congressional District (Democratic Primary) 95% Reporting David Anderson 1% of total vote 1,200 Votes Kumar Barve 2% of total vote 2,484 Votes Dan Bolling 1% of total vote 573 Votes Ana Sol Gutierrez 6% of total vote 5,968 Votes William Jawando 5% of total vote 4,950 Votes Kathleen Matthews 24% of total vote 25,779 Votes Jamie Raskin 33% of total vote 35,564 Votes Joel Rubin 1% of total vote 1,087 Votes David Trone 28% of total vote 29,946 Votes Maryland-8th Congressional District (Republican Primary) 92% Reporting Dan Cox 45% of total vote 18,484 Votes Jeffrey Jones 20% of total vote 8,257 Votes Elizabeth Matory 15% of total vote 6,127 Votes Aryeh Shudofsky 7% of total vote 2,875 Votes Shelly Skolnick 12% of total vote 5,067 Votes Pennsylvania-8th Congressional District (Democratic Primary) 40% Reporting Shaughnessy Naughton 41% of total vote 12,286 Votes Steve Santasiero 59% of total vote 17,395 Votes Pennsylvania-8th Congressional District (Republican Primary) 40% Reporting Brian Fitzpatrick 80% of total vote 25,503 Votes Steve Andy Warren 12% of total vote 3,886 Votes Marc Duome 8% of total vote 2,486 Votes Pennsylvania-Attorney General (Democratic Primary) 76% Reporting John Morganelli 14% of total vote 155,092 Votes Josh Shapiro 46% of total vote 504,499 Votes Stephen Zappala 40% of total vote 431,337 Votes V/r, Elias Gonzalez | Political Staff Assistant | Veterans Outreach Desk Democratic National Committee O: (202) 488-5006 | C: (202) 657-1649 [footer-d (2)] From: Gonzalez, Elias Sent: Tuesday, April 26, 2016 10:43 PM To: Gonzalez, Elias Subject: FW: Primaries in DE, MD, and PA Good evening, AP has called the Maryland Republican senatorial primary for Kathy Szeliga. AP has called the Pennsylvania Democratic senatorial primary for Katie McGinty. AP has called the Pennsylvania Republican primary race for Attorney General for John Rafferty. AP has called the Pennsylvania 2nd congressional district Democratic primary race for Dwight Evans. He defeats incumbent, Chaka Fattah. Below are the current results: Maryland-Senatorial (Republican Primary) 61% Reporting Chris Chaffee 14% of total vote 38,732 Votes Sean Connor 6% of total vote 15,302 Votes Richard Douglas 8% of total vote 20,256 Votes John Graziani 4% of total vote 11,675 Votes Greg Holmes 4% of total vote 11,022 Votes Joe Hooe 2% of total vote 5,665 Votes Chrys Kefalas 9% of total vote 24,804 Votes Mark McNicholas 3% of total vote 7,060 Votes Lynn Richardson 6% of total vote 14,742 Votes Anthony Seda 1% of total vote 2,565 Votes Richard Shawver 1% of total vote 2,156 Votes Kathy Szeliga 36% of total vote 96,113 Votes Dave Wallace 6% of total vote 16,101 Votes Garry Yarrington 1% of total vote 2,089 Votes Pennsylvania-2nd Congressional District (Democratic Primary) 90% Reporting Chaka Fatah-Incumbent 43% of total vote 57,394 Votes Dan Muroff 9% of total vote 13,974 Votes Brian Gordon 12% of total vote 19,298 Votes Dwight Evans 43% of total vote 68,891 Votes Pennsylvania-8th Congressional District (Democratic Primary) 40% Reporting Shaughnessy Naughton 51% of total vote 17,395 Votes Steve Santasiero 49% of total vote 12,286 Votes Pennsylvania-8th Congressional District (Republican Primary) 13% Reporting Brian Fitzpatrick 83% of total vote 9,633 Votes Steve Andy Warren 10% of total vote 1,165 Votes Marc Duome 7% of total vote 764 Votes Pennsylvania-Attorney General (Democratic Primary) 60% Reporting John Morganelli 14% of total vote 126,792 Votes Josh Shapiro 46% of total vote 427,611 Votes Stephen Zappala 40% of total vote 376,814 Votes Pennsylvania-Attorney General (Republican Primary) 65% Reporting John Rafferty 61% of total vote 390,303 Votes Joseph Peters 39% of total vote 244,384 Votes Pennsylvania-Senatorial (Democratic Primary) 70% Reporting Joe Sestak 30% of total vote 284,117 Votes Kathleen McGinty 42% of total vote 395,655 Votes John Fetterman 21% of total vote 198,694 Votes V/r, Elias Gonzalez | Political Staff Assistant | Veterans Outreach Desk Democratic National Committee O: (202) 488-5006 | C: (202) 657-1649 [footer-d (2)] From: Gonzalez, Elias Sent: Tuesday, April 26, 2016 10:07 PM To: Gonzalez, Elias Subject: FW: Primaries in DE, MD, and PA Maryland-Senatorial (Democratic Primary) 30% Reporting Freddie Dickson 2% of total vote 5,336 Votes Donna Edwards 39% of total vote 141,339 Votes Ralph Jaffe 1% of total vote 2,967 Votes Theresa Scaldaferri 1% of total vote 4,986 Votes Charles Smith 1% of total vote 2,875 Votes Violet Staley 1% of total vote 3,714 Votes Blaine Taylor 1% of total vote 2,371 Votes Ed Tinus 0% of total vote 1,038 Votes Chris Van Hollen 54% of total vote 192,965 Votes Lih Young 3% of total vote 9,251 Votes V/r, Elias Gonzalez | Political Staff Assistant | Veterans Outreach Desk Democratic National Committee O: (202) 488-5006 | C: (202) 657-1649 [footer-d (2)] From: Gonzalez, Elias Sent: Tuesday, April 26, 2016 10:03 PM To: Gonzalez, Elias Subject: FW: Primaries in DE, MD, and PA Good evening, AP has called the Democratic senatorial primary race for Chris Van Hollen. V/r, Elias Gonzalez | Political Staff Assistant | Veterans Outreach Desk Democratic National Committee O: (202) 488-5006 | C: (202) 657-1649 [footer-d (2)] From: Gonzalez, Elias Sent: Tuesday, April 26, 2016 9:08 PM To: Gonzalez, Elias Subject: FW: Primaries in DE, MD, and PA Good evening, Below are the current results: Delaware-1st Congressional District (Democratic Primary) 0% Reporting Bryan Townsend 0% of total vote 0 Votes Lisa Blunt Rochester 0% of total vote 0 Votes Sean Barney 0% of total vote 0 Votes Mayoral - Baltimore, MD (Democratic Primary) 0% Reporting Mack Clifton 0% of total vote 0 Votes Gersham Cupid 0% of total vote 0 Votes Sheila Dixon 0% of total vote 0 Votes Elizabeth Embry 0% of total vote 0 Votes Patrick Gutierrez 0% of total vote 0 Votes DeRay Mckesson 0% of total vote 0 Votes Nick Mosby 0% of total vote 0 Votes Catherine Pugh 0% of total vote 0 Votes Carl Stokes 0% of total vote 0 Votes Cindy Walsh 0% of total vote 0 Votes David Warnock 0% of total vote 0 Votes Wilton Wilson 0% of total vote 0 Votes Calvin Young 0% of total vote 0 Votes Mayoral - Baltimore, MD (Republican Primary) 0% Reporting Armand Girard 0% of total vote 0 Votes Chancellor Torbit 0% of total vote 0 Votes Brian Vaeth 0% of total vote 0 Votes Alan Walden 0% of total vote 0 Votes Larry Wardlow 0% of total vote 0 Votes Maryland-4th Congressional District (Democratic Primary) 0% Reporting Anthony Brown 0% of total vote 0 Votes Warren Christopher 0% of total vote 0 Votes Matthew Fogg 0% of total vote 0 Votes Glenn Ivey 0% of total vote 0 Votes Joseline Pena-Melnyk 0% of total vote 0 Votes Terrence Strait 0% of total vote 0 Votes Maryland-4th Congressional District (Republican Primary) 0% Reporting Robert Broadus 0% of total vote 0 Votes Rob Buck 0% of total vote 0 Votes George McDermott 0% of total vote 0 Votes David Therrien 0% of total vote 0 Votes Maryland-8th Congressional District (Democratic Primary) 0% Reporting David Anderson 0% of total vote 0 Votes Kumar Barve 0% of total vote 0 Votes Dan Bolling 0% of total vote 0 Votes Ana Sol Gutierrez 0% of total vote 0 Votes William Jawando 0% of total vote 0 Votes Kathleen Matthews 0% of total vote 0 Votes Jamie Raskin 0% of total vote 0 Votes Joel Rubin 0% of total vote 0 Votes David Trone 0% of total vote 0 Votes Maryland-8th Congressional District (Republican Primary) 0% Reporting Dan Cox 0% of total vote 0 Votes Jeffrey Jones 0% of total vote 0 Votes Elizabeth Matory 0% of total vote 0 Votes Aryeh Shudofsky 0% of total vote 0 Votes Shelly Skolnick 0% of total vote 0 Votes Maryland-Senatorial (Democratic Primary) 0% Reporting Freddie Dickson 0% of total vote 0 Votes Donna Edwards 0% of total vote 0 Votes Ralph Jaffe 0% of total vote 0 Votes Theresa Scaldaferri 0% of total vote 0 Votes Charles Smith 0% of total vote 0 Votes Violet Staley 0% of total vote 0 Votes Blaine Taylor 0% of total vote 0 Votes Ed Tinus 0% of total vote 0 Votes Chris Van Hollen 0% of total vote 0 Votes Lih Young 0% of total vote 0 Votes Maryland-Senatorial (Republican Primary) 0% Reporting Chris Chaffee 0% of total vote 0 Votes Sean Connor 0% of total vote 0 Votes Richard Douglas 0% of total vote 0 Votes John Graziani 0% of total vote 0 Votes Greg Holmes 0% of total vote 0 Votes Joe Hooe 0% of total vote 0 Votes Chrys Kefalas 0% of total vote 0 Votes Mark McNicholas 0% of total vote 0 Votes Lynn Richardson 0% of total vote 0 Votes Anthony Seda 0% of total vote 0 Votes Richard Shawver 0% of total vote 0 Votes Kathy Szeliga 0% of total vote 0 Votes Dave Wallace 0% of total vote 0 Votes Garry Yarrington 0% of total vote 0 Votes Pennsylvania-2nd Congressional District (Democratic Primary) 16% Reporting Chaka Fatah-Incumbent 45% of total vote 11,138 Votes Dan Muroff 4% of total vote 914 Votes Brian Gordon 12% of total vote 2,890 Votes Dwight Evans 39% of total vote 9,567 Votes Pennsylvania-8th Congressional District (Democratic Primary) 40% Reporting Shaughnessy Naughton 51% of total vote 17,395 Votes Steve Santasiero 49% of total vote 12,286 Votes Pennsylvania-8th Congressional District (Republican Primary) 13% Reporting Brian Fitzpatrick 83% of total vote 9,633 Votes Steve Andy Warren 10% of total vote 1,165 Votes Marc Duome 7% of total vote 764 Votes Pennsylvania-Attorney General (Democratic Primary) 60% Reporting John Morganelli 14% of total vote 126,792 Votes Josh Shapiro 46% of total vote 427,611 Votes Stephen Zappala 40% of total vote 376,814 Votes Pennsylvania-Attorney General (Republican Primary) 65% Reporting John Rafferty 61% of total vote 390,303 Votes Joseph Peters 39% of total vote 244,384 Votes Pennsylvania-Senatorial (Democratic Primary) 70% Reporting Joe Sestak 30% of total vote 284,117 Votes Kathleen McGinty 42% of total vote 395,655 Votes John Fetterman 21% of total vote 198,694 Votes V/r, Elias Gonzalez | Political Staff Assistant | Veterans Outreach Desk Democratic National Committee O: (202) 488-5006 | C: (202) 657-1649 [footer-d (2)]"
+    },
+    {
+     "id": "difraud:phishing:validation:8",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "HSBC - Inactive Account Warning Dear valued HSBC customer We've noticed that you've not logged into your Online Banking for some time. Your account will be closed due to inactivity in 2 days. If you want your account to remain open, simply log into: Phone: 0844 600 11 44 Fax: 0844 600 22 44 HSBC Group Team Please do not reply to this e-mail. Mail sent to this address cannot be answered. HSBC Email ID # 137423009"
+    },
+    {
+     "id": "difraud:sms:validation:1595",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Are u coming to the funeral home"
+    },
+    {
+     "id": "difraud:phishing:validation:1421",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Mailbox Quota size: 99.0% CLICK cleanup for continual usage of your mailbox.within the next 24 hours. ITS(Admin) Help-desk."
+    },
+    {
+     "id": "difraud:sms:validation:2157",
+     "label": 1,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Email AlertFrom: Jeri StewartSize: 2KBSubject: Low-cost prescripiton drvgsTo listen to email call 123"
+    },
+    {
+     "id": "difraud:phishing:validation:1335",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "guys, I see that Science has already gone online w/ the new issue, so we put up the RC post. By now, you've probably read that nasty McIntyre thing. Apparently, he violated the embargo on his website (I don't go there personally, but so I'm informed). Anyway, I wanted you guys to know that you're free to use RC in any way you think would be helpful. Gavin and I are going to be careful about what comments we screen through, and we'll be very careful to answer any questions that come up to any extent we can. On the other hand, you might want to visit the thread and post replies yourself. We can hold comments up in the queue and contact you about whether or not you think they should be screened through or not, and if so, any comments you'd like us to include. You're also welcome to do a followup guest post, etc. think of RC as a resource that is at your disposal to combat any disinformation put forward by the McIntyres of the world. Just let us know. We'll use our best discretion to make sure the skeptics dont'get to use the RC comments as a megaphone... mike -- Michael E. Mann Associate Professor Director, Earth System Science Center (ESSC) Department of Meteorology Phone: (814) 863-4075 503 Walker Building FAX: (814) 865-3663 The Pennsylvania State University email: mann@psu.edu University Park, PA 16802-5013"
+    },
+    {
+     "id": "difraud:phishing:validation:785",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Dear Bank of America Customer, As part of our security measures, we regularly screen activity in the Bank of America system. We recently contacted you after noticing an issue on your account. We requested information from you for the following reason: We recently received a report of unauthorized credit card use associated with this account. As a precaution, we have limited access to your Bank of America account in order to protect against future unauthorized transactions. Case ID Number: BOA-581-472-569 This is a reminder to restore your account as soon as possible. Please download the form attached to this email and open it in a web browser. Once opened, you will be provided with steps to restore your account access. We appreciate your understanding as we work to ensure account safety. In accordance with Bank of America's Customer Agreement, your account access will remain limited until the issue has been resolved. Unfortunately, if access to your account remains limited for an extended period of time, it may result in further limitations or eventual account closure. We encourage you to restore your Bank of America account as soon as possible to help avoid this. We thank you for your prompt attention to this matter. Please understand that this is a security measure intended to help protect you and your account. We apologize for any inconvenience. Sincerely, Bank of America Security Center"
+    },
+    {
+     "id": "difraud:phishing:validation:385",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Your New Daily Edition If you are unable to see the message below, click here to view it in a browser.         CLICK HERE FOR TODAY'S EDITION American Hustle, Gravity Nab 10 Oscar Noms Each 12 Years, with nine mentions of its own, also among nine movies to vie for best film Ride Along Likely to Out-Gun Weekend B.O. Rivals Buddy-cop pic expected to top fellow newcomers Jack Ryan, Nut Job, Devil's Due TCA: Showtime Topper Discusses Homeland Reset Nevins also addresses Vatican troubles, miniseries trend, strategic broadening of net A&E Developing Edgy High"
+    },
+    {
+     "id": "difraud:phishing:validation:740",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "AlaskaUSA Dear Valued Customer, Our new security system will help you to avoid frequently fraud transactions and to keep your investments in safety. Due to technical update we recommend you to reactivate your account. Click on the link below to login and begin using your updated Alaska USA account. Click Here To Access Your Account If you have questions about your online statement, please send us a Bank Mail or call us at: (907) 563-4567 In Anchorage (800) 525-9094 Outside Anchorage (800) 742-7084 TTY/ Hearing Impaired Hours of Operation: 6 AM to 10 PM Alaska Time We appreciate your business. It's truly our pleasure to serve you. Alaska USA Federal Credit Union Customer Care This email is for notification only. To contact us, please log into your account and send a Bank Mail."
+    },
+    {
+     "id": "difraud:phishing:validation:165",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "On 9/8/02 8:09 PM, \"Gary Lawrence Murphy\" wrote: > My car is only just over 1.5 meters across and maybe 3 meters long, so > that means roughly six pixels total surface area. You might find a > 16-wheeler this way, but how often do people misplace a 16-wheeler > such that it is _that_ important to get old images of the terrain? > Since they can't send up aircraft to update images in realtime every > time, how is this different from just releasing the map on DVDs? Why > wireless? It seems that several people are missing the point that this is NOT an image database. It is high-resolution topological data rendered in three dimensions. Images are overlayed on the topological data to help people navigate familiar terrain visually. In other words, it is not intended as a wannabe spy satellite. Rather it is a very accurate three dimensional model of the earth's surface. When a particular region in question is covered in a city, the buildings in the city are mapped as though they are part of the earth's surface. The part that makes the app killer is that you can map all sorts of data layers on top of their core topological data. Got it? -James Rogers jamesr@best.com"
+    },
+    {
+     "id": "difraud:phishing:validation:142",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Pulpex Bulletin for Friday, November 16, 2001 Market News: Bid Ask Last High Low Vol OI NBSK ------------------------------------------------------------ Nov01 380.00 400.00 399.75 399.75 399.75 25 82 Dec01 404.00 408.00 - - - - 118 Jan02 409.00 415.00 411.75 411.75 411.75 25 51 Mar02 421.00 430.00 - - - - 163 Jun02 435.00 455.00 - - - - 43 Sep02 455.00 476.00 - - - - 57 Dec02 465.00 476.00 - - - - 15 Mar03 475.00 550.00 - - - - - BEK ------------------------------------------------------------ Nov01 - - - - - - 26 Dec01 395.00 403.00 - - - - 40 Jan02 399.00 409.00 - - - - - Mar02 - - - - - - - Settlement Prices Futures Today Chg Prev NBSK ------------------------------ Nov01 399.75 -1.25 401.00 Dec01 406.00 +0.00 406.00 Jan02 411.75 +0.75 411.00 Mar02 425.50 +0.00 425.50 Jun02 439.50 +0.00 439.50 Sep02 455.00 +0.00 455.00 Dec02 470.50 +1.50 469.00 Mar03 484.50 +1.50 483.00 BEK -------------------------------- Nov01 394.00 +1.00 393.00 Dec01 399.00 +1.00 398.00 Jan02 404.00 -2.00 406.00 Mar02 409.00 -2.00 411.00 The above tables should ideally be viewed using Courier or other fixed fonts. During Pulpex opening hours (0830-1600 UK Time, 0930-1700 CET),prices are distributed on our web page:  If you would like someone else to receive this bulletin or to cancel your own please mail: info@pulpex.com or fax: +44 20 7065 8941"
+    },
+    {
+     "id": "difraud:sms:validation:1909",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Are you angry with me. What happen dear"
+    },
+    {
+     "id": "difraud:phishing:validation:1366",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "SUN TRUST BANK WARNING! At SunTrust, the protection of all your assets \u2013 including your identity \u2013 is our top priority. We have a number of safety measures in place to help protect you, including industry-standard technologies on our Web site and teams dedicated to fighting fraud and identity theft. You can depend on us to safeguard your personal and financial information. To insure the highest level of security when performing online banking transactions, SunTrust Bank recommends that you use a browser that supports 128-bit encryption. And SunTrust ELECTRONIC CERTIFICATE. Continue to Certificate Update Center>> 2008 SunTrust Banks, Inc. All rights reserved.3"
+    },
+    {
+     "id": "difraud:phishing:validation:1133",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Re: I have your sulfur, have a mtg at 1 and will drop off Thanks Matt Sent on the run > On Feb 10, 2014, at 12:41 PM, \"Matt Mosko\" wrote: > > > > Sent from my iPhone >"
+    },
+    {
+     "id": "difraud:sms:validation:1530",
+     "label": 1,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Ur TONEXS subscription has been renewed and you have been charged \ufffd4.50. You can choose 10 more polys this month. www.clubzed.co.uk *BILLING MSG*"
+    },
+    {
+     "id": "difraud:phishing:validation:612",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "eBay sent this message.Your registered name is included to show this message originated from eBay. Learn more. Response to Question about Item -- Respond Now eBay sent this message on behalf of an eBay member via My Messages. Responses sent using email will go to the eBay member directly and will include your email address. Click the Respond Now button below to send your response via My Messages (your email address will not be included). Response from yabe963 Item: Area-51M 7700 (6808709029) This message was sent after the listing closed. yabe963 is the winner. Why aren't you sending me the money for the item i sold you ??? I waited long enough for you. I will report you to eBay. I am not a fool!!! Respond to this question in My Messages. Item Details Item name: braces/suspenders black in color ~NEW~ NR Item number: 8222416824 End date: Sep-28-05 19:28:41 PDT View item description: Thank you for using eBay! Marketplace Safety Tip Always remember to complete your transaction on eBay - it's the safer way to buy. Please do not offer to buy or sell this item through this form without completing the transaction on eBay. If you receive a response inviting you to transact outside of eBay, you should decline -- such transactions may be unsafe and are against eBay policy. Is this email inappropriate? Does it violate eBay policy? Help protect the community by reporting it. Learn how you can protect yourself from spoof (fake) emails at: This eBay notice was sent to you on behalf of another eBay member through the eBay platform and in accordance with our Privacy Policy. If you would like to receive this email in text format, change your notification preferences. See our Privacy Policy and User Agreement if you have questions about eBay's communication policies.Privacy Policy: Agreement:  Copyright \ufffd 2005 eBay, Inc. All Rights Reserved.Designated trademarks and brands are the property of their respective owners.eBay and the eBay logo are registered trademarks or trademarks of eBay, Inc.eBay is located at 2145 Hamilton Avenue, San Jose, CA 95125."
+    },
+    {
+     "id": "difraud:phishing:validation:1096",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "------------------------------------------------------------------------------------------------------ W E E K E N D S Y S T E M S A V A I L A B I L I T Y F O R May 25, 2001 5:00pm through May 29, 2001 12:00am ------------------------------------------------------------------------------------------------------ ECS to ECN Network Interconnection, June 9th 2001 This is a notification that the Enron Corp. I/T Networks team will be connecting the new building network infrastructure located in Enron Center South (ECS) to the existing Enron Center North (ECN) backbone network. While this activity is not expected to produce a disruption to network services, this notice is designed to alert the organization to our activities. No network hardware or systems are anticipated to be shutdown. The actual physical interconnection of the networks will be performed in the EB 34th floor Data Center. Interconnection activities are scheduled to occur the evening of June 9th 2001 starting from 7:00 p.m.(CT) and completing around 11:00 p.m. (CT). Application testing activities will begin at 11:00 p.m. (CT) once all network testing has completed. If you have any further questions, please contact Pete Castrejana at 713-410-0642 for more information. SCHEDULED SYSTEM OUTAGES: ARDMORE DATA CENTER - FACILITY OPERATIONS: No Scheduled Outages. AZURIX: No Scheduled Outages. EB34 DATA CENTER - FACILITY OPERATIONS: No Scheduled Outages. EDI SERVER: No Scheduled Outages. ENRON CENTER SOUTH DATA CENTER - FACILITY OPERATIONS: No Scheduled Outages ENRON NORTH AMERICAN LANS: Impact: EB28 Time: Sat 5/26/2001 at 10:00:00 AM CT thru Sat 5/26/2001 at 11:15:00 AM CT Sat 5/26/2001 at 8:00:00 AM PT thru Sat 5/26/2001 at 9:15:00 AM PT Sat 5/26/2001 at 4:00:00 PM London thru Sat 5/26/2001 at 5:15:00 PM London Outage: EB28 Intermitted Network Outage Environments Impacted: EB28 Purpose: New construction in the tele-communication closet Backout: Contact(s): Mark Trevino 713-345-9954 FIELD SERVICES: No Scheduled Outages. INTERNET: No Scheduled Outages. MESSAGING: Impact: CORP Time: Sat 5/26/2001 at 6:30:00 PM CT thru Sat 5/26/2001 at 11:00:00 PM CT Sat 5/26/2001 at 4:30:00 PM PT thru Sat 5/26/2001 at 9:00:00 PM PT Sun 5/27/2001 at 12:30:00 AM London thru Sun 5/27/2001 at 5:00:00 AM London Outage: Norton Anti-virus Installation-Phase 2 Environments Impacted: Corp Exchange users Purpose: To protect the Exchange users and environment from email-based viruses. Backout: Un-install Norton Anti-virus. Contact(s): Tim Hudson 713.853.9289 MARKET DATA: No Scheduled Outages. NT: No Scheduled Outages. OS/2: No Scheduled Outages. OTHER SYSTEMS: Impact: Corp, OTS, ETS DATE: MAY 29, 2001/2/2001 at 5:30:00 PM Outage: Migrate DSS Server to GTHOU-APPSQ03P Environments Impacted: DSS users will not be able to access the old server (ENEDS01_ADAPT)after this date Purpose: The existing server is outdated, migrating to SQL 2000 provides increased functionality and conforms to database platform requirements. Backout: Contact(s): Mary Vollmer 713-853-3381 Joe Hellsten 713-853-7346 713-545-4164 Impact: Portland EBS Time: Fri 5/25/2001 at 8:00:00 PM CT thru Fri 5/25/2001 at 8:30:00 PM CT Fri 5/25/2001 at 6:00:00 PM PT thru Fri 5/25/2001 at 6:30:00 PM PT Sat 5/26/2001 at 2:00:00 AM London thru Sat 5/26/2001 at 2:30:00 AM London Outage: Decommission Transport Logic FW (Portland EBS) Environments Impacted: Portland EBA Purpose: No longer used - Backout: Power equipment back on Contact(s): Jon Werner 713-853-6742 SITARA: No Scheduled Outages. SUN/OSS SYSTEM: No Scheduled Outages. TELEPHONY: No Scheduled Outages TERMINAL SERVER: No Scheduled Outages. UNIFY: No Scheduled Outages. ----------------------------------------------------------------------------------------------------------------------------- FOR ASSISTANCE (713) 853-1411 Enron Resolution Center Specific Help: Information Risk Management (713) 853-5536 SAP/ISC (713) 345-4727 Unify On-Call (713) 284-3757 [Pager] Sitara On-Call (713) 288-0101 [Pager] RUS/GOPS/GeoTools/APRS (713) 639-9726 [Pager] OSS/UA4/TARP (713) 285-3165 [Pager] CPR (713) 284-4175 [Pager] EDI Support (713) 327-3893 [Pager] EES Help Desk (713)853-9797 OR (888)853-9797"
+    },
+    {
+     "id": "difraud:phishing:validation:193",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "***Urgent Fraud Prevention Group Notice*** You have received this email because we have strong reason to believe that your Amazon account had been recently compromised. In order to prevent any fraudulent activity from occurring we are required to open an investigation into this matter. To speed up this process, you are required to verify your Amazon account by following the link below.  complete the verification process you must fill in all the required fields) Please Note: If your account informations are not updated within the next 72 hours, then we will assume this account is fraudulent and will be suspended. We apologize for this inconvenience, but the purpose of this verification is to ensure that your Amazon account has not been fraudulently used and to combat fraud. We appreciate your support and understanding, as we work together to keep Amazon a safe place to trade. Thank you for your attention on this serious matter. We apologize for any delay in resolving this situation. Regards, Amazon.comInvestigations Team Please do not reply to this e-mail as this is only a notification. Mail sent to this address cannot be answered. Amazon.com treats your personal information with the utmost care, and our Privacy Policy is designed to protect you and your information.Copyright \u00a9 2005 Amazon.com All Rights Reserved."
+    },
+    {
+     "id": "difraud:phishing:validation:304",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Outgoing call to Kate Houghton (Other) Duration: 31 Seconds +1 (202) 479-5102 Deputy Director, Chair's Office Work: +1 (202) 479-5102 Email: HoughtonK@dnc.org IM: houghtonk@dnc.org Microsoft Lync"
+    }
+   ],
+   "test: difraud_test": [
+    {
+     "id": "difraud:phishing:test:542",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "-----Original Message----- From: jfogg@reliantenergy.com Sent: Wednesday, October 10, 2001 8:14 AM Subject: REGT Capacity Report October 10 For gas flow for Thursday October 11, REGT has the following IT capacity: CGT 0 Other Hub Delivery Points including TGT 30 Tetco Bald Knob 60 no cuts yesterday on REGT Texas Gas Helena 50 MRT Glendale 20 Other Line AC points 20 Williams Jane 20 Carthage Delivery 15 SBS injection space 0 SBS withdrawal space 75 available for withdrawal with Oct or longer payback Backhaul to west 50 Amber Station is flowing 353 Mdth east and Line 2 South is at 122 Mdth for today. REGT has 0 Mdth of West of Amber receipt capacity available on an interruptible basis due to continued compressor maintenance and the full status of REGT's Oklahoma storage facilities along the AD line. This should continue through October at this time. Power plants burned at 120 Mdth/d yesterday and are nominated at similar levels for today. Arkla has been taking about 200 Mdth/d Gas Prices East $1.925 West $1.820 REGT Fuel - currently 1.61% plus $0.0004/dth EPC - based on above = $0.0314/dth. REGT fuel will drop to 1.31 % on November 1. I am in the office today. You can call me at 713-207-5183 or AOL IM me at JAFOGG for any rate quotes or questions. Thanks"
+    },
+    {
+     "id": "difraud:phishing:test:857",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Philip Reynolds wrote: > Inn Share's [shareinnn@yahoo.com] 22 lines of wisdom included: > > > > Hi,all: > > > > Does anyone know how to list the biggest file in my > > root directory?or the second biggest ..etc... > > > > Because I want to find out what is the reason cause my > > root all most full. > > $ find /dir -name \\* | xargs du -s | sort -n > > Smallest files are listed first with the largest at the end. So if > you want to get the 5 largest files, pipe through tail. Adding -r to the sort options, and piping through head instead, might be a better idea. tail needs to read teh whole buffer, head only reads the first n lines. Cheers, Dave. -- David Neary, Marseille, France E-Mail: bolsh@gimp.org -- Irish Linux Users' Group: ilug@linux.ie  for (un)subscription information. List maintainer: listmaster@linux.ie"
+    },
+    {
+     "id": "difraud:phishing:test:1214",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Best Thanksgiving Brussels Sprouts This email contains images. Click here to view on the web. SUBSCRIBE TO OUR AWARD WINNING NEWSLETTERS THE DISH, THE WINE LIST AND THE DAILY FOOD & WINE THE DISH 11.25.13 Best Thanksgiving Brussels Sprouts Why are these ridiculously easy brussels sprouts (below) so good? First they're coarsely shredded, which gives them an appealing texture. Then the sprouts are roasted in a hot oven until they're lightly charred, which enhances their nutty sweetness. They're finished with a sprinkling of Parmesan cheese, which melts into the leaves. Here, more fantastic recipes for Thanksgiving brussels sprouts. Pin It! Thanksgiving Vegetable Dishes  Global Thanksgiving Side Dishes"
+    },
+    {
+     "id": "difraud:sms:test:1744",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Dude ive been seeing a lotta corvettes lately"
+    },
+    {
+     "id": "difraud:sms:test:1657",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "meet you in corporation st outside gap \ufffd\ufffd_ you can see how my mind is working!"
+    },
+    {
+     "id": "difraud:sms:test:1736",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "I sent you <#> bucks"
+    },
+    {
+     "id": "difraud:phishing:test:1210",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "so can you give me a number where I can reach you - after your meeting . I am in and out trying to do various things , but wish to discuss \"next steps\" . Did you get my email last evening? Keith -- Professor Keith Briffa, Climatic Research Unit University of East Anglia Norwich, NR4 7TJ, U.K. Phone: +44-1603-593909 Fax: +44-1603-507784 [1] References 1."
+    },
+    {
+     "id": "difraud:phishing:test:574",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Dear Air Academy F.C.U member, As part of our security measures, we regularly screen activity in Federal Credit Union network.We recently noticed the following issue on your account: A recent review of your transaction history determined that we require an update of your account in order to provide you with secure services. Case ID Number: PP-065-617-349 For your protection, we have limited your access, until additional security measures can be completed. We apologize for any inconvenience this may cause. Please restore your access as soon as possible. You must click the link below and fill in the form on the following page to complete the verification process. We thank you for your prompt attention to this matter. Please understand that this is a security measure intended to help protect you and your account. We apologize for any inconvenience. Sincerely, Air Academy Federal Credit Unions Colorado"
+    },
+    {
+     "id": "difraud:phishing:test:402",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Ref #6465-0012TM To: jose@monkey.org Your mailbox(jose@monkey.org) Quota is almost full. 1969MB 2000MB Current size Maximum siz The incoming messages addressed to jose@monkey.org will be stopped. To continue using jose@monkey.org, you need to immediately upgrade your mailbox quota. This service is free of charge. Upgrade mailbox quota here. e-Mail Client\u00ae Administrator 2017\u00a9"
+    },
+    {
+     "id": "difraud:sms:test:1652",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "\ufffd\ufffd go home liao? Ask dad to pick me up at 6..."
+    },
+    {
+     "id": "difraud:phishing:test:363",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Hi Tim, Ricardo and friends - your suggestion to leave the figure unchanged makes sense to me. Of course, we need to discuss the Law Dome ambiguity clearly and BRIEFLY in the text, and also in the response to \"expert\" review comments (sometimes, it is hard to use that term \"expert\"...). Ricardo, Tim and Keith - can you take care of this please. Nice resolution, thanks. best, Peck >Hi all, > >(1) Jones/Mann showed (and Mann/Jones used in >their reconstruction) an isotope record from Law >Dome that is probably O18 (they say \"oxygen >isotopes\"). This has a \"cold\" present-day and >\"warm\" MWP (indeed relatively \"warm\" throughout >the 1000-1750 period). The review comments from >sceptics wanted us to show this for obvious >reasons. But its interpretation is ambiguous >and I think (though I'm not certain) that it has >been used to indicate atmospheric circulation >changes rather than temperature changes by some >authors (Souney et al., JGR, 2002). > >(2) Goosse et al. showed Deuterium excess as an >indicator of Southern Ocean SST (rather than >local temperature). Goosse et al. also showed a >composite of 4 Antarctic ice core records (3 >deuterium, 1 O18). Neither of these comes up to >the 20th century making plotting on the same >scale as observed temperature rather tricky! > >(3) Dahl-Jensen showed the temperatures obtained >by inverting the borehole temperature profiles. >This has a colder MWP relative to the recent >period, which shows strong recent warming. > >I have data from (1) and now from (3) too, but >not from (2) though I could ask Hugues Goosse >for (2). Anyway, (1) and (2) aren't calibrated >reconstructions like the others in the Southern >Hemisphere figure, so plotting them would alter >the nature of the figure. > >But if we show only (3) then we will be accused >of (cherry-)picking that (and not showing (1) as >used by Mann/Jones) because it showed what we >wanted/expected. > >Can I, therefore, leave the SH figure unchanged >and can we just discuss the Law Dome ambiguities >in the text? > >Cheers > >Tim > >At 02:41 18/07/2006, Jonathan Overpeck wrote: >>Hi Tim, Ricardo and Keith - Valerie just >>reminded me that she sent this to us all (minus >>Tim) back in June. There is plenty below for >>discussion in the text, and the Law Dome >>borehole data can be obtained at the site below >>( This is >>the record that should be added to the SH >>figure. >> >>Thanks, Peck >> >>>X-Sieve: CMU Sieve 2.2 >>>Date: Wed, 28 Jun 2006 12:44:50 +0200 >>>From: Val\u00e9rie Masson-Delmotte >>>Reply-To: Valerie.Masson@cea.fr >>>Organization: LSCE >>>To: Jonathan Overpeck , >>> Ricardo Villalba , >>> Keith Briffa >>>Subject: (pas de sujet) >>> >>>Dear Ricardo and Peck, >>> >>>Here are the references for the Law Dome temperature discussion : >>> >>>* stack of Antarctic ice cores and Law Dome >>>deuterium excess profile (showing large >>>changes in moisture source) >>> >>>Title: *A late medieval warm period in the >>>Southern Ocean as a delayed response to >>>external forcing?* >>>Author(s): *Goosse H* >>> , >>>*Masson-Delmotte V* >>> , >>>Renssen H >>> , >>>Delmotte M >>> , >>>Fichefet T >>> , >>>Morgan V >>> , >>>van Ommen T >>> , >>>Khim BK >>> , >>>Stenni B >>> >>>Source: GEOPHYSICAL RESEARCH LETTERS 31 (6): Art. No. L06203 MAR 17 2004 >>>Document Type: Article >>>Language: English >>>Abstract: On the basis of long simulations >>>performed with a three-dimensional climate >>>model, we propose an interhemispheric climate >>>lag mechanism, involving the long-term memory >>>of deepwater masses. Warm anomalies, formed in >>>the North Atlantic when warm conditions >>>prevail at surface, are transported by the >>>deep ocean circulation towards the Southern >>>Ocean. There, the heat is released because of >>>large scale upwelling, maintaining warm >>>conditions and inducing a lagged response of >>>about 150 years compared to the Northern >>>Hemisphere. Model results and observations >>>covering the first half of the second >>>millenium suggest a delay between the >>>temperature evolution in the Northern >>>Hemisphere and in the Southern Ocean. The >>>mechanism described here provides a reasonable >>>hypothesis to explain such an interhemipsheric >>>lag. >>>KeyWords Plus: CLIMATE-CHANGE; ICE CORE; LAW >>>DOME; TEMPERATURES; ANTARCTICA; PALEOCLIMATE; >>>CIRCULATION; MILLENNIUM; RECORDS; SIGNAL >>> >>>* borehole temperature profile from Law Dome : >>>Title: *Monte Carlo inverse modelling of the >>>Law Dome (Antarctica) temperature profile* >>>Author(s): *DahlJensen D* >>> , >>>Morgan VI >>> , >>>Elcheikh A >>> >>>Source: ANNALS OF GLACIOLOGY, VOL 29, 1999 >>>ANNALS OF GLACIOLOGY 29: 145-150 1999 >>>Document Type: Article >>>Language: English >>> >>>Abstract: The temperature profile in the 1200 >>>m deep Dome Summit South (DSS) borehole near >>>the summit of Law Dome, Antarctica, was >>>measured in 1996, 3 years after the >>>termination of the deep drilling. >>> >>>The temperature profile contains information >>>on past surface temperature over the last 4 >>>ka. This temperature history is determined by >>>the use of a Monte Carlo inverse method in >>>which no constraints are placed on the unknown >>>temperature history and no solution is assumed >>>to be unique. The temperature history is >>>obtained from a selection of equally >>>well-fitting solutions by a statistical >>>treatment. >>> >>>The results show that solutions covering the >>>last 4 ka have a well-developed central value, >>>a most likely temperature history. The >>>temperature record has two well-developed >>>minima at: AD 1250 and 1850. From 1850 to the >>>present, temperatures have gradually increased >>>by 0.7 K. The reconstructed temperatures are >>>compared with the stable oxygen isotope >>>(delta(18)O) from the DSS ice core. >>> >>>=> The inversed temperature data are available on the GFY web site at : >>> go to \"Dye >>>3, GRIP, Law Dome temperature reconstructed >>>from borehole measurements\" >>> >>>* Regarding the calibration issue there are several publications : >>>- seasonal calibration between 18O and T : >>> >>>[van Ommen and Morgan, 1997a] >>> >>> >>>Tas D. van Ommen and Vin Morgan. Calibrating >>>the ice core paleothermometer using >>>seasonality. J. Geophys. Res., >>>102(D8):9351-9357, 1997, [AAD Cat. Ref. 7488]. >>> >>>[van Ommen and Morgan, 1997b] >>> >>> >>>Tas D. van Ommen and Vin Morgan. Correction to >>>\"Calibrating the ice core paleothermometer >>>using seasonality\". J. Geophys. Res., >>>102(D25):30,165, 1997, [AAD Cat. Ref. 8236]. >>> >>>- decadal calibration from a high resolution >>>ice core (using deuterium excess) >>> >>>*Recent southern Indian Ocean climate >>>variability inferred from a Law Dome ice core: >>>new insights for the interpretation of coastal >>>Antarctic isotopic records* >>>V. Masson-Delmotte ^A1 , M. Delmotte ^A1 A4 , >>>V. Morgan ^A2 , D. Etheridge ^A3 , T. van >>>Ommen ^A2 , S. Tartarin ^A1 , G. Hoffmann >>> >>>Stable isotopes in water have been measured >>>along a very high accumulation ice core from >>>Law Dome on the east Antarctic coast. These >>>enable a detailed comparison of the isotopic >>>records over sixty years (1934-1992) with >>>local (Antarctic station data) and remote >>>meteorological observations (atmospheric >>>reanalyses and sea-surface temperature >>>estimates) on a seasonal to inter-annual time >>>scale. Using both observations and isotopic >>>atmospheric general circulation model (GCM) >>>results, we quantify the relationships between >>>stable isotopes (d ^18 O, dD and deuterium >>>excess; /d/ = dD -8 \u00d7 d ^18 O) with site and >>>source temperature at seasonal and decadal >>>time scales, showing the large imprint of >>>source conditions on Law Dome isotopes. These >>>calibrations provide new insights for the >>>quantitative interpretation of temporal >>>isotopic fluctuations from coastal Antarctic >>>ice cores. An abrupt change in the local >>>meridional atmospheric circulation is clearly >>>identified from Law Dome deuterium excess >>>during the 1970s and analysed using GCM >>>simulations. >>> >>> >>> >>>Val\u00e9rie. >> >> >>-- >>Jonathan T. Overpeck >>Director, Institute for the Study of Planet Earth >>Professor, Department of Geosciences >>Professor, Department of Atmospheric Sciences >> >>Mail and Fedex Address: >> >>Institute for the Study of Planet Earth >>715 N. Park Ave. 2nd Floor >>University of Arizona >>Tucson, AZ 85721 >>direct tel: +1 520 622-9065 >>fax: +1 520 792-8795 >> >> > >Dr Timothy J Osborn, Academic Fellow >Climatic Research Unit >School of Environmental Sciences, University of East Anglia >Norwich NR4 7TJ, UK > >e-mail: t.osborn@uea.ac.uk >phone: +44 1603 592089 >fax: +44 1603 507784 >web: ~timo/ >sunclock: ~timo/sunclock.htm > >**Norwich -- City for Science: >**Hosting the BA Festival 2-9 September 2006 -- Jonathan T. Overpeck Director, Institute for the Study of Planet Earth Professor, Department of Geosciences Professor, Department of Atmospheric Sciences Mail and Fedex Address: Institute for the Study of Planet Earth 715 N. Park Ave. 2nd Floor University of Arizona Tucson, AZ 85721 direct tel: +1 520 622-9065 fax: +1 520 792-8795"
+    },
+    {
+     "id": "difraud:phishing:test:546",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Watch here From: Sarge, Matthew Sent: Friday, May 06, 2016 5:50 PM To: Comm_D Subject: RE: Video Request: Trump Rally in Omaha NE at 5pm Trump Rally in Omaha NE at 5pm Trade deficit - Practically no tax on imports - But can't get our products into China and Japan - Kobe beef. It's old. Who the hell want it? - On a federal level, it's ridiculous. We're being outdealt on trade deals When my opponents say something bad about me, it's okay to hit them - I won't call Jeb Bush low energy. I won't - Lindsey Graham is so nasty. That's why we can't beat ISIS-need new thinking - Bragging about how Rick Perry called him a cancer, but now endorses him So many negative ads run against me - Doral, Adam Scott, etc - Didn't think I could win Florida Bernie Sanders is stealing my language on Rigged System - There system has super delegates, so it's more obvious Not using teleprompters - Because I'm smart - Allows me to tailor my speeches Take a look at Hillary - Look at where she's getting her money - Bad judgment. Dishonest Comments on Gov. Ricketts - I don't think his brother likes me as much Talking about a crazy pundit - Blond woman, but I'm not allowed to say that or they'll me sexist - Only care about the women now. To hell with the men. I've had massive numbers with the men I like ethanol. Who the hell else likes ethanol besides Trump? Bad jobs numbers. You had a terrible killing in Omaha by an illegal immigrant Talking about protesters HRC wants to give Obamacare to illegal immigrants - Our country will be destroyed Tells Nebraskans to go vote so they can break vote records From: Sarge, Matthew Sent: Friday, May 06, 2016 5:03 PM To: Comm_D Subject: Video Request: Trump Rally in Omaha NE at 5pm ABC Go"
+    },
+    {
+     "id": "difraud:phishing:test:1158",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "We can't let it stay unanswered that we're laundering money. It's just not true. So while I hate to have to engage, we can't let it stand. [SigDems] Luis Miranda, Communications Director Democratic National Committee 202-863-8148 - MirandaL@dnc.org - @MiraLuisDC From: Banfill, Ryan Sent: Monday, May 02, 2016 4:13 PM To: Miranda, Luis Subject: Re: Money Laundering DRAFT Response Luis, I know you are doing what you have to do but I feel compelled to ask: Aren't we giving the Sanders team what it wants -- a fight in the media with the party bosses over big money fundraising? Just my 2 cents for your eyes only. Ry Sent from my iPhone On May 2, 2016, at 4:07 PM, Miranda, Luis > wrote: Perfect. Here it is revised with Graham and Brad's feedback. Any further edits before I use the quote? \"The suggestion there's anything unusual about our joint victory funds has no basis in the law or reality, as recognized by numerous independent experts that have looked at this. The fact is both campaigns signed on to similar agreements. While only one campaign is currently using their joint victory fund we encourage both of our campaigns to identify opportunities to support the national and state Democratic parties now so that we can continue to build the infrastructure to help elect Democrats up and down the ballot in November.\" - DNC Communications Director On Background: * The money raised by the joint victory funds, even when the money goes to the DNC, still helps state parties. The funds help strengthen, for example, our national voter file and communications, research and digital support for state parties and down ballot candidates. That includes training across a variety of areas, for example, and access to media monitoring and rapid response support. This is helping the Party right NOW build the infrastructure we need for the general election. * Politico got it wrong. Their claim that state parties only get to keep 1 percent of all the money being raised is incorrect and comparing apples and oranges. They reference the total amount of money that has been raised, but of that, many millions haven't yet been moved from HVF to state parties, but it also hasn't gone to the DNC or anywhere else. Because this is money for the general election, and coordinated campaigns are just now starting to be built at state parties, it is perfectly understandable that not all of the HVF money owed to state parties would have been distributed yet. * We had JFA' s with the Obama campaigns in 2008 and 2012, and the Kerry campaign in 2004. And while the funds are going to the DNC right now to build tools and capacity for the general election, there will be a point when the funds stay in the states to fund coordinated campaigns that are now beginning to get organized. * That's why experts have agreed there's nothing unusual about the victory funds. Rick Hasen, an influential academic on campaign finance, posted an analysis on the Election Law Blog that addressed this issue. Hasen states in the article that \"it is hard to see what provision of the law\" is at issue. As the blog points out, \"legally\" the criticism of the fund \"seems weak.\"  * We welcome any effort by our candidates to help raise money for the DNC and state parties. * Similar agreements were set up with both the Clinton campaign and the Sanders campaign early in the cycle, precisely because of the urgency to build a strong national infrastructure now that will help elect Democrats up and down the ballot in November. The Sanders campaign has not used theirs. * These arrangements are not new or unusual. Similar joint fundraising committees were established with our Democratic candidate in both 2008 and 2012. And again, both campaigns have signed on and have the option of using joint victory funds. * And let's be clear, neither the DNC nor state parties are subsidizing fundraising through these committees for either campaign. For whatever each campaign raises under the agreement that then goes to their campaign, that campaign pays a directly proportional amount for the cost of that fundraising. Luis Miranda, Communications Director Democratic National Committee 202-863-8148 - MirandaL@dnc.org - @MiraLuisDC From: Wilson, Graham M. (Perkins Coie) Sent: Monday, May 02, 2016 3:40 PM To: Miranda, Luis; Debbie Wasserman Schultz; Brad Marshall; Lindsey Reynolds; Dacey, Amy; Tracie Pough Cc: Kate Houghton; Paustenbach, Mark; Banfill, Ryan Subject: RE: Money Laundering DRAFT Response Just a few thoughts here: - I think that is really worthwhile to continue to push back on the Politico story's numbers being wrong. In the sub-headline that say that state parties only get to keep 1 percent of all the money being raised, but that is really incorrect and comparing apples and oranges. They reference the total amount of money that has been raised, but of that, many millions haven't yet been moved from HVF to state parties, but it also hasn't gone to the DNC or anywhere else. Because this is money for the general election, and coordinated campaigns are just now starting to be built at state parties, it is perfectly understandable that not all of the HVF money owed to state parties would have been distributed yet. - I would lean so heavily on Hasen specifically in our on the record quote, as he could always come out and say something different. I think it is worth keeping that in the background materials, but given that others, when asked, also said there wasn't really anything to this, maybe we just keep the on the record quote more general? Something like The suggestion there's anything unusual about our joint victory funds has no basis in the law or reality, as recognized by numerous independent experts that have looked at this. Graham M. Wilson | Perkins Coie LLP Direct. +1.202.434.1638 From: Miranda, Luis Sent: Monday, May 02, 2016 3:12 PM To: Debbie Wasserman Schultz; Brad Marshall; Lindsey Reynolds; Dacey, Amy; Tracie Pough Cc: Kate Houghton; Paustenbach, Mark; Banfill, Ryan; Wilson, Graham M. (Perkins Coie) Subject: Money Laundering DRAFT Response Here's a draft quote and background points to use in pushing back on the Sanders claim that we're using the HVF for \"money laundering.\" Thoughts? Quote: \"The suggestion there's anything unusual about our joint victory funds has no basis in the law or reality. Independent experts like the Election Law Blog have noted that from a legal perspective, the criticisms are 'weak,' and both campaigns signed on to similar agreements. While only one campaign is currently using their joint victory fund, we encourage both of our campaigns to identify opportunities to support the national and state Democratic parties now so that we can continue to build the infrastructure to help elect Democrats up and down the ballot in November.\" - DNC Communications Director On Background: * The money raised by the joint victory funds, even when the money goes to the DNC, still helps state parties. The funds help strengthen, for example, our national voter file and communications, research and digital support for state parties and down ballot candidates. That includes training across a variety of areas, for example, and access to media monitoring and rapid response support. This is helping the Party right NOW build the infrastructure we need for the general election. * Rick Hasen, an influential academic on campaign finance, posted an analysis on the Election Law Blog that addressed this issue. Hasen states in the article that \"it is hard to see what provision of the law\" is at issue. As the blog points out, \"legally\" the criticism of the fund \"seems weak.\"  * We welcome any effort by our candidates to help raise money for the DNC and state parties. * Similar agreements were set up with both the Clinton campaign and the Sanders campaign early in the cycle, precisely because of the urgency to build a strong national infrastructure now that will help elect Democrats up and down the ballot in November. The Sanders campaign has not used theirs. * These arrangements are not new or unusual. Similar joint fundraising committees were established with our Democratic candidate in both 2008 and 2012. And again, both campaigns have signed on and have the option of using joint victory funds. * And let's be clear, neither the DNC nor state parties are subsidizing fundraising through these committees for either campaign. For whatever each campaign raises under the agreement that then goes to their campaign, that campaign pays a directly proportional amount for the cost of that fundraising. Luis Miranda, Communications Director Democratic National Committee 202-863-8148 - MirandaL@dnc.org - @MiraLuisDC ________________________________ NOTICE: This communication may contain privileged or other confidential information. If you have received it in error, please advise the sender by reply email and immediately delete the message and any attachments without copying or disclosing the contents. Thank you."
+    },
+    {
+     "id": "difraud:sms:test:2111",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "They said if its gonna snow, it will start around 8 or 9 pm tonite! They are predicting an inch of accumulation."
+    },
+    {
+     "id": "difraud:phishing:test:1354",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Your Webmail Quota Has Exceeded The Set Quota/Limit Which Is 20GB. You Are Currently Running On 23GB Due To Hidden Files And Folder On Your Mailbox. Please Click the Link Below To Validate Your Mailbox And Increase Your Quota. Click Here Failure To Click This Link And Validate Your Quota May Result In Loss Of Important Information In Your Mailbox/Or Cause Limited Access To It. Thanks HELP DESK The information transmitted is intended only for the person or entity to which it is addressed and may contain confidential and/or privileged material. Any review, transmission, re-transmission, dissemination or other use of, or taking of any action in reliance upon this information by persons or entities other than the intended recipient is prohibited. If you received this in error, please contact the sender and delete the material from any computer."
+    },
+    {
+     "id": "difraud:phishing:test:759",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Internal Revenue Service United States Department of the Treasury After the last annual calculations of your fiscal activity we have determined that you are eligible to receive a tax refund of $270,25Please submit the tax refund request and allow us 2-6 business days in order to process it. To access the form for your tax refund, please click here Regards, Internal Revenue Service \u00a9 Copyright 2008, Internal Revenue Service U.S.A. All rights reserved."
+    },
+    {
+     "id": "difraud:phishing:test:77",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Mike and all Hi , just back from a trip and only now catching up with important emails. Given the restricted time and space available to furnish a response to SB comments , I offer the following mix of comment and specific wording changes: I agree that the S+B response is designed to deflect criticism by confusing the issues rather than answering our points. In fact they fail to address any of the 3 specific issues we raised Namely , 1. the need for critical evaluation of proxy inputs , 2. the need for a consistent assimilation of widespread (dated and well resolved ) records, 3. the essential requirement for objective/quantitative calibration (scaling) of the input records to allow for assessment of the uncertainties when making comparisons of different reconstructions and when comparing early with recent temperatures. Their own , ill-conceived and largely subjective approach did not take account of the uncertainties and problems in the use of palaeodata that they chose to highlight in their opening remarks. I would be in favour of stating something to this effect at the outset of our response. Also , as regards the tree-ring bit , I fully concur with the sense of your text as regards Section 1, but suggest the following wording (to replace \",rarely for annual ring widths, and almost entirely at higher latitudes.\") \"but in certain high-latitude regions only. Where this is the case , these relatively recent (ie post 1950) data are not used in calibrating temperature reconstructions. In many other (even high-latitude) areas density or ring-width records display no bias.\" In the spirit of healthy debate - I agree with Tim's remarks , warning against presenting a too sanguine impression that the borehole debate is closed ( though I do think it is closing!). I also believe , as you already know, that the use of a recent padding algorithm to extend smoothed data to the present time, is inappropriate if it assumes the continuation of a recent trend. This is likely to confuse , rather than inform, the wider public about the current climate state . Finally , I repeat my earlier remarks (made before EOS piece published) that we are missing an opportunity to say that a warm Medieval period per se is not a refutation of anthropogenic warming , {as its absence is no proof}, if we do not understand the role of specific forcings (natural and anthropogenic) that influenced medieval and current climates. Cheers Keith At 12:48 PM 10/9/03 -0600, Kevin Trenberth wrote: Hi all Here are my suggested changes: toned down in several places. Tracking turned on Kevin Michael E. Mann wrote: Dear co-authors, Attached is a draft response, incorporating suggestions Kevin, Tom W, and Michael. I've aimed to be as brief as possible, but hard to go much lower than 750 words and still address all the key issues. 750 words, by the way, is our allotted limit. Looking forward to any comments. Feel free to send an edited version if you prefer, and I'll try to assimilate all of the suggested edits and suggestions into a single revised draft. If you can get comments to me within the next couple days, that would be very helpful as we're working on a late October deadline for the final version. Thanks for your continued help, mike ______________________________________________________________ Professor Michael E. Mann Department of Environmental Sciences, Clark Hall University of Virginia Charlottesville, VA 22903 _______________________________________________________________________ e-mail: [1]mann@virginia.edu Phone: (434) 924-7770 FAX: (434) 982-2137 [2] -- **************** Kevin E. Trenberth e-mail: [3]trenbert@ucar.edu Climate Analysis Section, NCAR [4]www.cgd.ucar.edu/cas/ P. O. Box 3000, (303) 497 1318 Boulder, CO 80307 (303) 497 1333 (fax) Street address: 1850 Table Mesa Drive, Boulder, CO 80303 -- Professor Keith Briffa, Climatic Research Unit University of East Anglia Norwich, NR4 7TJ, U.K. Phone: +44-1603-593909 Fax: +44-1603-507784 [5] References 1. mailto:mann@virginia.edu%A0 2.  3. mailto:trenbert@ucar.edu 4.  5.  6."
+    },
+    {
+     "id": "difraud:sms:test:1728",
+     "label": 1,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Hey Boys. Want hot XXX pics sent direct 2 ur phone? Txt PORN to 69855, 24Hrs free and then just 50p per day. To stop text STOPBCM SF WC1N3XX"
+    },
+    {
+     "id": "difraud:sms:test:2182",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Dad went out oredi..."
+    },
+    {
+     "id": "difraud:phishing:test:840",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "To all you mothers out there - a VERY HAPPY MOTHER'S DAY! Thank you for all you've done and are doing! Moreover, I want to take this mother's day to make a solemn pledge to help and protect all mothers. I suggest all of us do the same. Today, on Mother's Day, a horrible article appeared in the Milwaukee Journal-Sentinel. It is not aimed at helping mothers; it is aimed at ensnaring more mothers into the mental health system. You want to know why I care? Because my own mother is a psych victim. She raised 3 childen alone and did a fine job. My most vivid memories of youth are of my mother working away at the sewing machine, softly singing a hymm, happily working to provide food and shelter for her family, and her invalid sister who lived with us. Then, with no previous history, she experienced a psychotic break due to several weeks of lost sleep. She fell into the hands of psychiatry and was never the same. Psych drugs caused her to have constant involuntary hand movements, akathesia it's called, and she could no longer sew. Incarceration and forced drugs stopped her singing as well. Is that what you want for America's mothers? Your assignment: 1. Read or skim over this: TEXT AT THE BOTTOM 2. Write a strong letter to the editor and send it by clicking on #submit The article is full of false information. I suggest you pick one thing about it you don't agree with and really hammer home a message about why psychiatry is not going to \"honor\" mothers or anyone else. 3. Report compliance by email. Oh, and all you mothers can take today off. Write it tomorrow or Tuesday. Much love, Doyle _____________________ ARTICLE TEXT: Honor your mother: Act against depression By BARBARA LAWTON Posted: May 13, 2006 A mother grows accustomed to being caught in cross currents. How many of us shouldered guilt first for pushing a child to take piano lessons and guilt again for allowing her to quit? Advertisement When we give life, we take on what seem at times to be impossible tasks. In fact, mothers used to be blamed for actually being the cause of no end of mental illnesses in their children - autism and schizophrenia and dozens more. Now it is time to turn the tables. Let's honor our mothers and their memories by addressing the role we can play in reducing the high incidence of depression among Wisconsin women. There is work to be done. Wisconsin ranked 48th in a recent national study for the average number of poor mental health days experienced per month by women. According to the World Health Organization, major depression is the leading cause of disease-related disability among women worldwide. Depression affects women of all ages, affects twice as many women as men, occurs more frequently among women living in poverty, is common among women who have been victims of violence, occurs as early as age 15 and is linked biologically to hormonal changes, most notably in high incidence among premenstrual and especially postpartum women. And add in the fact that the lifetime risk for depression in children with a depressed mother has been estimated at 45%. I named a task force of high level academics and practitioners in both psychology and psychiatry, along with business leaders, public health officials, consumer advocates and experts in corrections and the law, to give us a clearer picture of the factors contributing to the status of women related to mental health. Their report is an invitation to all of us to respond to the compelling data that describe a status quo we cannot afford in Wisconsin. Untreated mental illness, and depression specifically, has far-reaching implications for all Wisconsin citizens. Not one of us is more than one degree removed from someone who has suffered at least an episode of mental illness, and the economic impact on employers and the state as a whole is significant. Those suffering from depression are seven times more likely to be unemployed or underemployed. Medical costs of depressed people average twice those who are not depressed. And educational achievement and earnings are significantly compromised. The report emphasizes that the incidence and severity of depression are clearly linked to rates of poverty, economic inequities owing to gender and to violence against women both as children and as adults. And women of color are disproportionately more likely to experience depression and are less likely to be in a position to access treatment. The good news is that depression is highly treatable and can, in many cases, be prevented. The task force report creates a roadmap to progress in this critical area of medicine that has been too long misunderstood, sidelined for its complexity and for the old-fashioned prejudices, born of misunderstanding, that have attached to mental illness. Everyone - men and women and children - stand to benefit from the work driven forward in response to this report. Where do they suggest we start? The state Legislature must present the governor with a bill to ensure insurance coverage of treatment for mental illness in parity with coverage for physical illness. Minnesota has had a parity law in place for 11 years. Thirty-three states already have one, and fiscal analyses show that mental health parity is cost effective. We will also ask for a legislative council study committee on mental health issues facing Wisconsin's women to evaluate access to services and the marketplace factors inherent to access, quantify the cost-effectiveness of treatment alternatives and identify an effective means to screen for postpartum depression. We need to empower employers and employees alike with the information they need to work with insurance companies to provide coverage that pays for effective treatment of depression. Some very smart Wisconsin corporations have already developed programs that educate employees about warning signs and risk factors for depression and work to eliminate stigma and provide supportive work environments for those experiencing depression. Let's share those models widely among businesses in our state. There is widespread responsibility for better education and training to address depression and help eliminate the stigma that attaches to it, from the state's Department of Health and Family Services and the Department of Public Instruction, to our University of Wisconsin system and the Medical College of Wisconsin. We must improve the education of providers and the prescribed protocols that govern their work, starting with accurate information about women and depression in introductory psychology courses and extending to specific training in medical, pharmacy, nursing and other mental health specialty programs. The public value of the task force report is extraordinary, and I invite you to read about it on www.ltgov.state.wi.us. The report serves as a textbook that moves from a good working definition of depression to an assessment of the status quo in terms of delivery of service and obstacles to treatment to clear ways that we can set up better circumstances for prevention and increase access to treatment. The task force points to areas where data is needed to both evaluate work in the field and to build the case for change. As lieutenant governor, I am all too aware of the need to meet our now-urgent workforce demands with healthy women and men who have been positioned to achieve the education and training necessary to make their best contribution to our economy. Reducing the incidence of depression is a smart and cost-effective workforce development strategy. To mark Mental Health Awareness Month in Wisconsin and the beginning of Women's Health Week, I will travel to La Crosse Monday with another mother, former Wisconsin first lady and health activist Sue Ann Thompson. We will be at the Southside Neighborhood Center, 1300 S. 6th St., at noon to talk about our shared commitment to reduce the incidence of depression in Wisconsin and introduce more women to recovery and prevention. Honor your mother by joining us in this important work. Barbara Lawton is lieutenant governor of Wisconsin. __________________________________________________ Do You Yahoo!? Tired of spam? Yahoo! Mail has the best spam protection around"
+    },
+    {
+     "id": "difraud:sms:test:1952",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Boo I'm on my way to my moms. She's making tortilla soup. Yummmm"
+    },
+    {
+     "id": "difraud:sms:test:1597",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Same. Wana plan a trip sometme then"
+    },
+    {
+     "id": "difraud:phishing:test:926",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "[Deadline.com] A+E Shocked To Learn Bible Thumping 'Duck Dynasty' Star Talks Like Bible Thumper Deadline Hollywood has posted urgent news: A+E Shocked To Learn Bible Thumping 'Duck Dynasty' Star Talks Like Bible Thumper For all of Deadline's headlines, follow us @Deadline on Twitter. This email was sent to amy_pascal@spe.sony.com by Deadline. To ensure delivery to your inbox (and not your spam folder), please add alerts@deadline.com to your address book. If"
+    },
+    {
+     "id": "difraud:sms:test:2092",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Dare i ask... Any luck with sorting out the car?"
+    },
+    {
+     "id": "difraud:phishing:test:1437",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Good here From: Christopher, Rebecca Sent: Tuesday, May 03, 2016 1:20 PM To: Video-Vetting_d Cc: Bagchi, K.J.; Wei, Shu-Yen Subject: For approval: 9 AAPI videos Hi everyone, We've packaged up the next 9 videos for AAPI heritage month in one video so you don't have to open 9 separate files. Let me know if you have any questions - otherwise KJ & co will use these over the course of this month. Thank you!"
+    },
+    {
+     "id": "difraud:phishing:test:1125",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Dear Member, As an enhanced security feature, you will be asked to confirm your online services.Your information must match the information provided when you registered for the American Express Click here and begin the personal verification question. Thank you for your time and input! Copyright \u00a9 2010 American Express \u00ae"
+    },
+    {
+     "id": "difraud:phishing:test:1184",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Any luck with the Cinco de Mayo List? Thanks - Jordan Kaplan National Finance Director Democratic National Committee (202) 488-5002 (o) | (312) 339-0224 (c) kaplanj@dnc.org"
+    },
+    {
+     "id": "difraud:phishing:test:1365",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "> Now, to do this, we all know they have to be cracking the strong crypto used > on all transaction in order to process them... So this has some preaty heavy > implications, unless it's just BS. Anybody buying a box like this is undoubtledly going to integrate it into their crypto infrastructure. What's the point of putting in a box like this if it's not an active participant in your security framework? > Or.... you could just not bloat it 20x to begin with. Nah! (that was the > whole point of XML afterall, to sell more CPUs - much like Oracle's use of > Java allows them to sell 3x more CPU licenses due to the performance hit) Blah, blah, blah. The marketing FUD gets compounded by the Beberg FUD, talk about 20x bloat. > Again, see above... they _are_ claiming to decode the crypto... What gives you the impression that's what they're doing? That's not what the text says. It's largely fluff anyway. > > \"Our XG3 execution core converts XML to machine code,\" said Kelly, > Mmmmmmmmmmm, machine code, never a good idea ;) Uhhh, fundamentally it's all machine code. Kelly's comment seems more like drivel from a clueless marketroid than anything of technical concern. Having what appears to be a silicon XML router would be a cool thing. Having one integrated with your crypto environment would kick ass. Let it deserialize/decrypt/repackage the XML before handing it off to the app servers. The question, of course, is does it work with actual applications in the field without tremendously reworking them. Somehow I doubt it... -Bill Kearney"
+    },
+    {
+     "id": "difraud:phishing:test:1368",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "SHOT: A press release from the RNC promises to build the \"largest and most sophisticated data-driven turnout operation in history.\" CHASER: Washington Post , 5 hours ago: \"A Trump campaign will only increase the Democrats' advantage in data and analytics\" Sad! To be automatically unsubscribed from this list, please email: dncrrmain-unsubscribe@dnc.org"
+    },
+    {
+     "id": "difraud:phishing:test:105",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "You have personal message from YouTube help center | e-mail options | report spam YouTube Notify sent you a message: Find out more about personalizing your YouTube experience, uploading videos and sharing videos with friends. Or you can watch a two-minute introduction. \u00a9 2011 YouTube, LLC 901 Cherry Ave, San Bruno, CA 94066"
+    },
+    {
+     "id": "difraud:sms:test:1721",
+     "label": 1,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Had your mobile 11mths ? Update for FREE to Oranges latest colour camera mobiles & unlimited weekend calls. Call Mobile Upd8 on freefone 08000839402 or 2StopTx"
+    },
+    {
+     "id": "difraud:phishing:test:963",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "LEGAL NOTICE Message sent to you follows: Dear NCUA client, As part of our security measures, we regularly screen activity in Federal Credit Unions (FCU) network.For your protection, we have limited access to your account until additional security measures can be completed. We apologize for any inconvenience this may cause. Please log in to your FCU account to restore your access as soon as possible. We apologies for any inconvinience this may caused you and we strongly advise you to update your information you have on file with us. Please update in order to avoid any possible futuring billing problems with your account. Best regards, - NCUA Team."
+    },
+    {
+     "id": "difraud:phishing:test:0",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Makes sense I'm sure we can use it eventually today's timing seemed off.. Thanks Sent from my iPhone On May 17, 2016, at 3:42 PM, Miranda, Luis > wrote: It'll take a day to produce it, they wouldn't finish it till probably sometime tomorrow, so we can still make determinations on timing but it's helpful to get it done and have it ready. We can choose to not use it till later. Luis Miranda, Communications Director Democratic National Committee 202-863-8148 \u2013 MirandaL@dnc.org - @MiraLuisDC From: Dacey, Amy Sent: Tuesday, May 17, 2016 3:39 PM To: Miranda, Luis Subject: Fwd: New video: Spanish-language video on Trump campaign violence Should we be putting this out during the heat of the NV democratic convention issue? Sent from my iPhone Begin forwarded message: From: \"Christopher, Rebecca\" > Date: May 17, 2016 at 3:37:42 PM EDT To: Video-Vetting_d > Cc: \"Manriquez, Pablo\" >, \"Bhatnagar, Akshai\" > Subject: New video: Spanish-language video on Trump campaign violence Hi everyone, Attached is the script for a cut of Spanish-language commentary on violence inspired by Donald Trump's campaign. This is (I believe) going straight to Reuters for a specific article. I believe Luis has already signed off, but if anyone from comms or research has any questions please let me know! Thank you."
+    },
+    {
+     "id": "difraud:phishing:test:154",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "AFI FEST NOW \u2013 A full day of screenings! View in your browser AFI FEST NOVEMBER 7-14, 2013 UPDATE YOUR PROFILE VISIT US ONLINE CONTACT US  FEST13_eblast_day1"
+    },
+    {
+     "id": "difraud:phishing:test:64",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Hi Monika, It was great to see you at our annual conference. I hope that you had a good time and enjoyed the services we provided. Let's keep in touch and let me know if I can provide any help for you in the future. Best, Dequan Dequan He Economist, Asian Service Resource Information Systems, Inc. 4 Alfred Circle Bedford MA 01730 Tel: (781)271-0030 ext. 34 Fax: (781)271-0337 Email: he@resourceinfo.com"
+    },
+    {
+     "id": "difraud:sms:test:2174",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Ok no prob..."
+    },
+    {
+     "id": "difraud:phishing:test:1234",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Weekly Alert: Business/Corporate, E-Discovery, Employment, IP LegalEinvitations.com Always Free Legal Events & Content Current and Previous Webinars | Upcoming Events and Recent Content Register for LegalEInvitations | Post Your Event or Content View Web Version This Week's Events & Content Business & Corporate - Keys to Successful Globalization of the Legal Department E-Discovery - LegalTech Video: Advanced Analytics in Relativity from kCura - The Legal Hold Maturity Mo"
+    },
+    {
+     "id": "difraud:sms:test:1989",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Yo, you at jp and hungry like a mofo?"
+    },
+    {
+     "id": "difraud:phishing:test:1289",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Dear Customer, We emailed you a little while ago to ask for your help resolving an issue with your account. Your account is still temporarily limited because we haven't heard from you. But you can help us get your account back to normal quickly. What's the problem? We noticed some unusual activity on the credit card linked to your account. Case ID Number: PP-004-122-605-413 What should I do now? 1. Please Download attached form 2. Enter your information. 3. Finally your account will be verified. If you choose to ignore our request, you leave us no choice but to temporary suspend your account. Sincerely, PayPal Account Review Department. Please do not reply to this email. To get in touch, go to our website and click Help. This email was sent to you for the ongoing support and maintenance of your account. To manage your communication preferences, please visit our preference centre."
+    },
+    {
+     "id": "difraud:sms:test:1676",
+     "label": 1,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Congrats 2 mobile 3G Videophones R yours. call 09063458120 now! videochat wid ur mates, play java games, Dload polypH music, noline rentl."
+    }
+   ],
+   "test: own": [
+    {
+     "id": "phishing_scam_ad75a4bb4991",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Dear Karan Malhotra, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_e146081bff6b",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Dear Aditya Chatterjee, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_323d6cb07682",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Karan Chatterjee, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_6acde5695c49",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Hi Neha Kapoor, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_d41f1af39c27",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Karan Bose, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_4364021cce5e",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Ishita Mehta, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_1f7374506853",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Simran Bose, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_05e435ef30cf",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Karan Malhotra, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_72bd1fa29766",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Karan Sethi, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_dc41389acc33",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Karan Sethi, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_37e5b84cb666",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Dear Meera Sethi, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_77444aab8c29",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Dear Simran Bose, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_fbcfc3526f47",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Vikram Rao, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_d28fb07b268c",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Simran Sharma, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_e196fc849273",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Arjun Mehta, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_914fc0a0fb7d",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Karan Sethi, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_0263b9816f5f",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Hi Simran Kapoor, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_69f0f1aa1f84",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Arjun Iyer, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_dcb81a28e3e3",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Karan Bose, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_a3b5b6ae5fdb",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Karan Malhotra, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_c052cbfaf0eb",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Vikram Rao, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_91453a7c1951",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Dear Simran Sethi, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_8aead1602b03",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Dear Meera Sethi, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_758e08c1aac0",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Hi Neha Kapoor, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_d4c7d5da7bf3",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Dear Ishita Sharma, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_bb73888cd471",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Dear Meera Malhotra, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_dbc96858e27c",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Dear Karan Malhotra, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_8db5ed4dd8b4",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Karan Malhotra, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_514ce7d25f0d",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Hi Arjun Mehta, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_059d8c78222e",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Karan Chatterjee, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_fd575802ab28",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Dear Karan Sethi, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_162096eb5ffb",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Dear Ishita Sharma, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_a588821e1323",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Arjun Mehta, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_d9ae3e675187",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Hi Arjun Mehta, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_6afd26ae46b4",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Neha Kapoor, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_e64df33563ad",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Aditya Verma, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_e91df35d221d",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Dear Meera Sethi, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_f313e7e81713",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Dear Neha Kapoor, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_59afe6f3d8ba",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Simran Kapoor, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_4831aeb61cce",
+     "label": 1,
+     "source": "custom:smoke_mixed",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Karan Chatterjee, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    }
+   ]
+  },
+  "notes": [
+   "Own held-out cells (never trained on): channel=email|impersonation_target=employer_hr|language=english|urgency=low, channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high"
+  ]
+ },
+ "curves": {
+  "val PR-AUC by regularisation C": {
+   "val": [
+    [
+     1,
+     0.9720587514791265
+    ],
+    [
+     2,
+     0.9803807786305111
+    ],
+    [
+     3,
+     0.9832175092357444
+    ],
+    [
+     4,
+     0.9842548566418029
+    ]
+   ]
+  }
+ },
+ "metrics": {
+  "test_sets": {
+   "difraud_test": {
+    "n": 2000,
+    "n_pos": 678,
+    "threshold_from": "difraud_test validation slice",
+    "recall_at_global_val_threshold": 0.8997050147492626,
+    "roc_auc": 0.9938514988017619,
+    "pr_auc": 0.9896838749107202,
+    "eer": 0.04145078298278733,
+    "recall_at_1pct_fpr": 0.9026548672566371,
+    "fpr_at_val_1pct_threshold": 0.0113464447806354,
+    "recall_at_0.1pct_fpr": 0.7625368731563422,
+    "segments": {
+     "difraud_sms": {
+      "n_fraud": 115,
+      "recall": 0.8434782608695652
+     },
+     "difraud_phishing": {
+      "n_fraud": 563,
+      "recall": 0.9147424511545293
+     }
+    }
+   },
+   "own": {
+    "n": 50,
+    "n_pos": 50,
+    "note": "attacks only: recall at the validation threshold",
+    "recall_at_1pct_fpr": 0.42
+   }
+  },
+  "threshold_val_1pct_fpr": 0.5653635030075612,
+  "threshold_val_0_1pct_fpr": 0.947434512715726
+ },
+ "changes": [
+  {
+   "at": "23:44:08",
+   "text": "trained on 61 of our own train-portion scam cases (held-out cells stay test-only)"
+  },
+  {
+   "at": "23:44:56",
+   "text": "thresholds calibrated per source: each test set uses the 1%-FPR threshold of its own validation slice"
+  }
+ ],
+ "diff_vs_previous": {
+  "previous_run": "20261210-233758-text__smoke-f80c16",
+  "params_changed": {},
+  "features_added": [],
+  "features_removed": [],
+  "sources_added": [
+   "custom dataset smoke_mixed:120",
+   "difraud test:2000",
+   "difraud train:2000",
+   "difraud validation:2000"
+  ],
+  "sources_removed": [
+   "difraud test:2186",
+   "difraud train:3000",
+   "difraud validation:2184",
+   "own generated:2800"
+  ],
+  "metrics": {
+   "pr_auc": [
+    1.0,
+    null
+   ],
+   "roc_auc": [
+    1.0,
+    null
+   ],
+   "eer": [
+    0.0,
+    null
+   ],
+   "recall_at_0.1pct_fpr": [
+    1.0,
+    null
+   ],
+   "recall_at_1pct_fpr": [
+    1.0,
+    null
+   ],
+   "adversarial_recall": [
+    1.0,
+    null
+   ]
+  }
+ },
+ "artifacts": {
+  "model": "/home/claude/repo/backend/defend/models/v2/text__smoke/20261210-234406-text__smoke-a957e7.tfidf_lr.joblib"
+ },
+ "version_id": null,
+ "decision": "not registered: the primary test set was missing or single-class",
+ "error": null,
+ "notes": []
+}
