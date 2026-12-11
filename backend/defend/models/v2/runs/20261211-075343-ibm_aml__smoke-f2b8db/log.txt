@@ -1,0 +1,9 @@
+[run] 20261211-075343-ibm_aml__smoke-f2b8db · smoke · ibm_aml__smoke · lightgbm / full
+=== ibm_aml / full / lightgbm: 21 features | train 209,852 (185 fraud, 0 synthetic) | val 44,771 | test 45,377 | probes 18,116
+[200]	train's average_precision: 0.832101	val's average_precision: 0.0280663
+[change] added 0 red-team training rows from rounds 1..0 and scored 18,116 frozen probe rows separately
+[change] adaptive loop round 0: real data only, probes attached
+[test] ROC-AUC 0.9655  PR-AUC 0.1266 (random 0.0022)  recall@0.1%FPR 0.1717  best_iter 36  3s
+   red-team probes @0.1%FPR: recall 0.007 (train cells 0.00648238747553816, held-out 0.007369614512471655)
+[registry] ibm_aml__smoke-20261211-075348-45f0: test set differs from the champion's (different data range or --nrows); not comparable, champion kept
+[run] 20261211-075343-ibm_aml__smoke-f2b8db succeeded in 3.7s

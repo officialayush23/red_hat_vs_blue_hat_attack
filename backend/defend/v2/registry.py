@@ -143,10 +143,25 @@ def diff_versions(old: dict | None, new: dict) -> dict:
     return d
 
 
+def _data_changed(old: dict, new: dict) -> bool:
+    def fps(v):
+        return {s.get("fingerprint") or f"{s.get('name')}:{s.get('rows')}" for s in (v.get("sources") or [])
+                if s.get("kind") in ("real", "synthetic") and "adaptive round" not in str(s.get("name", ""))}
+    return bool(fps(old)) and fps(old) != fps(new)
+
+
 def decide(old: dict | None, new: dict, diff: dict) -> tuple[bool, str]:
     if old is None:
         return True, "first version for this domain"
     if not diff.get("test_set_identical"):
+        # A different test set can mean two things. (a) The DATA changed (regenerated red-team
+        # data, a new download): the old champion was measured on data that no longer exists, so
+        # nothing could ever be promoted again. Start a new lineage: the first version on the new
+        # test set becomes champion, and later versions on it compete normally. (b) Anything else
+        # (a different data range): keep the champion.
+        if not new.get("smoke") and _data_changed(old, new):
+            return True, ("new data version: the champion was measured on a different test set built from different "
+                          "data, so this version starts a new baseline (not a like-for-like improvement)")
         return False, ("test set differs from the champion's (different data range or --nrows); "
                        "not comparable, champion kept")
     g = diff["metrics"]["pr_auc"][2]

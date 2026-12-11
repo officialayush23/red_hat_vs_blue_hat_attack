@@ -1,0 +1,6 @@
+[run] 20261211-075311-ibm_aml__smoke-ad38a4 · smoke · ibm_aml__smoke · lightgbm / full
+=== ibm_aml / full / lightgbm: 21 features | train 209,852 (185 fraud, 0 synthetic) | val 44,771 | test 45,377 | probes 0
+[200]	train's average_precision: 0.832101	val's average_precision: 0.0280663
+[test] ROC-AUC 0.9655  PR-AUC 0.1266 (random 0.0022)  recall@0.1%FPR 0.1717  best_iter 36  4s
+[registry] ibm_aml__smoke-20261211-075318-7db2: test set differs from the champion's (different data range or --nrows); not comparable, champion kept
+[run] 20261211-075311-ibm_aml__smoke-ad38a4 succeeded in 4.3s

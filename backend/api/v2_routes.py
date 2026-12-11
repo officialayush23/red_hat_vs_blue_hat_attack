@@ -19,7 +19,7 @@ Routes
   GET  /v2/runs?domain=&kind=&limit=   every logged run (training, eval, red team, smoke, acquire), newest first
   GET  /v2/runs/{run_id}            one run's full record (data, params, curves, metrics, changes, diff)
   GET  /v2/runs/{run_id}/log        the run's full printed log
-  POST /v2/jobs/media               {detector: voice|face|text|document, args: [...]}
+  POST /v2/jobs/media               {detector: voice|face|text|document|graph, args: [...]}
   POST /v2/jobs/redteam             {domain, cmd: init|round, budget?}
   GET  /v2/jobs                     recent jobs
   GET  /v2/jobs/{job_id}            status + log tail
@@ -65,7 +65,8 @@ DATASET_CHECKS = {
     "difraud": ("difraud", "*.jsonl", "difraud phishing + SMS (real, labelled)"),
 }
 MEDIA_SCRIPTS = {"voice": "train_voice_v2.py", "face": "train_face_v2.py", "text": "train_text_v2.py",
-                 "document": "train_document_v2.py"}
+                 "document": "train_document_v2.py", "graph": "train_gnn_v2.py",
+                 "kyc": "train_kyc_v2.py"}
 OWN_GENERATED = {"voice_attacks": "Own voice clones", "phishing_attacks": "Own phishing / scam messages",
                  "document_attacks": "Own forged invoices", "video_kyc_attacks": "Own video-KYC impersonation"}
 
@@ -426,8 +427,8 @@ def job_dataset(req: DatasetReq):
 
 
 # ------------------------------------------------------------------ pipeline + audit
-TABULAR = ["paysim", "ieee_cis", "ulb_card", "baf", "elliptic", "ibm_aml", "custom_tx"]
-MEDIA = ["voice", "face", "text", "document"]
+TABULAR = ["behaviour", "paysim", "ieee_cis", "ulb_card", "baf", "elliptic", "ibm_aml", "custom_tx", "ibm_aml_graph", "elliptic_graph"]
+MEDIA = ["voice", "face", "text", "document", "kyc_identity"]
 
 
 def _base(dom: str) -> str:
@@ -468,7 +469,7 @@ def pipeline():
     cur, prev = last(lambda r: r["kind"] == "dataset")
     stages.append({"id": "custom", "title": "Custom datasets", "group": "data", "status": status(cur),
                    "detail": f"{len(_read_json(CUSTOM / 'index.json', []))} built", "last": slim(cur), "previous": slim(prev)})
-    for dom in ["paysim", "ieee_cis", "ibm_aml", "text"]:
+    for dom in ["behaviour", "paysim", "ieee_cis", "ibm_aml", "text"]:
         cur, prev = last(lambda r, d=dom: r["kind"] == "redteam" and _base(r["domain"]) == d)
         st = _read_json(MODELS / f"redteam_{dom}_state.json", None) or _read_json(MODELS / f"redteam_{dom}__smoke_state.json", None)
         stages.append({"id": f"redteam:{dom}", "title": f"Red team: {dom}", "group": "redteam", "status": status(cur),
@@ -490,9 +491,9 @@ def pipeline():
     stages.append({"id": "registry", "title": "Registry + promotion gate", "group": "decide",
                    "status": "done" if led else "not_run",
                    "detail": f"{len(led)} decisions, {sum(1 for x in led if x.get('promoted'))} promotions"})
-    edges = [["acquire", "train:" + d] for d in TABULAR if d != "custom_tx"] + [["supabase", "custom"], ["custom", "train:custom_tx"]] + \
+    edges = [["acquire", "train:" + d] for d in TABULAR if d not in ("custom_tx", "behaviour")] + [["supabase", "custom"], ["custom", "train:custom_tx"]] + \
             [["custom", "train:" + m] for m in MEDIA if m != "face"] + [["acquire", "train:" + m] for m in MEDIA] + \
-            [[f"redteam:{d}", f"train:{d}"] for d in ["paysim", "ieee_cis", "ibm_aml", "text"]] + \
+            [[f"redteam:{d}", f"train:{d}"] for d in ["behaviour", "paysim", "ieee_cis", "ibm_aml", "text"]] + \
             [[f"train:{d}", "registry"] for d in TABULAR + MEDIA]
     return {"stages": stages, "edges": edges, "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
 
@@ -560,3 +561,94 @@ def improvement():
         out.append({"domain": dom, "smoke": "__smoke" in dom, "verdict": verdict, "pr_auc_delta": delta,
                     "adversarial_delta": adv, "n_versions": len(pts), "n_incomparable": n_incomparable, "first": first, "champion": champ, "points": pts})
     return out
+
+
+# ------------------------------------------------------------------ coverage
+COVERAGE_MAP = {
+    "transaction_fraud": "behaviour", "account_takeover": "behaviour", "synthetic_identity": "behaviour",
+    "mule_network": "behaviour", "phishing_scam": "text", "voice_scam": "voice", "document_fraud": "document",
+    "video_kyc_impersonation": "kyc_identity",
+}
+FAMILY_DETECTOR = {
+    "behaviour": "behaviour model (trees on raw fields + device/payee history + graph patterns + drift)",
+    "text": "scam-text model", "voice": "voice deepfake model", "document": "invoice tampering model",
+    "kyc_identity": "face verification (reference photo vs call video)",
+}
+
+
+def _pick_version(reg, dom):
+    """The best version on the NEWEST test set: data gets regenerated, so the champion can be a
+    version measured on older data. Take the latest version's test fingerprint, then the
+    highest PR-AUC among versions with that same fingerprint. Full runs before smoke runs."""
+    for key in (dom, dom + "__smoke"):
+        d = reg.get(key)
+        if d and d.get("versions"):
+            vs = d["versions"]
+            fp = vs[-1].get("test_fingerprint")
+            same = [v for v in vs if v.get("test_fingerprint") == fp and v.get("test")]
+            return key, max(same or vs[-1:], key=lambda v: (v.get("test") or {}).get("pr_auc") or 0)
+    return None, None
+
+
+@router.get("/coverage")
+def coverage():
+    """Every attack family and variant (cell) -> which detector covers it, recall at its
+    operating threshold, and why misses happen (from the run's miss analysis)."""
+    reg = _read_json(MODELS / "registry.json", {})
+    try:
+        import redteam_behaviour as rb
+        beh_cells = {f: [rb.cell_key(p) for p in rb.all_cells(f)] for f in rb.CELLS}
+        beh_held = rb.HELD_OUT
+    except Exception:
+        beh_cells, beh_held = {}, {}
+    fams = []
+    for fam, dom in COVERAGE_MAP.items():
+        key, v = _pick_version(reg, dom)
+        cells = {}
+        if v:
+            if dom == "behaviour":
+                for k, s in (v.get("segments") or {}).items():
+                    if not k.startswith(fam + " | "):
+                        continue
+                    c = k.split(" | ", 1)[1]
+                    held = c.endswith("[held-out]")
+                    c = c.replace(" [held-out]", "")
+                    cells[c] = {"recall": s["recall"], "n": s["n_fraud"], "held_out": held}
+            elif dom == "kyc_identity":
+                own = (v.get("test_sets") or {}).get("test", {}) or {}
+                ts = v.get("test_sets") or {}
+                for name, m in ts.items():
+                    for k, s in (m.get("segments") or {}).items():
+                        cells[f"{name}: {k}"] = {"recall": s["recall"], "n": s["n_fraud"], "held_out": False}
+                if not cells and v.get("test"):
+                    cells["LFW identity pairs"] = {"recall": v["test"]["operating_points"]["fpr_1pct_on_val"]["recall"],
+                                                   "n": v["test"]["n_test_positive"], "held_out": False}
+                del own
+            else:
+                per = (v.get("adversarial") or {}).get("per_cell") or {}
+                for c, s in per.items():
+                    cells[c] = {"recall": s["recall"], "n": s["n"], "held_out": None}
+                if not per:
+                    for k, s in (v.get("segments") or {}).items():
+                        cells[k] = {"recall": s["recall"], "n": s["n_fraud"], "held_out": None}
+        if fam in beh_cells:
+            for c in beh_cells[fam]:
+                cells.setdefault(c, {"recall": None, "n": 0, "held_out": c in beh_held.get(fam, [])})
+        rows = []
+        for c, s in sorted(cells.items()):
+            r = s["recall"]
+            status = "untested" if r is None or not s["n"] else "caught" if r >= 0.9 else "partial" if r >= 0.5 else "missed"
+            rows.append({"cell": c, **s, "status": status})
+        miss = []
+        if v and v.get("run_id"):
+            run_json = _read_json(RUNS / v["run_id"] / "run.json", {})
+            miss = run_json.get("miss_analysis") or []
+        tested = [r for r in rows if r["status"] != "untested"]
+        n = sum(r["n"] for r in tested)
+        fams.append({"family": fam, "detector": FAMILY_DETECTOR.get(dom), "registry_domain": key, "version_id": v and v["version_id"],
+                     "run_id": v and v.get("run_id"), "smoke": bool(key and key.endswith("__smoke")),
+                     "recall": (sum(r["recall"] * r["n"] for r in tested) / n) if n else None,
+                     "n_cells": len(rows), "n_caught": sum(r["status"] == "caught" for r in rows),
+                     "n_partial": sum(r["status"] == "partial" for r in rows), "n_missed": sum(r["status"] == "missed" for r in rows),
+                     "n_untested": sum(r["status"] == "untested" for r in rows), "cells": rows, "miss_analysis": miss})
+    return fams

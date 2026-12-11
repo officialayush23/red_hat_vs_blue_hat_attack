@@ -147,6 +147,17 @@ const MEDIA: { id: string; label: string; presets: { label: string; args: string
     { label: "Forensics + content (OCR, QR, arithmetic)", args: [] },
     { label: "Forensics only (ablation)", args: ["--no-content"] },
     { label: "Add v1 OCR detector evidence", args: ["--with-ocr"] }] },
+  { id: "kyc", label: "Video-KYC identity swap", presets: [
+    { label: "FaceNet verification: LFW threshold + own KYC calls", args: [] },
+    { label: "Quick (400 LFW pairs)", args: ["--smoke", "--max-lfw", "400"] }] },
+  { id: "graph", label: "Graph transformer (GNN)", presets: [
+    { label: "IBM AML: hybrid graph transformer + LightGBM (full)", args: ["--dataset", "ibm_aml"] },
+    { label: "IBM AML: quick (first 1.5M edges, 5 epochs)", args: ["--dataset", "ibm_aml", "--smoke", "--max-edges", "1500000", "--epochs", "5"] },
+    { label: "Elliptic Bitcoin: node classification", args: ["--dataset", "elliptic"] },
+    { label: "Ablation: no temporal decay", args: ["--dataset", "ibm_aml", "--no-decay"] },
+    { label: "Ablation: no contrastive loss", args: ["--dataset", "ibm_aml", "--no-contrastive"] },
+    { label: "Ablation: no evidential head", args: ["--dataset", "ibm_aml", "--no-evidential"] },
+    { label: "Ablation: no reverse MP / ports", args: ["--dataset", "ibm_aml", "--no-reverse", "--no-ports"] }] },
 ]
 
 function MediaCard({ onStart }: { onStart: (b: Record<string, unknown>) => void }) {
@@ -155,7 +166,7 @@ function MediaCard({ onStart }: { onStart: (b: Record<string, unknown>) => void 
   const [extra, setExtra] = React.useState("")
   const m = MEDIA.find((x) => x.id === det)!
   return (
-    <Card title="Deepfake and media detectors" subtitle="Voice, synthetic faces, scam text and documents. Each run is logged and registered like the transaction models.">
+    <Card title="Deepfake and media detectors" subtitle="Voice, synthetic faces, scam text, documents and the graph transformer. Each run is logged and registered like the transaction models.">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Detector"><select className={inputCls} value={det} onChange={(e) => { setDet(e.target.value); setPreset(0) }}>
           {MEDIA.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select></Field>

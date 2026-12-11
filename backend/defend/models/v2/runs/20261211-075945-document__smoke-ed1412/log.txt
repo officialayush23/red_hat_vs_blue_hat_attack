@@ -1,0 +1,23 @@
+[run] 20261211-075945-document__smoke-ed1412 · smoke · document__smoke · forensics_lgbm+content (invoice tampering)
+   features 50/62
+[change] vendor master built from 62 TRAINING-split genuine invoices: 10 beneficiaries, 56 accounts on file
+train 150 val 86 test 150; computing features ...
+   features 50/150
+   features 100/150
+   features 150/150
+   features 50/86
+   features 50/150
+   features 100/150
+   features 150/150
+   features 50/150
+   features 100/150
+   features 150/150
+   features 50/150
+   features 100/150
+   features 150/150
+[change] added 150 laundered copies (JPEG 60-80, 0.7-0.9x resize, blur) of training images
+[200]	train's average_precision: 1	val's average_precision: 1
+   [own] n=150 pos=135 recall_at_global_val_threshold=0.9926 roc_auc=0.9946 pr_auc=0.9994 eer=0.0037 recall_at_1pct_fpr=0.9926 fpr_at_val_1pct_threshold=0.0000 recall_at_0.1pct_fpr=0.9926
+   [own_laundered] n=150 pos=135 recall_at_global_val_threshold=0.4815 roc_auc=0.9827 pr_auc=0.9980 eer=0.1296 recall_at_1pct_fpr=0.4815 fpr_at_val_1pct_threshold=0.0000 recall_at_0.1pct_fpr=0.4815
+[registry] document__smoke-20261211-080317-2cd4: test set differs from the champion's (different data range or --nrows); not comparable, champion kept
+[run] 20261211-075945-document__smoke-ed1412 succeeded in 209.6s

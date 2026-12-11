@@ -1,0 +1,1493 @@
+{
+ "run_id": "20261211-075827-face__smoke-255237",
+ "kind": "smoke",
+ "domain": "face__smoke",
+ "name": "clip-vit-base-patch32 last-4 CLS + MLP",
+ "model_family": "clip_head",
+ "tags": [
+  "deepfake",
+  "face",
+  "kyc"
+ ],
+ "status": "succeeded",
+ "started_at": "2026-12-11T07:58:27",
+ "ended_at": "2026-12-11T07:59:42",
+ "duration_s": 72.9,
+ "command": "python.exe D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\v2\\train_face_v2.py --hf --smoke --max-train 2000 --max-val 500 --max-test 1000",
+ "git": {
+  "commit": "bd8135b0",
+  "dirty": true
+ },
+ "env": {
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "machine": "AYUSH",
+  "cpu_count": 12,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "packages": {
+   "numpy": "1.26.4",
+   "pandas": "3.0.5",
+   "scikit-learn": "1.9.0",
+   "lightgbm": "4.7.0",
+   "xgboost": "3.2.0",
+   "catboost": "1.2.10",
+   "torch": "2.2.2+cu121",
+   "transformers": "5.0.0",
+   "librosa": "0.11.0",
+   "fastapi": "0.141.1"
+  },
+  "where": "laptop (AYUSH)"
+ },
+ "params": {
+  "encoder": "openai/clip-vit-base-patch32",
+  "n_layers": 4,
+  "hf": true,
+  "max_train": 2000,
+  "max_val": 500,
+  "max_test": 1000,
+  "launder_train": 0.5,
+  "kyc_frames": 12,
+  "epochs": 40,
+  "patience": 6,
+  "hidden": 256,
+  "dropout": 0.3,
+  "lr": 0.001,
+  "weight_decay": 0.001,
+  "batch_size": 256,
+  "smoke": true
+ },
+ "data": {
+  "sources": [
+   {
+    "kind": "real",
+    "name": "140k Real and Fake Faces / train",
+    "where": "local",
+    "rows": 2000,
+    "fraud_rows": 1000,
+    "fingerprint": "faces140k:train:2000"
+   },
+   {
+    "kind": "real",
+    "name": "140k Real and Fake Faces / val",
+    "where": "local",
+    "rows": 500,
+    "fraud_rows": 250,
+    "fingerprint": "faces140k:val:500"
+   },
+   {
+    "kind": "real",
+    "name": "140k Real and Fake Faces / test",
+    "where": "local",
+    "rows": 1000,
+    "fraud_rows": 500,
+    "fingerprint": "faces140k:test:1000"
+   },
+   {
+    "kind": "own_generated",
+    "name": "own video-KYC bonafide frames (genuine webcam faces)",
+    "rows": 72,
+    "fraud_rows": 0,
+    "fingerprint": "kyc_frames:72"
+   }
+  ],
+  "splits": {
+   "train": {
+    "n": 3000,
+    "n_pos": 1000,
+    "pos_rate": 0.3333333333333333
+   },
+   "val": {
+    "n": 500,
+    "n_pos": 250,
+    "pos_rate": 0.5
+   },
+   "test: faces140k_test": {
+    "n": 1000,
+    "n_pos": 500,
+    "pos_rate": 0.5
+   },
+   "test: faces140k_laundered": {
+    "n": 1000,
+    "n_pos": 500,
+    "pos_rate": 0.5
+   },
+   "test: own_kyc_real": {
+    "n": 72,
+    "n_pos": 0,
+    "pos_rate": 0.0
+   }
+  },
+  "features": [],
+  "preview": {},
+  "samples": {
+   "test: faces140k_test": [
+    {
+     "id": "f140k:test/real/38278.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/31080.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/20728.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/33385.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/35899.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/05575.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/35302.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/09154.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/56255.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/48210.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/00378.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/31900.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/35471.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/36157.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/16725.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/06529.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/24013.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/57282.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/62874.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/55255.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/23070.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/37737.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/04702.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/29207.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/39585.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/11282.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/09785.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/46682.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/14663.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/67687.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/60868.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/36309.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/03449.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/42558.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/21413.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/06271.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/42617.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/44962.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/38823.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/65684.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    }
+   ],
+   "test: faces140k_laundered": [
+    {
+     "id": "f140k:test/real/38278.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/31080.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/20728.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/33385.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/35899.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/05575.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/35302.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/09154.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/56255.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/48210.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/00378.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/31900.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/35471.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/36157.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/16725.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/06529.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/24013.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/57282.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/62874.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/55255.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/23070.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/37737.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/04702.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/29207.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/39585.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/11282.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/09785.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/46682.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/14663.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/67687.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/60868.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/36309.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/03449.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/42558.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/21413.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/06271.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/42617.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/44962.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/38823.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    },
+    {
+     "id": "f140k:test/real/65684.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/test"
+    }
+   ],
+   "test: own_kyc_real": [
+    {
+     "id": "kyc:Khushi:0",
+     "label": 0,
+     "segment": "Khushi",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Khushi:1",
+     "label": 0,
+     "segment": "Khushi",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Khushi:2",
+     "label": 0,
+     "segment": "Khushi",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Khushi:3",
+     "label": 0,
+     "segment": "Khushi",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Khushi:4",
+     "label": 0,
+     "segment": "Khushi",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Khushi:5",
+     "label": 0,
+     "segment": "Khushi",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Khushi:6",
+     "label": 0,
+     "segment": "Khushi",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Khushi:7",
+     "label": 0,
+     "segment": "Khushi",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Khushi:8",
+     "label": 0,
+     "segment": "Khushi",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Khushi:9",
+     "label": 0,
+     "segment": "Khushi",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Khushi:10",
+     "label": 0,
+     "segment": "Khushi",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Khushi:11",
+     "label": 0,
+     "segment": "Khushi",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Phukesh:0",
+     "label": 0,
+     "segment": "Phukesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Phukesh:1",
+     "label": 0,
+     "segment": "Phukesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Phukesh:2",
+     "label": 0,
+     "segment": "Phukesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Phukesh:3",
+     "label": 0,
+     "segment": "Phukesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Phukesh:4",
+     "label": 0,
+     "segment": "Phukesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Phukesh:5",
+     "label": 0,
+     "segment": "Phukesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Phukesh:6",
+     "label": 0,
+     "segment": "Phukesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Phukesh:7",
+     "label": 0,
+     "segment": "Phukesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Phukesh:8",
+     "label": 0,
+     "segment": "Phukesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Phukesh:9",
+     "label": 0,
+     "segment": "Phukesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Phukesh:10",
+     "label": 0,
+     "segment": "Phukesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Phukesh:11",
+     "label": 0,
+     "segment": "Phukesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Rakesh:0",
+     "label": 0,
+     "segment": "Rakesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Rakesh:1",
+     "label": 0,
+     "segment": "Rakesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Rakesh:2",
+     "label": 0,
+     "segment": "Rakesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Rakesh:3",
+     "label": 0,
+     "segment": "Rakesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Rakesh:4",
+     "label": 0,
+     "segment": "Rakesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Rakesh:5",
+     "label": 0,
+     "segment": "Rakesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Rakesh:6",
+     "label": 0,
+     "segment": "Rakesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Rakesh:7",
+     "label": 0,
+     "segment": "Rakesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Rakesh:8",
+     "label": 0,
+     "segment": "Rakesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Rakesh:9",
+     "label": 0,
+     "segment": "Rakesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Rakesh:10",
+     "label": 0,
+     "segment": "Rakesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Rakesh:11",
+     "label": 0,
+     "segment": "Rakesh",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Sam:0",
+     "label": 0,
+     "segment": "Sam",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Sam:1",
+     "label": 0,
+     "segment": "Sam",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Sam:2",
+     "label": 0,
+     "segment": "Sam",
+     "source": "own video_kyc_bonafide"
+    },
+    {
+     "id": "kyc:Sam:3",
+     "label": 0,
+     "segment": "Sam",
+     "source": "own video_kyc_bonafide"
+    }
+   ],
+   "train": [
+    {
+     "id": "f140k:train/fake/KTGSWG9IAU.jpg",
+     "label": 1,
+     "segment": "fake",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/42257.jpg",
+     "label": 0,
+     "segment": "real+laundered",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/fake/OFQRZ9NM3B.jpg",
+     "label": 1,
+     "segment": "fake",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/fake/MY4JQWRCYW.jpg",
+     "label": 1,
+     "segment": "fake",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/fake/2A1KB6G60I.jpg",
+     "label": 1,
+     "segment": "fake",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/65638.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/54257.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/48448.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/68856.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/53442.jpg",
+     "label": 0,
+     "segment": "real+laundered",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/fake/3TKIILMGUZ.jpg",
+     "label": 1,
+     "segment": "fake",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/fake/CPSPH4XDUE.jpg",
+     "label": 1,
+     "segment": "fake",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/15861.jpg",
+     "label": 0,
+     "segment": "real+laundered",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/fake/P74PLPAEOG.jpg",
+     "label": 1,
+     "segment": "fake",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/44754.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/fake/W1B7I8DFAU.jpg",
+     "label": 1,
+     "segment": "fake",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/27579.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/00060.jpg",
+     "label": 0,
+     "segment": "real+laundered",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/fake/ZD8AKG0UGH.jpg",
+     "label": 1,
+     "segment": "fake",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/62588.jpg",
+     "label": 0,
+     "segment": "real+laundered",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/25081.jpg",
+     "label": 0,
+     "segment": "real+laundered",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/20179.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/62728.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/fake/VVILHWRN79.jpg",
+     "label": 1,
+     "segment": "fake",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/09764.jpg",
+     "label": 0,
+     "segment": "real+laundered",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/55344.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/69739.jpg",
+     "label": 0,
+     "segment": "real+laundered",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/fake/LDY5XN4AYD.jpg",
+     "label": 1,
+     "segment": "fake",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/02155.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/18550.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/fake/H932MCKEU5.jpg",
+     "label": 1,
+     "segment": "fake",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/fake/KKFKYF7QTN.jpg",
+     "label": 1,
+     "segment": "fake",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/05255.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/39208.jpg",
+     "label": 0,
+     "segment": "real+laundered",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/21804.jpg",
+     "label": 0,
+     "segment": "real+laundered",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/17578.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/fake/KX62JV1UR8.jpg",
+     "label": 1,
+     "segment": "fake",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/50343.jpg",
+     "label": 0,
+     "segment": "real",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/09003.jpg",
+     "label": 0,
+     "segment": "real+laundered",
+     "source": "faces140k/train"
+    },
+    {
+     "id": "f140k:train/real/31827.jpg",
+     "label": 0,
+     "segment": "real+laundered",
+     "source": "faces140k/train"
+    }
+   ]
+  },
+  "notes": []
+ },
+ "curves": {
+  "loss": {
+   "train": [
+    [
+     1,
+     0.6475356370608012
+    ],
+    [
+     2,
+     0.3993805623849233
+    ],
+    [
+     3,
+     0.3117767196893692
+    ],
+    [
+     4,
+     0.24186055902640025
+    ],
+    [
+     5,
+     0.20047325253486634
+    ],
+    [
+     6,
+     0.16782986346880596
+    ],
+    [
+     7,
+     0.14955672669410705
+    ],
+    [
+     8,
+     0.1415922244389852
+    ],
+    [
+     9,
+     0.11702610599994659
+    ],
+    [
+     10,
+     0.11294217681884766
+    ],
+    [
+     11,
+     0.10077609280745188
+    ],
+    [
+     12,
+     0.09228302236398062
+    ],
+    [
+     13,
+     0.0866156660715739
+    ],
+    [
+     14,
+     0.08561938059329986
+    ],
+    [
+     15,
+     0.0868905763477087
+    ]
+   ],
+   "val": [
+    [
+     1,
+     0.6498249769210815
+    ],
+    [
+     2,
+     0.5039783716201782
+    ],
+    [
+     3,
+     0.40828216075897217
+    ],
+    [
+     4,
+     0.3374388515949249
+    ],
+    [
+     5,
+     0.2933342456817627
+    ],
+    [
+     6,
+     0.2573339641094208
+    ],
+    [
+     7,
+     0.234011709690094
+    ],
+    [
+     8,
+     0.2293751835823059
+    ],
+    [
+     9,
+     0.2039874643087387
+    ],
+    [
+     10,
+     0.19328205287456512
+    ],
+    [
+     11,
+     0.1881858855485916
+    ],
+    [
+     12,
+     0.19189493358135223
+    ],
+    [
+     13,
+     0.2088230848312378
+    ],
+    [
+     14,
+     0.19761402904987335
+    ],
+    [
+     15,
+     0.17416764795780182
+    ]
+   ]
+  },
+  "val ROC-AUC": {
+   "val": [
+    [
+     1,
+     0.879312
+    ],
+    [
+     2,
+     0.9247039999999999
+    ],
+    [
+     3,
+     0.952832
+    ],
+    [
+     4,
+     0.9661280000000001
+    ],
+    [
+     5,
+     0.9747839999999999
+    ],
+    [
+     6,
+     0.981072
+    ],
+    [
+     7,
+     0.984272
+    ],
+    [
+     8,
+     0.9863040000000001
+    ],
+    [
+     9,
+     0.9875039999999999
+    ],
+    [
+     10,
+     0.988496
+    ],
+    [
+     11,
+     0.988704
+    ],
+    [
+     12,
+     0.989184
+    ],
+    [
+     13,
+     0.9888640000000001
+    ],
+    [
+     14,
+     0.989312
+    ],
+    [
+     15,
+     0.990032
+    ]
+   ]
+  },
+  "val EER (lower is better)": {
+   "val": [
+    [
+     1,
+     0.21599999999999997
+    ],
+    [
+     2,
+     0.15200000000000002
+    ],
+    [
+     3,
+     0.10399999999999998
+    ],
+    [
+     4,
+     0.08799999999999998
+    ],
+    [
+     5,
+     0.07599999999999998
+    ],
+    [
+     6,
+     0.060000000000000026
+    ],
+    [
+     7,
+     0.04400000000000002
+    ],
+    [
+     8,
+     0.03800000000000002
+    ],
+    [
+     9,
+     0.03600000000000002
+    ],
+    [
+     10,
+     0.042000000000000016
+    ],
+    [
+     11,
+     0.04000000000000002
+    ],
+    [
+     12,
+     0.03600000000000002
+    ],
+    [
+     13,
+     0.04400000000000002
+    ],
+    [
+     14,
+     0.04600000000000002
+    ],
+    [
+     15,
+     0.04400000000000002
+    ]
+   ]
+  }
+ },
+ "metrics": {
+  "test_sets": {
+   "faces140k_test": {
+    "n": 1000,
+    "n_pos": 500,
+    "threshold_from": "all validation",
+    "recall_at_global_val_threshold": 0.69,
+    "roc_auc": 0.9829399999999999,
+    "pr_auc": 0.9810039764857513,
+    "eer": 0.06399999999999997,
+    "recall_at_1pct_fpr": 0.69,
+    "fpr_at_val_1pct_threshold": 0.012,
+    "recall_at_0.1pct_fpr": 0.534,
+    "segments": {
+     "fake": {
+      "n_fraud": 500,
+      "recall": 0.69
+     }
+    }
+   },
+   "faces140k_laundered": {
+    "n": 1000,
+    "n_pos": 500,
+    "threshold_from": "all validation",
+    "recall_at_global_val_threshold": 0.0,
+    "roc_auc": 0.911068,
+    "pr_auc": 0.9056230515437178,
+    "eer": 0.16900000000000004,
+    "recall_at_1pct_fpr": 0.0,
+    "fpr_at_val_1pct_threshold": 0.0,
+    "recall_at_0.1pct_fpr": 0.0,
+    "segments": {
+     "fake": {
+      "n_fraud": 500,
+      "recall": 0.0
+     }
+    }
+   },
+   "own_kyc_real": {
+    "n": 72,
+    "n_pos": 0,
+    "note": "genuine only: false-alarm rate at the validation threshold",
+    "fpr_at_val_1pct_threshold": 0.0
+   }
+  },
+  "threshold_val_1pct_fpr": 0.9578734040270315,
+  "threshold_val_0_1pct_fpr": 0.9815805554399953,
+  "pr_auc": 0.9810039764857513,
+  "roc_auc": 0.9829399999999999,
+  "eer": 0.06399999999999997,
+  "primary_test_set": "faces140k_test",
+  "recall_at_1pct_fpr": 0.69,
+  "recall_at_0.1pct_fpr": 0.534,
+  "operating_points": {
+   "best_f1_on_val": {
+    "threshold": 0.7142080664634705,
+    "precision": 0.9476987447698745,
+    "recall": 0.906,
+    "f1": 0.9263803680981596,
+    "false_positive_rate": 0.05,
+    "tp": 453,
+    "fp": 25,
+    "fn": 47,
+    "tn": 475
+   },
+   "fpr_1pct_on_val": {
+    "threshold": 0.9578734040270315,
+    "precision": 0.9829059829059829,
+    "recall": 0.69,
+    "f1": 0.8108108108108107,
+    "false_positive_rate": 0.012,
+    "tp": 345,
+    "fp": 6,
+    "fn": 155,
+    "tn": 494
+   },
+   "fpr_0.1pct_on_val": {
+    "threshold": 0.9815805554399953,
+    "precision": 0.9888888888888889,
+    "recall": 0.534,
+    "f1": 0.6935064935064935,
+    "false_positive_rate": 0.006,
+    "tp": 267,
+    "fp": 3,
+    "fn": 233,
+    "tn": 497
+   }
+  },
+  "segments": {
+   "fake": {
+    "n_fraud": 500,
+    "recall": 0.69
+   }
+  }
+ },
+ "changes": [
+  {
+   "at": "07:59:10",
+   "text": "embedded 2,000 new train images with openai/clip-vit-base-patch32 (cached)"
+  },
+  {
+   "at": "07:59:16",
+   "text": "embedded 1,000 new train (laundered) images with openai/clip-vit-base-patch32 (cached)"
+  },
+  {
+   "at": "07:59:16",
+   "text": "added 1,000 laundered training faces (JPEG 50-75, 0.5-0.8x down/up-scale) to mimic a video call"
+  },
+  {
+   "at": "07:59:22",
+   "text": "embedded 500 new val images with openai/clip-vit-base-patch32 (cached)"
+  },
+  {
+   "at": "07:59:33",
+   "text": "embedded 1,000 new test images with openai/clip-vit-base-patch32 (cached)"
+  },
+  {
+   "at": "07:59:40",
+   "text": "embedded 1,000 new test (laundered) images with openai/clip-vit-base-patch32 (cached)"
+  },
+  {
+   "at": "07:59:41",
+   "text": "embedded 72 new own KYC frames images with openai/clip-vit-base-patch32 (cached)"
+  },
+  {
+   "at": "07:59:42",
+   "text": "head kept epoch 9 (best val EER 0.0360); encoder layers weighted most: L3 0.27, L2 0.25, L1 0.24"
+  }
+ ],
+ "diff_vs_previous": null,
+ "artifacts": {
+  "head": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\models\\v2\\face__smoke\\20261211-075827-face__smoke-255237.head.pt"
+ },
+ "version_id": "face__smoke-20261211-075942-8f8e",
+ "decision": "first version for this domain",
+ "error": null,
+ "notes": [],
+ "layer_weights": [
+  0.23791302740573883,
+  0.2413114756345749,
+  0.2491895854473114,
+  0.2715859115123749
+ ]
+}

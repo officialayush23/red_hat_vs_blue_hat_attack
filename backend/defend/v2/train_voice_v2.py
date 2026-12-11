@@ -465,8 +465,6 @@ def compare_v1(splits, tests, mva, yva, primary, held_cells, args, sources):
     """Score the v1 pretrained detector on the SAME validation and test clips and register it."""
     sys.path.insert(0, str(REPO_ROOT / "backend"))
     from defend.pretrained.voice_spoof_detector import VoiceSpoofDetector, MODEL_ID
-    import soundfile as sf
-    import tempfile
     det = VoiceSpoofDetector()
     with Run(kind="eval", domain="voice" + ("__smoke" if args.smoke else ""), name=f"v1 baseline {MODEL_ID}",
              model_family="v1_pretrained", tags=["deepfake", "voice", "baseline"]) as run:
@@ -474,16 +472,21 @@ def compare_v1(splits, tests, mva, yva, primary, held_cells, args, sources):
         for s in sources:
             run.data_source(**s)
 
+        det._ensure_loaded()
+        torch = det._torch
+
         def score(items):
+            # Decode in-process and feed the model directly. The old path wrote every clip to a
+            # NamedTemporaryFile that was still open and re-read it with librosa; on Windows that
+            # run died with a native access violation (exit -1073741819, 2026-12-11).
             out = []
             for it in items:
-                a = it["audio"]
-                if isinstance(a, (bytes, bytearray)):
-                    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
-                        sf.write(tf.name, crop(decode(a), args.max_seconds), SR)
-                        out.append(det.score(tf.name))
-                else:
-                    out.append(det.score(a))
+                w = crop(decode(it["audio"]), args.max_seconds)
+                inp = det._feature_extractor(w, sampling_rate=SR, return_tensors="pt", padding=True)
+                inp = {k: v.to(det.device) for k, v in inp.items()}
+                with torch.no_grad():
+                    pr = torch.nn.functional.softmax(det._model(**inp).logits, dim=-1)
+                out.append(float(pr[0, det._spoof_class_index].cpu()))
             return np.array(out, dtype=float)
         sv = score(splits["val"])
         sets = {name: {"scores": score(splits["test"][name]), "y": y, "segments": m["segment"].to_numpy(),

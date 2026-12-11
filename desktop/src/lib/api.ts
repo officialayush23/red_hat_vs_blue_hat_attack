@@ -92,7 +92,8 @@ export const DOMAIN_LABEL: Record<string, string> = {
   paysim: "PaySim · mobile money", ieee_cis: "IEEE-CIS · card not present", ulb_card: "ULB · European cards",
   baf: "BAF · account opening", elliptic: "Elliptic · bitcoin graph", ibm_aml: "IBM AML · laundering",
   voice: "Voice deepfake", face: "Synthetic face (KYC)", text: "Phishing / scam text", document: "Invoice tampering",
-  media: "Media datasets",
+  media: "Media datasets", ibm_aml_graph: "IBM AML · graph transformer", elliptic_graph: "Elliptic · graph transformer",
+  custom_tx: "Custom transactions", behaviour: "Behaviour (customer histories)", kyc_identity: "Video-KYC identity",
 }
 export const MEDIA_DOMAINS = ["voice", "face", "text", "document"]
 export const domainLabel = (d: string) => {
@@ -123,7 +124,15 @@ export interface RunDetail extends RunSummary {
   artifacts: Record<string, string>; error: string | null; notes: string[]
   top_features?: { feature: string; importance: number }[]; pr_curve?: { precision: number[]; recall: number[] }
   layer_weights?: number[]; bandit_posterior_before?: Record<string, number>
+  miss_analysis?: MissAnalysis[]
+  population_drift?: { n_features: number; n_major_shift: number; n_moderate_shift: number; score_psi_val_to_test: number; top: { feature: string; psi: number }[] }
 }
+export interface MissFinding { kind: string; severity?: "high" | "medium"; text: string }
+export interface MissAnalysis { set: string; n_fraud: number; threshold: number; recall?: number; median_score_missed?: number; findings: MissFinding[] }
+export interface CoverageCell { cell: string; recall: number | null; n: number; held_out: boolean | null; status: "caught" | "partial" | "missed" | "untested" }
+export interface CoverageFamily { family: string; detector: string | null; registry_domain: string | null; version_id: string | null; run_id: string | null
+  smoke: boolean; recall: number | null; n_cells: number; n_caught: number; n_partial: number; n_missed: number; n_untested: number
+  cells: CoverageCell[]; miss_analysis: MissAnalysis[] }
 export interface FeatureStat { feature: string; dtype: string; null_rate: number | null; mean?: number; std?: number; min?: number; p50?: number; max?: number; mean_fraud?: number | null; mean_legit?: number | null }
 export const fmtDur = (s: number | null | undefined) => (s == null ? "–" : s < 90 ? `${s.toFixed(0)}s` : s < 5400 ? `${(s / 60).toFixed(1)} min` : `${(s / 3600).toFixed(1)} h`)
 export const fmtVal = (v: unknown): string => {

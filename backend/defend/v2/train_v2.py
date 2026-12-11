@@ -196,13 +196,55 @@ def run_one(dom: domains.DomainData, feature_set: str, family: str, args) -> dic
         thr1 = threshold_at_fpr(s_va, y[va], 0.01)
         thr_op = threshold_at_fpr(s_va, y[va], 0.001)
         segments = segment_recall(s_te, y[te], dom.segments[te], thr_op)
+        # per-segment recall and mean score on VALIDATION: what an adaptive red team may look at
+        # (it must never choose its targets from the test set)
+        val_seg = segment_recall(s_va, y[va], dom.segments[va], thr_op)
+        for k_, v_ in val_seg.items():
+            m_ = (np.asarray(dom.segments[va]) == k_) & (y[va] == 1)
+            v_["mean_score"] = float(np.mean(s_va[m_])) if m_.any() else None
+        run.set(val_segments=val_seg)
         # PR curve points (decimated) for the UI
         from sklearn.metrics import precision_recall_curve
         pr, rc, _ = precision_recall_curve(y[te], s_te)
         step = max(1, len(pr) // 200)
         run.set(pr_curve={"precision": pr[::step].tolist(), "recall": rc[::step].tolist()})
 
+        try:
+            from explain_misses import explain
+            run.set(miss_analysis=[explain("test", s_te, y[te], thr_op, roc_auc=report["roc_auc"], n_val_pos=int(y[va].sum()),
+                                           n_val_neg=int((y[va] == 0).sum()), threshold_from="validation, 0.1% false-alarm rate",
+                                           segments=segments)])
+        except Exception as e:
+            run.data_note(f"miss analysis not computed: {e}")
+
+        # population drift: did the inputs (and the model's scores) shift between the training
+        # period and the test period? PSI > 0.25 = major shift, 0.1-0.25 = moderate.
+        try:
+            from graph_features import drift_report, psi
+            dr = drift_report(X.iloc[tr], X.iloc[te])
+            dr["score_psi_val_to_test"] = round(psi(s_va, s_te), 4)
+            run.set(population_drift=dr)
+            run.metrics(drift_score_psi=dr["score_psi_val_to_test"], drift_n_major_features=dr["n_major_shift"])
+            top = ", ".join(f"{x['feature']} {x['psi']:.2f}" for x in dr["top"][:5])
+            run.data_note(f"population drift train->test: {dr['n_major_shift']} features with major shift (PSI>0.25), "
+                          f"{dr['n_moderate_shift']} moderate; score PSI val->test {dr['score_psi_val_to_test']}; top: {top}")
+        except Exception as e:                    # drift monitoring must never break training
+            run.data_note(f"population drift not computed: {e}")
+
         adversarial = None
+        held_segs = {k: v for k, v in segments.items() if k.endswith("[held-out]")}
+        if not len(adv) and held_segs:
+            # generated domains (behaviour) keep held-out attack cells in the frozen TEST period
+            # instead of a probe set: report them as the adversarial measure, so the promotion
+            # rule's "adversarial gain" can reward a model that catches unseen variants
+            n_h = sum(v["n_fraud"] for v in held_segs.values())
+            adversarial = {"threshold": "fpr_0.1pct_on_val", "source": "held-out cells in the test period",
+                           "n_probe_fraud_rows": int(n_h),
+                           "recall_at_fpr_0.1pct": sum(v["recall"] * v["n_fraud"] for v in held_segs.values()) / n_h,
+                           "recall_held_out_cells": sum(v["recall"] * v["n_fraud"] for v in held_segs.values()) / n_h,
+                           "recall_train_cells": None,
+                           "per_cell": {k: {"n": v["n_fraud"], "recall": v["recall"]} for k, v in held_segs.items()}}
+            run.metrics(adversarial_recall=adversarial["recall_at_fpr_0.1pct"])
         if len(adv):
             import redteam
             rt = redteam.get(dom.name)
@@ -261,7 +303,7 @@ def run_one(dom: domains.DomainData, feature_set: str, family: str, args) -> dic
                 actions.append(f"feature set {champ.get('feature_set')} -> {feature_set}")
         for a in actions:
             run.change(a)
-        if adversarial and not smoke and args.augment is not None:
+        if adversarial and len(adv) and not smoke and args.augment is not None:
             import redteam
             for a in redteam.get(dom.name).update_from_probe(adversarial["per_cell"]):
                 run.change(a)

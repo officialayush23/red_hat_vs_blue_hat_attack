@@ -5,7 +5,7 @@ import { ArrowLeftIcon, RotateCwIcon } from "lucide-react"
 
 import { Button, Card, Chip, Empty, ErrorNote, Note, PageHeader, Segmented, Skeleton, Table, cn, type Tone } from "@/components/ui"
 import { WORKSPACES } from "@/components/shell"
-import { domainLabel, fmtDur, fmtVal, pct, useApi, type Preview, type RunDetail, type RunSummary } from "@/lib/api"
+import { domainLabel, fmtDur, fmtVal, pct, useApi, type MissAnalysis, type Preview, type RunDetail, type RunSummary } from "@/lib/api"
 
 const KIND_TONE: Record<string, Tone> = { train: "blue", smoke: "nc", eval: "phys", redteam: "fail", acquire: "retake" }
 const STATUS_TONE: Record<string, Tone> = { succeeded: "pass", failed: "fail", running: "review" }
@@ -90,6 +90,25 @@ export function RunsPage() {
 }
 
 /* ============================================================== detail */
+export function MissCard({ items }: { items: MissAnalysis[] }) {
+  return (
+    <Card title="Why attacks were missed" subtitle="Computed from this run's own numbers, rule by rule; nothing here is generated text">
+      <div className="space-y-4">
+        {items.map((m) => (
+          <div key={m.set}>
+            <div className="mb-1 flex items-center gap-2 text-[13px] font-medium">{m.set}{m.recall != null ? <Chip tone={m.recall >= 0.9 ? "pass" : m.recall >= 0.5 ? "review" : "fail"}>{pct(m.recall)} caught</Chip> : null}</div>
+            <ul className="space-y-1.5">
+              {m.findings.map((f, i) => (
+                <li key={i} className={cn("rounded-xl px-3 py-2 text-[13px]", f.severity === "high" ? "bg-(--fail-bg)" : f.severity === "medium" ? "bg-(--review-bg)" : "bg-(--soft)")}>{f.text}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </Card>
+  )
+}
+
 function KV({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
     <dl className="grid grid-cols-[minmax(140px,max-content)_1fr] gap-x-6 gap-y-2 text-[13px]">
@@ -287,6 +306,13 @@ export function RunDetailPage() {
 
       {tab === "results" ? (
         <div className="grid gap-(--space-grid) xl:grid-cols-2">
+          {r.miss_analysis?.length ? <div className="xl:col-span-2"><MissCard items={r.miss_analysis} /></div> : null}
+          {r.population_drift ? (
+            <Card title="Drift between training and test" subtitle="Population Stability Index: above 0.25 is a major shift, 0.1 to 0.25 moderate">
+              <p className="mb-3 text-[13px]">{r.population_drift.n_major_shift} features with a major shift, {r.population_drift.n_moderate_shift} moderate; model score PSI validation → test {r.population_drift.score_psi_val_to_test}</p>
+              <Table head={["Feature", "PSI"]}>{r.population_drift.top.map((x) => <tr key={x.feature}><td className="ee-mono text-xs">{x.feature}</td><td className={x.psi > 0.25 ? "text-fail tabular-nums" : "tabular-nums"}>{x.psi.toFixed(3)}</td></tr>)}</Table>
+            </Card>
+          ) : null}
           {Object.keys(ops).length ? (
             <Card title="Operating points on the test set" subtitle="Each threshold was picked on validation and applied unchanged to test">
               <Table head={["Threshold rule", "Precision", "Recall", "F1", "False alarms", "TP / FP / FN"]}>

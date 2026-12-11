@@ -240,3 +240,65 @@ streams the episode timeline live.
 **Verified in the cloud sandbox (smoke):** catalog of 27,745 cases built from Supabase in 54 s; a 591-case mixed dataset (5 families, shuffled) built with 231/231 media downloaded; the text trainer ran on it; all new endpoints return 200; the four pages render against real data. Not verified: the PS1 on Windows (no PowerShell here) and the Windows installer build.
 
 **Document OCR robustness (smoke, 150 per split):** upscaling to ~1600 px with autocontrast and unsharp before OCR, plus QR decoding at more scales with adaptive / Otsu binarisation. On the laundered test (JPEG 60-80, resize, blur) ROC-AUC went from 0.926 to 0.984 and recall at the validation 1%-FPR threshold went from 44% to 69%. The clean held-out test stayed at ROC 1.000 / recall 100%. Cost: feature extraction is about 3x slower (the run took 39 min on the sandbox CPU). The run is registered as not comparable, because the earlier champion used a different test sample.
+
+## Pass 7 (2026-12-11): hybrid graph transformer (`train_gnn_v2.py`)
+
+**Status before this pass:** no GNN in v2. The v1 GraphSAGE (IBM AML recall 0.075, our rings 5/2,580) stays experimental and out of fusion.
+
+**What the literature says (read 2026-12-11)**
+- *FraudGT* (Lin, Guo, Zhu, Mitchell, Altman, Shun; ICAIF 2024; code github.com/junhongmit/FraudGT): a graph transformer whose attention covers graph neighbours only. It adds a learned edge-feature attention bias, a sigmoid edge gate on every message and edge-representation updates, plus Multi-GNN's reverse message passing, ports and ego IDs. Reported minority F1 on IBM AML HI-Small: Multi-FraudGT 76.1, PE-FraudGT 76.4, Multi-PNA 68.2, XGBoost + graph features 63.2. It also needs smaller sampled neighbourhoods than Multi-PNA.
+- *Multi-GNN* (Egressy et al., AAAI 2024): reverse message passing, port numbering and ego IDs make GNNs provably more expressive on directed multigraphs.
+- *ST-CGNN* (Shi & Tang, Scientific Reports 16:25068, June 2026): a continuous-time heterogeneous graph with relation-specific temporal decay, a hard-negative contrastive regulariser and an evidential (Dirichlet) triage head, which turn screening into risk-managed triage. The full text could not be fetched (fetch-service limit), so the exact loss weights are not known; our versions of the three parts follow the abstract and standard EDL (Sensoy et al. 2018).
+- *BlazingAML* (2026) notes that feature mining + XGBoost is still far cheaper. The honest comparison is therefore GNN *on top of* trees, not GNN instead of trees.
+
+**What `train_gnn_v2.py` does**
+- Edge-gated graph transformer layers (FraudGT) with reverse MP and ports (Multi-GNN), per-relation learnable temporal decay on attention (ST-CGNN; relation = payment format), an evidential head giving p(fraud) and uncertainty u = 2/S, and a hard-negative supervised contrastive loss (anchors = fraud, negatives = the legitimate items the model currently scores highest).
+- IBM AML: edge classification, chronological 60/20/20 by edge time (the FraudGT/Multi-GNN protocol). Mini-batches are time windows: target edges plus every edge in the previous `--lookback-hours`, never a later edge. Pure torch, no torch-scatter/pyg-lib needed (Windows-friendly). Elliptic: node classification, steps 1-30 train, 31-34 val, 35-49 test.
+- Same run: a LightGBM on tabular + causal account features, the graph transformer, and a late-fusion **hybrid** (logistic regression on both logits + uncertainty, fitted on the earlier half of validation). All three are registered on the same frozen test set, so the Improvement page shows baseline → GNN → hybrid.
+- Ablation flags: `--no-decay --no-contrastive --no-evidential --no-reverse --no-ports --no-hybrid`.
+- Not implemented: ego IDs (they need per-target subgraphs, not time windows).
+
+**Verified:** functional test on mock data only (cloud sandbox CPU). The full pipeline runs, logs and registers. Mock numbers mean nothing. Real results need the laptop run: `train_gnn_v2.py --dataset ibm_aml` (expected 30-60 min on the RTX 3050) and `--dataset elliptic`.
+
+## Pass 8 (2026-12-11): graph-pattern trees and behaviour drift as the primary path
+
+- **Decision (user):** the primary graph path is graph-pattern features + gradient-boosted trees, not a GNN. `train_gnn_v2.py` stays in the repo as a challenger that the registry can compare.
+- **Evidence:** on IBM AML HI-Small, IBM's Graph Feature Preprocessor + XGBoost reached minority F1 64.8, vs 56.8 for PNA, the best GNN in that paper (Blanuša et al., ICAIF 2024). FraudGT (76.1) is higher still, so trees are not best in every comparison. The registry decides on our own runs.
+- **`graph_features.py`** (numba, causal, verified exactly against brute force on 82 random edges; 2M edges in 1.5 s):
+  - GFP-style pattern features: fan-in/out, gather-scatter, scatter-gather paths, temporal 2- and 3-cycles, window flow statistics, pass-through ratio, time since the sender last received money;
+  - dual-timescale behaviour-drift features per entity: amount drift, regime shift, own z-score, gap vs usual, velocity shift, hour deviation, new counterparty;
+  - a population-drift monitor (PSI per feature and on the score), now logged by every `train_v2.py` run.
+- **Wired into** PaySim (graph on nameOrig→nameDest plus sender/receiver drift), IBM AML (graph plus sender/receiver drift) and IEEE-CIS (drift per card uid). New feature sets `<base>+graph+drift`, `<base>+graph` and `<base>+drift` are each an ablation; the old sets are unchanged.
+- **Finding (mock data):** cumulative-count features (`*_n_prev`, `n_prior`) show major PSI drift by construction, because they grow over time. Windowed features do not. Watch this on real data.
+- **Coverage gap found in the generated data:** the transaction-style families in Supabase (transaction_fraud, account_takeover, synthetic_identity, mule_network) contain fraud rows only, with 21 customers. Their rows carry no timestamp beyond hour, no device, no location and no beneficiary. The account-takeover attributes `device=new`, `location=new` and `beneficiary_change` exist only as labels in `mutation_params`, not as fields a detector can see. These attacks cannot be detected *as designed* until the generator emits customer histories (legitimate baseline + attack) with those fields.
+
+## Pass 9 (2026-12-11): behaviour generator, identity-swap check, "why missed", coverage
+
+- **`redteam_behaviour.py`** (the generator fix):
+  - customers with 90 days of legitimate history built from their stored baselines (12 of the 21 Supabase customers have one; the rest are sampled to the same shape);
+  - legitimate change included on purpose: new phones, new payees, occasional gift cards / travel / big purchases, accounts opened mid-period;
+  - the 4 transaction families are injected with every mutation cell of the v1 split policy (68 cells), with raw device / location / beneficiary / timestamp fields and nothing pre-engineered;
+  - held-out cells occur only in the test period, asserted in code.
+- **Behaviour model** (`train_v2.py --domain behaviour`), first smoke run:
+  - all features PR-AUC 0.996; raw fields only 0.841;
+  - recall at the 0.1% false-alarm operating point: account takeover 74% (held-out cell "trusted location + gradual ramp", run half the time from the victim's own device: 67%), the other three families 100% in this sample.
+  - **Caveat:** we wrote the generator and the detector. The test that matters is the held-out cells and the adaptive loop making them harder.
+- **`train_kyc_v2.py`:** identity swap = face verification (FaceNet / VGGFace2) of the reference photo against the best-matching frame of the call. Threshold set on LFW train pairs.
+  - Smoke results (400 pairs, no face detector in the sandbox): LFW test ROC-AUC 0.995, laundered 0.998.
+  - Own KYC: 12 cases, ROC-AUC 1.0, but only 1 of 6 impostors caught at the LFW-derived threshold. This is a calibration problem, not a separation problem.
+  - Does not catch face-swap deepfakes of the customer; that needs FaceForensics++ / Celeb-DF (released on request).
+- **`explain_misses.py`:** rule-based "why it was missed" for every run (threshold vs separation problem, small validation, unseen variants, weakest cells). Shown on each run's Results tab and on the new **Coverage** page.
+- **Coverage page and `/v2/coverage`:** all 8 families, every variant, caught / partly / missed / untested, from the newest test set of each detector.
+
+## Pass 10 (2026-12-11): adaptive red team vs the behaviour model
+
+- **Generator:** an evasion knob (0 to 1) per attack. A patient attacker uses the victim's own device more often, stays inside normal hours and amounts, ramps more slowly, and builds more camouflage history. Every scenario has its own RNG, so the base set and its frozen test period are identical across rounds. Extra rounds go into the training period only, and generating for a held-out cell is refused.
+- **`adaptive_behaviour.py`:** train → per-cell recall and mean score on VALIDATION (never test) → Thompson sampling with each family's best-sampled cell guaranteed a slot → raise evasion by 0.25 on the chosen cells → generate → retrain.
+- **First run** (cloud sandbox, 1,500 customers, 3 rounds; the change between rounds is small and not stable):
+  - held-out recall by round: 0.869, 0.887, 0.909, 0.889;
+  - the weakest held-out cell (account takeover, trusted location, gradual ramp): 52%, 58%, 66%, 58%;
+  - test PR-AUC stays 0.994-0.995;
+  - the registry promoted none of the rounds (best gain +0.04 on held-out, rule needs +0.05).
+  - **Finding:** harder variants of the *seen* cells help the unseen one only a little. The likely missing signal is the attacker's device/location behaving like the victim's while the payee is new, i.e. features about the payee (new, just added, then the target of a ramp).
+- **Registry fix:** when the data itself changes (different source fingerprints), the first version on the new test set starts a new lineage, labelled as a new baseline, not an improvement. Before this, a regenerated dataset could never be promoted again.
+- **`build_app.ps1`:** stops the running app, deletes old installers and exes (`dist_app`, bundle, old exe, web build), rebuilds and copies one installer plus `FraudShield.exe`. The app version is bumped to 0.3.0.

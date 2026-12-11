@@ -1,0 +1,7 @@
+[run] 20261211-075318-ibm_aml__smoke-17ffe6 · smoke · ibm_aml__smoke · lightgbm / no_account_history
+=== ibm_aml / no_account_history / lightgbm: 9 features | train 209,852 (185 fraud, 0 synthetic) | val 44,771 | test 45,377 | probes 0
+[200]	train's average_precision: 0.167712	val's average_precision: 0.0299402
+[change] feature set full -> no_account_history
+[test] ROC-AUC 0.9389  PR-AUC 0.1038 (random 0.0022)  recall@0.1%FPR 0.1414  best_iter 145  3s
+[registry] ibm_aml__smoke-20261211-075322-abb0: test set differs from the champion's (different data range or --nrows); not comparable, champion kept
+[run] 20261211-075318-ibm_aml__smoke-17ffe6 succeeded in 3.7s

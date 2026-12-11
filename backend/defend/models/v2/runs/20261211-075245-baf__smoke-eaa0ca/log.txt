@@ -1,0 +1,8 @@
+[run] 20261211-075245-baf__smoke-eaa0ca · smoke · baf__smoke · lightgbm / no_device
+=== baf / no_device / lightgbm: 27 features | train 202,839 (1,972 fraud, 0 synthetic) | val 35,905 | test 61,256 | probes 0
+[200]	train's average_precision: 0.728797	val's average_precision: 0.148846
+[400]	train's average_precision: 0.96835	val's average_precision: 0.146126
+[change] feature set full -> no_device
+[test] ROC-AUC 0.8685  PR-AUC 0.1614 (random 0.0151)  recall@0.1%FPR 0.0669  best_iter 201  8s
+[registry] baf__smoke-20261211-075255-4472: kept champion: PR-AUC -0.0330, recall@0.1%FPR -0.0119 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)
+[run] 20261211-075245-baf__smoke-eaa0ca succeeded in 9.3s

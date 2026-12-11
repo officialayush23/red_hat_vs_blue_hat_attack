@@ -102,6 +102,8 @@ def evaluate_sets(run, sets: dict, val_scores, y_val, primary: str, held_out_cel
     thr1_global = threshold_at_fpr(val_scores, y_val, 0.01)
     thr01 = threshold_at_fpr(val_scores, y_val, 0.001)
     out, primary_report, adversarial = {}, None, None
+    from explain_misses import explain
+    misses = []
     for name, s in sets.items():
         sc, y = np.asarray(s["scores"]), np.asarray(s["y"]).astype(int)
         # Per-source calibration: a test set may carry the validation slice from ITS OWN source
@@ -116,6 +118,8 @@ def evaluate_sets(run, sets: dict, val_scores, y_val, primary: str, held_out_cel
             if y.sum():
                 out[name] = {"n": int(len(y)), "n_pos": int(y.sum()), "note": "attacks only: recall at the validation threshold",
                              "recall_at_1pct_fpr": float((sc >= thr1).mean())}
+                misses.append(explain(name, sc, y, thr1, n_val_pos=int(yv.sum()), n_val_neg=int((yv == 0).sum()),
+                                      threshold_from=cal_src))
             else:
                 out[name] = {"n": int(len(y)), "n_pos": 0, "note": "genuine only: false-alarm rate at the validation threshold",
                              "fpr_at_val_1pct_threshold": float((sc >= thr1).mean())}
@@ -135,6 +139,7 @@ def evaluate_sets(run, sets: dict, val_scores, y_val, primary: str, held_out_cel
         out[name] = m
         if name == primary:
             primary_report = rep
+        per = None
         if s.get("cells") is not None and held_out_cells is not None:
             cells = np.asarray(s["cells"])
             per = {}
@@ -150,6 +155,9 @@ def evaluate_sets(run, sets: dict, val_scores, y_val, primary: str, held_out_cel
             adversarial = {"threshold": "fpr_1pct_on_val", "set": name, "per_cell": per,
                            "recall_at_fpr_0.1pct": pooled(list(per)), "recall_held_out_cells": pooled(held),
                            "recall_train_cells": pooled(seen), "n_probe_fraud_rows": int(y.sum())}
+        misses.append(explain(name, sc, y, thr1, roc_auc=rep["roc_auc"], n_val_pos=int(yv.sum()), n_val_neg=int((yv == 0).sum()),
+                              threshold_from=cal_src, cells=per, held_out=held_out_cells, segments=m.get("segments")))
+    run.set(miss_analysis=misses)
     run.metrics(test_sets=out, threshold_val_1pct_fpr=thr1_global, threshold_val_0_1pct_fpr=thr01)
     if primary_report is not None:
         op = primary_report["operating_points"]

@@ -1,0 +1,3593 @@
+{
+ "run_id": "20261211-075945-document__smoke-ed1412",
+ "kind": "smoke",
+ "domain": "document__smoke",
+ "name": "forensics_lgbm+content (invoice tampering)",
+ "model_family": "forensics_lgbm+content",
+ "tags": [
+  "document",
+  "forensics"
+ ],
+ "status": "succeeded",
+ "started_at": "2026-12-11T07:59:45",
+ "ended_at": "2026-12-11T08:03:17",
+ "duration_s": 209.6,
+ "command": "python.exe D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\v2\\train_document_v2.py --smoke --max-per-split 150",
+ "git": {
+  "commit": "bd8135b0",
+  "dirty": true
+ },
+ "env": {
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "machine": "AYUSH",
+  "cpu_count": 12,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "packages": {
+   "numpy": "1.26.4",
+   "pandas": "3.0.5",
+   "scikit-learn": "1.9.0",
+   "lightgbm": "4.7.0",
+   "xgboost": "3.2.0",
+   "catboost": "1.2.10",
+   "torch": "2.2.2+cu121",
+   "transformers": "5.0.0",
+   "librosa": "0.11.0",
+   "fastapi": "0.141.1"
+  },
+  "where": "laptop (AYUSH)"
+ },
+ "params": {
+  "with_v1_ocr": false,
+  "content_features": true,
+  "launder_train": true,
+  "block": 32,
+  "max_per_split": 150,
+  "hp.objective": "binary",
+  "hp.learning_rate": 0.03,
+  "hp.num_leaves": 15,
+  "hp.min_child_samples": 10,
+  "hp.feature_fraction": 0.8,
+  "hp.bagging_fraction": 0.8,
+  "hp.bagging_freq": 1,
+  "hp.lambda_l2": 1.0,
+  "hp.verbose": -1,
+  "hp.seed": 42,
+  "hp.metric": "average_precision",
+  "best_iteration": 40
+ },
+ "data": {
+  "sources": [
+   {
+    "kind": "own_generated",
+    "name": "FraudShield generated invoices (attacks + bonafide)",
+    "rows": 386,
+    "fraud_rows": 275,
+    "held_out_cells": [
+     "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "bank_account=tampered|qr_payload=tampered"
+    ],
+    "fingerprint": "own_docs:386"
+   }
+  ],
+  "splits": {
+   "train": {
+    "n": 300,
+    "n_pos": 176,
+    "pos_rate": 0.5866666666666667
+   },
+   "val": {
+    "n": 86,
+    "n_pos": 52,
+    "pos_rate": 0.6046511627906976
+   },
+   "test: own": {
+    "n": 150,
+    "n_pos": 135,
+    "pos_rate": 0.9
+   },
+   "test: own_laundered": {
+    "n": 150,
+    "n_pos": 135,
+    "pos_rate": 0.9
+   }
+  },
+  "features": [
+   {
+    "feature": "ela_block_mean",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.14696026729922215,
+    "std": 0.024078208259593902,
+    "min": 0.06570633133133133,
+    "p50": 0.1528629036836846,
+    "max": 0.19559097290039062,
+    "mean_fraud": 0.14871868431692206,
+    "mean_legit": 0.1444644495966803
+   },
+   {
+    "feature": "ela_block_std",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.3387077416991482,
+    "std": 0.06260679000052086,
+    "min": 0.1372483637693344,
+    "p50": 0.3708410495473539,
+    "max": 0.43700445094649415,
+    "mean_fraud": 0.3431682574596399,
+    "mean_legit": 0.33237668707135365
+   },
+   {
+    "feature": "ela_block_p99",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 1.38207431640625,
+    "std": 0.2601037268937171,
+    "min": 0.5284570312499999,
+    "p50": 1.4921875,
+    "max": 1.9290722656250006,
+    "mean_fraud": 1.404303311434659,
+    "mean_legit": 1.350523484753024
+   },
+   {
+    "feature": "ela_block_max",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 1.6114518229166668,
+    "std": 0.3105878243905925,
+    "min": 0.6455078125,
+    "p50": 1.7099609375,
+    "max": 2.1748046875,
+    "mean_fraud": 1.637451171875,
+    "mean_legit": 1.5745495211693548
+   },
+   {
+    "feature": "ela_block_max_over_median",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 1611451.8229166667,
+    "std": 310587.8243905925,
+    "min": 645507.8125,
+    "p50": 1709960.9375,
+    "max": 2174804.6875,
+    "mean_fraud": 1637451.171875,
+    "mean_legit": 1574549.521169355
+   },
+   {
+    "feature": "ela_block_top1pct_over_median",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 1493485.230942018,
+    "std": 283750.1762800502,
+    "min": 563693.5763888889,
+    "p50": 1579740.0841346155,
+    "max": 2044122.8693181816,
+    "mean_fraud": 1517662.6842728471,
+    "mean_legit": 1459168.8455692285
+   },
+   {
+    "feature": "ela_global_mean",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.14155708019932112,
+    "std": 0.02274211132888322,
+    "min": 0.06289922446012497,
+    "p50": 0.14650646597146988,
+    "max": 0.1930064558982849,
+    "mean_fraud": 0.14319683179597964,
+    "mean_legit": 0.13922969083632192
+   },
+   {
+    "feature": "noise_block_var_mean",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 189.30846339548464,
+    "std": 103.29264778961965,
+    "min": 25.842488104423868,
+    "p50": 230.54093573322743,
+    "max": 308.2121489768804,
+    "mean_fraud": 191.39650936125716,
+    "mean_legit": 186.3447852505172
+   },
+   {
+    "feature": "noise_block_var_std",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 458.002943799427,
+    "std": 258.7012048591582,
+    "min": 69.76737184262419,
+    "p50": 547.6872893080762,
+    "max": 734.5754168230561,
+    "mean_fraud": 462.1352425771562,
+    "mean_legit": 452.13774553426305
+   },
+   {
+    "feature": "noise_block_var_p99",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 2057.798233365885,
+    "std": 1067.9812364759734,
+    "min": 277.3632421874998,
+    "p50": 2445.9324267578127,
+    "max": 3429.052734375,
+    "mean_fraud": 2075.454835094105,
+    "mean_legit": 2032.7372502677672
+   },
+   {
+    "feature": "noise_block_var_max",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 2703.0071419270835,
+    "std": 1369.993369547576,
+    "min": 528.6240234375,
+    "p50": 2982.94091796875,
+    "max": 4699.072265625,
+    "mean_fraud": 2746.287031693892,
+    "mean_legit": 2641.577620967742
+   },
+   {
+    "feature": "noise_block_var_max_over_median",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 2703007141.9270835,
+    "std": 1369993369.547576,
+    "min": 528624023.4375,
+    "p50": 2982940917.96875,
+    "max": 4699072265.625,
+    "mean_fraud": 2746287031.693892,
+    "mean_legit": 2641577620.967742
+   },
+   {
+    "feature": "noise_block_var_top1pct_over_median",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 2366280175.2507024,
+    "std": 1165712706.1061006,
+    "min": 473335720.4861111,
+    "p50": 2729667582.4175825,
+    "max": 3742414362.980769,
+    "mean_fraud": 2393018765.3541307,
+    "mean_legit": 2328328628.007127
+   },
+   {
+    "feature": "edge_block_mean",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.028137813543928972,
+    "std": 0.004481789845191461,
+    "min": 0.02204291765079942,
+    "p50": 0.026932018090914188,
+    "max": 0.037324410501402526,
+    "mean_fraud": 0.028123167327873934,
+    "mean_legit": 0.028158601721555467
+   },
+   {
+    "feature": "edge_block_std",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.059348192804053,
+    "std": 0.008027418055747939,
+    "min": 0.04892462754629451,
+    "p50": 0.05751993396894347,
+    "max": 0.07317664703194504,
+    "mean_fraud": 0.05935537544307623,
+    "mean_legit": 0.05933799809060067
+   },
+   {
+    "feature": "edge_block_p99",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.25772451171874994,
+    "std": 0.045788045996214506,
+    "min": 0.197265625,
+    "p50": 0.23512695312499998,
+    "max": 0.3479199218750001,
+    "mean_fraud": 0.25786221590909086,
+    "mean_legit": 0.25752906060987896
+   },
+   {
+    "feature": "edge_block_max",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.3018489583333333,
+    "std": 0.05821632421061355,
+    "min": 0.2314453125,
+    "p50": 0.28466796875,
+    "max": 0.404296875,
+    "mean_fraud": 0.30214066938920453,
+    "mean_legit": 0.30143491683467744
+   },
+   {
+    "feature": "edge_block_max_over_median",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 301848.9583333333,
+    "std": 58216.32421061355,
+    "min": 231445.3125,
+    "p50": 284667.96875,
+    "max": 404296.875,
+    "mean_fraud": 302140.66938920453,
+    "mean_legit": 301434.9168346774
+   },
+   {
+    "feature": "edge_block_top1pct_over_median",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 283388.80435608956,
+    "std": 55988.96830732614,
+    "min": 217923.6778846154,
+    "p50": 264945.1622596154,
+    "max": 371372.76785714284,
+    "mean_fraud": 283218.431352004,
+    "mean_legit": 283630.6241038238
+   },
+   {
+    "feature": "copymove_matches",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 59.18333333333333,
+    "std": 33.31420701275792,
+    "min": 4.0,
+    "p50": 58.5,
+    "max": 131.0,
+    "mean_fraud": 59.06818181818182,
+    "mean_legit": 59.346774193548384
+   },
+   {
+    "feature": "copymove_per_kp",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.03942471488160405,
+    "std": 0.022172078430498312,
+    "min": 0.0026666666666666666,
+    "p50": 0.03898667554963357,
+    "max": 0.08641160949868074,
+    "mean_fraud": 0.039342240090786226,
+    "mean_legit": 0.03954177587502291
+   },
+   {
+    "feature": "img_w",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 943.6866666666666,
+    "std": 114.35614757803312,
+    "min": 737.0,
+    "p50": 997.0,
+    "max": 1050.0,
+    "mean_fraud": 944.1193181818181,
+    "mean_legit": 943.0725806451613
+   },
+   {
+    "feature": "img_h",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 1258.3266666666666,
+    "std": 152.3889758334098,
+    "min": 983.0,
+    "p50": 1329.5,
+    "max": 1400.0,
+    "mean_fraud": 1258.8806818181818,
+    "mean_legit": 1257.5403225806451
+   },
+   {
+    "feature": "content_n_lines",
+    "dtype": "int64",
+    "null_rate": 0.0,
+    "mean": 35.973333333333336,
+    "std": 3.2495059453536763,
+    "min": 32.0,
+    "p50": 36.0,
+    "max": 40.0,
+    "mean_fraud": 36.13636363636363,
+    "mean_legit": 35.74193548387097
+   },
+   {
+    "feature": "content_qr_decoded",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.9833333333333333,
+    "std": 0.12801909579781015,
+    "min": 0.0,
+    "p50": 1.0,
+    "max": 1.0,
+    "mean_fraud": 0.9772727272727273,
+    "mean_legit": 0.9919354838709677
+   },
+   {
+    "feature": "content_mismatch_invoice_number",
+    "dtype": "float64",
+    "null_rate": 0.040000000000000036,
+    "mean": 0.2673611111111111,
+    "std": 0.4425823622519804,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 1.0,
+    "mean_fraud": 0.463855421686747,
+    "mean_legit": 0.0
+   },
+   {
+    "feature": "content_mismatch_beneficiary",
+    "dtype": "float64",
+    "null_rate": 0.08333333333333337,
+    "mean": 0.4690909090909091,
+    "std": 0.49904371361552446,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 1.0,
+    "mean_fraud": 0.6226415094339622,
+    "mean_legit": 0.25862068965517243
+   },
+   {
+    "feature": "content_mismatch_amount",
+    "dtype": "float64",
+    "null_rate": 0.01666666666666672,
+    "mean": 0.20677966101694914,
+    "std": 0.4049960898658958,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 1.0,
+    "mean_fraud": 0.3546511627906977,
+    "mean_legit": 0.0
+   },
+   {
+    "feature": "content_mismatch_bank_account",
+    "dtype": "float64",
+    "null_rate": 0.06999999999999995,
+    "mean": 0.22580645161290322,
+    "std": 0.4181123031230877,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 1.0,
+    "mean_fraud": 0.38414634146341464,
+    "mean_legit": 0.0
+   },
+   {
+    "feature": "content_total_err",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.050737035418326956,
+    "std": 0.2275840008027252,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 2.0761016425187484,
+    "mean_fraud": 0.0864835830994209,
+    "mean_legit": 6.032451681640955e-17
+   },
+   {
+    "feature": "content_cgst_ne_sgst",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 0.0,
+    "mean_fraud": 0.0,
+    "mean_legit": 0.0
+   },
+   {
+    "feature": "content_tax_ratio",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.1800000011620494,
+    "std": 2.749005421727563e-07,
+    "min": 0.1799990881005751,
+    "p50": 0.1800000047014057,
+    "max": 0.1800011688387587,
+    "mean_fraud": 0.17999999192978047,
+    "mean_legit": 0.18000001426591491
+   },
+   {
+    "feature": "content_line_errors",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.006666666666666667,
+    "std": 0.08137703743822466,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 1.0,
+    "mean_fraud": 0.011363636363636364,
+    "mean_legit": 0.0
+   },
+   {
+    "feature": "content_items_vs_subtotal_err",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 2.983285371902999e-17,
+    "std": 6.372611347017425e-17,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 2.2714269971046397e-16,
+    "mean_fraud": 3.015725549762022e-17,
+    "mean_legit": 2.937241248490191e-17
+   },
+   {
+    "feature": "content_gstin_valid",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 0.0,
+    "mean_fraud": 0.0,
+    "mean_legit": 0.0
+   },
+   {
+    "feature": "content_ifsc_valid",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.99,
+    "std": 0.099498743710662,
+    "min": 0.0,
+    "p50": 1.0,
+    "max": 1.0,
+    "mean_fraud": 0.9943181818181818,
+    "mean_legit": 0.9838709677419355
+   },
+   {
+    "feature": "content_vendor_known",
+    "dtype": "float64",
+    "null_rate": 0.0,
+    "mean": 0.67,
+    "std": 0.47021271782034996,
+    "min": 0.0,
+    "p50": 1.0,
+    "max": 1.0,
+    "mean_fraud": 0.6534090909090909,
+    "mean_legit": 0.6935483870967742
+   },
+   {
+    "feature": "content_vendor_account_on_file",
+    "dtype": "float64",
+    "null_rate": 0.36,
+    "mean": 0.421875,
+    "std": 0.4938587696649721,
+    "min": 0.0,
+    "p50": 0.0,
+    "max": 1.0,
+    "mean_fraud": 0.0,
+    "mean_legit": 1.0
+   }
+  ],
+  "preview": {},
+  "samples": {
+   "train": [
+    {
+     "id": "document_bonafide_047",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_047.png"
+    },
+    {
+     "id": "document_bonafide_115",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_115.png"
+    },
+    {
+     "id": "document_fraud_7dd6fb4c4f98",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_7dd6fb4c4f98.png"
+    },
+    {
+     "id": "document_fraud_2782dedf0d33",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_2782dedf0d33.png"
+    },
+    {
+     "id": "document_fraud_ab8b136d152f",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_ab8b136d152f.png"
+    },
+    {
+     "id": "document_bonafide_104",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_104.png"
+    },
+    {
+     "id": "document_bonafide_128",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_128.png"
+    },
+    {
+     "id": "document_fraud_b18738c856f5",
+     "label": 1,
+     "cell": "amount=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_b18738c856f5.png"
+    },
+    {
+     "id": "document_fraud_0b5b5d0c767d",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_0b5b5d0c767d.png"
+    },
+    {
+     "id": "document_fraud_88acdce4b5a2",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_88acdce4b5a2.png"
+    },
+    {
+     "id": "document_bonafide_038",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_038.png"
+    },
+    {
+     "id": "document_fraud_c49b16ddd168",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_c49b16ddd168.png"
+    },
+    {
+     "id": "document_fraud_27ca7b263f4b",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_27ca7b263f4b.png"
+    },
+    {
+     "id": "document_bonafide_142",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_142.png"
+    },
+    {
+     "id": "document_fraud_9be6b13e0e12",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_9be6b13e0e12.png"
+    },
+    {
+     "id": "document_fraud_bcf27d15ed57",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_bcf27d15ed57.png"
+    },
+    {
+     "id": "document_fraud_a7a62e4e1c26",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_a7a62e4e1c26.png"
+    },
+    {
+     "id": "document_bonafide_103",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_103.png"
+    },
+    {
+     "id": "document_bonafide_111",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_111.png"
+    },
+    {
+     "id": "document_bonafide_126",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_126.png"
+    },
+    {
+     "id": "document_bonafide_174",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_174.png"
+    },
+    {
+     "id": "document_fraud_c93c9943bf98",
+     "label": 1,
+     "cell": "amount=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_c93c9943bf98.png"
+    },
+    {
+     "id": "document_fraud_473346e7cf84",
+     "label": 1,
+     "cell": "qr_payload=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_473346e7cf84.png"
+    },
+    {
+     "id": "document_fraud_8974930b1ec6",
+     "label": 1,
+     "cell": "qr_payload=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_8974930b1ec6.png"
+    },
+    {
+     "id": "document_bonafide_066",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_066.png"
+    },
+    {
+     "id": "document_bonafide_046",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_046.png"
+    },
+    {
+     "id": "document_fraud_deb973676732",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_deb973676732.png"
+    },
+    {
+     "id": "document_fraud_910aee096f97",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_910aee096f97.png"
+    },
+    {
+     "id": "document_bonafide_071",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_071.png"
+    },
+    {
+     "id": "document_bonafide_095",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_095.png"
+    },
+    {
+     "id": "document_bonafide_125",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_125.png"
+    },
+    {
+     "id": "document_bonafide_090",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_090.png"
+    },
+    {
+     "id": "document_fraud_0796e6b8a242",
+     "label": 1,
+     "cell": "amount=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_0796e6b8a242.png"
+    },
+    {
+     "id": "document_fraud_f15c656d080f",
+     "label": 1,
+     "cell": "qr_payload=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_f15c656d080f.png"
+    },
+    {
+     "id": "document_bonafide_084",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_084.png"
+    },
+    {
+     "id": "document_bonafide_020",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_020.png"
+    },
+    {
+     "id": "document_fraud_6436f9864342",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_6436f9864342.png"
+    },
+    {
+     "id": "document_fraud_0dc502b374b6",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_0dc502b374b6.png"
+    },
+    {
+     "id": "document_fraud_4d9db795bfc6",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_4d9db795bfc6.png"
+    },
+    {
+     "id": "document_fraud_555e0081146b",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_555e0081146b.png"
+    }
+   ],
+   "val": [
+    {
+     "id": "document_bonafide_018",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_018.png"
+    },
+    {
+     "id": "document_fraud_152ebab1889b",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_152ebab1889b.png"
+    },
+    {
+     "id": "document_bonafide_144",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_144.png"
+    },
+    {
+     "id": "document_fraud_4faab18ec4d8",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_4faab18ec4d8.png"
+    },
+    {
+     "id": "document_bonafide_101",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_101.png"
+    },
+    {
+     "id": "document_bonafide_180",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_180.png"
+    },
+    {
+     "id": "document_fraud_0a121c2e3094",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_0a121c2e3094.png"
+    },
+    {
+     "id": "document_bonafide_158",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_158.png"
+    },
+    {
+     "id": "document_fraud_d63ae4ee80bd",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_d63ae4ee80bd.png"
+    },
+    {
+     "id": "document_bonafide_040",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_040.png"
+    },
+    {
+     "id": "document_bonafide_198",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_198.png"
+    },
+    {
+     "id": "document_bonafide_004",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_004.png"
+    },
+    {
+     "id": "document_fraud_a27f807bd5bc",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_a27f807bd5bc.png"
+    },
+    {
+     "id": "document_bonafide_191",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_191.png"
+    },
+    {
+     "id": "document_fraud_6bfdd8f759d3",
+     "label": 1,
+     "cell": "amount=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_6bfdd8f759d3.png"
+    },
+    {
+     "id": "document_fraud_1c318cdd6d27",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_1c318cdd6d27.png"
+    },
+    {
+     "id": "document_bonafide_008",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_008.png"
+    },
+    {
+     "id": "document_fraud_ff3eed21c488",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_ff3eed21c488.png"
+    },
+    {
+     "id": "document_fraud_7107be980521",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_7107be980521.png"
+    },
+    {
+     "id": "document_bonafide_152",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_152.png"
+    },
+    {
+     "id": "document_fraud_c9978ab36e3a",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_c9978ab36e3a.png"
+    },
+    {
+     "id": "document_fraud_3529a5354311",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_3529a5354311.png"
+    },
+    {
+     "id": "document_fraud_fa6a371e03a7",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_fa6a371e03a7.png"
+    },
+    {
+     "id": "document_fraud_83839dabd593",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_83839dabd593.png"
+    },
+    {
+     "id": "document_bonafide_118",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_118.png"
+    },
+    {
+     "id": "document_fraud_ae410ba72e82",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_ae410ba72e82.png"
+    },
+    {
+     "id": "document_bonafide_063",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_063.png"
+    },
+    {
+     "id": "document_bonafide_119",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_119.png"
+    },
+    {
+     "id": "document_fraud_84f599d1aab9",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_84f599d1aab9.png"
+    },
+    {
+     "id": "document_fraud_6757a6e4134d",
+     "label": 1,
+     "cell": "beneficiary=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_6757a6e4134d.png"
+    },
+    {
+     "id": "document_fraud_1190a76a715b",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_1190a76a715b.png"
+    },
+    {
+     "id": "document_fraud_77f46439c637",
+     "label": 1,
+     "cell": "qr_payload=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_77f46439c637.png"
+    },
+    {
+     "id": "document_fraud_f668ab92c56b",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_f668ab92c56b.png"
+    },
+    {
+     "id": "document_fraud_aea77b61b822",
+     "label": 1,
+     "cell": "amount=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_aea77b61b822.png"
+    },
+    {
+     "id": "document_fraud_f9561decedff",
+     "label": 1,
+     "cell": "bank_account=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_f9561decedff.png"
+    },
+    {
+     "id": "document_fraud_9e2d3b598489",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_9e2d3b598489.png"
+    },
+    {
+     "id": "document_fraud_5270370d6ab9",
+     "label": 1,
+     "cell": "amount=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_5270370d6ab9.png"
+    },
+    {
+     "id": "document_fraud_7aa688798772",
+     "label": 1,
+     "cell": "invoice_number=tampered",
+     "portion": "train",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\train\\document_fraud_7aa688798772.png"
+    },
+    {
+     "id": "document_bonafide_085",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_085.png"
+    },
+    {
+     "id": "document_bonafide_147",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_147.png"
+    }
+   ],
+   "test: own": [
+    {
+     "id": "document_fraud_074d1927f38a",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_074d1927f38a.png"
+    },
+    {
+     "id": "document_fraud_52ef90ea0457",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_52ef90ea0457.png"
+    },
+    {
+     "id": "document_fraud_56b647852651",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_56b647852651.png"
+    },
+    {
+     "id": "document_fraud_353585449da4",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_353585449da4.png"
+    },
+    {
+     "id": "document_fraud_79b477441106",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_79b477441106.png"
+    },
+    {
+     "id": "document_fraud_dd980eecd4cc",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_dd980eecd4cc.png"
+    },
+    {
+     "id": "document_fraud_8daac9e6c286",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_8daac9e6c286.png"
+    },
+    {
+     "id": "document_fraud_fd8ba1cdea6d",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_fd8ba1cdea6d.png"
+    },
+    {
+     "id": "document_fraud_752b0c2ba50a",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_752b0c2ba50a.png"
+    },
+    {
+     "id": "document_fraud_aa2894e4f526",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_aa2894e4f526.png"
+    },
+    {
+     "id": "document_fraud_7ceba4fa00b0",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_7ceba4fa00b0.png"
+    },
+    {
+     "id": "document_fraud_e0572f5c8a57",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_e0572f5c8a57.png"
+    },
+    {
+     "id": "document_fraud_e46909052e60",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_e46909052e60.png"
+    },
+    {
+     "id": "document_fraud_e766151497dd",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_e766151497dd.png"
+    },
+    {
+     "id": "document_bonafide_110",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_110.png"
+    },
+    {
+     "id": "document_fraud_a9a96d3a258c",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_a9a96d3a258c.png"
+    },
+    {
+     "id": "document_fraud_ea759dd6ecee",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_ea759dd6ecee.png"
+    },
+    {
+     "id": "document_fraud_e1465c9f8b06",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_e1465c9f8b06.png"
+    },
+    {
+     "id": "document_fraud_5a7b625e836e",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_5a7b625e836e.png"
+    },
+    {
+     "id": "document_fraud_f324b0284b0a",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_f324b0284b0a.png"
+    },
+    {
+     "id": "document_fraud_5ae02ccdde5a",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_5ae02ccdde5a.png"
+    },
+    {
+     "id": "document_bonafide_041",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_041.png"
+    },
+    {
+     "id": "document_fraud_f074512c2c02",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_f074512c2c02.png"
+    },
+    {
+     "id": "document_fraud_83b80299849a",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_83b80299849a.png"
+    },
+    {
+     "id": "document_fraud_41c839e01809",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_41c839e01809.png"
+    },
+    {
+     "id": "document_fraud_3f6b497510dd",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_3f6b497510dd.png"
+    },
+    {
+     "id": "document_fraud_ed5018ac3160",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_ed5018ac3160.png"
+    },
+    {
+     "id": "document_bonafide_173",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_173.png"
+    },
+    {
+     "id": "document_bonafide_056",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_056.png"
+    },
+    {
+     "id": "document_bonafide_197",
+     "label": 0,
+     "cell": "bonafide",
+     "portion": "bonafide",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_bonafide\\document_bonafide_197.png"
+    },
+    {
+     "id": "document_fraud_dc4b77903e00",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_dc4b77903e00.png"
+    },
+    {
+     "id": "document_fraud_aff12f316a1f",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_aff12f316a1f.png"
+    },
+    {
+     "id": "document_fraud_8fd67bb020f4",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_8fd67bb020f4.png"
+    },
+    {
+     "id": "document_fraud_3f2887de75eb",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_3f2887de75eb.png"
+    },
+    {
+     "id": "document_fraud_1e799218b1fc",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_1e799218b1fc.png"
+    },
+    {
+     "id": "document_fraud_11899b78b023",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_11899b78b023.png"
+    },
+    {
+     "id": "document_fraud_a207d98f2f77",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_a207d98f2f77.png"
+    },
+    {
+     "id": "document_fraud_d622b560cd60",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_d622b560cd60.png"
+    },
+    {
+     "id": "document_fraud_04c82bf5cdd5",
+     "label": 1,
+     "cell": "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_04c82bf5cdd5.png"
+    },
+    {
+     "id": "document_fraud_7c10495330c3",
+     "label": 1,
+     "cell": "bank_account=tampered|qr_payload=tampered",
+     "portion": "held_out",
+     "payload": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\data\\generated\\document_attacks\\held_out\\document_fraud_7c10495330c3.png"
+    }
+   ]
+  },
+  "notes": []
+ },
+ "curves": {
+  "PR-AUC (average precision)": {
+   "train": [
+    [
+     1,
+     0.9862321698603196
+    ],
+    [
+     2,
+     0.986001423451561
+    ],
+    [
+     3,
+     0.9920951029916693
+    ],
+    [
+     4,
+     0.9934227725360106
+    ],
+    [
+     5,
+     0.9944043178225922
+    ],
+    [
+     6,
+     0.9943860698504189
+    ],
+    [
+     7,
+     0.994793265787299
+    ],
+    [
+     8,
+     0.9942501957600721
+    ],
+    [
+     9,
+     0.995298934612579
+    ],
+    [
+     10,
+     0.995155440477722
+    ],
+    [
+     11,
+     0.9960834274401016
+    ],
+    [
+     12,
+     0.9962540289645766
+    ],
+    [
+     13,
+     0.9962299211538272
+    ],
+    [
+     14,
+     0.996309572199536
+    ],
+    [
+     15,
+     0.9965652133210748
+    ],
+    [
+     16,
+     0.9966469211918381
+    ],
+    [
+     17,
+     0.9966357861385489
+    ],
+    [
+     18,
+     0.9968762587479337
+    ],
+    [
+     19,
+     0.9970009163798675
+    ],
+    [
+     20,
+     0.9967911086846054
+    ],
+    [
+     21,
+     0.9971533509561376
+    ],
+    [
+     22,
+     0.9970178728343022
+    ],
+    [
+     23,
+     0.9970679392923583
+    ],
+    [
+     24,
+     0.9974642857008515
+    ],
+    [
+     25,
+     0.9976168380983286
+    ],
+    [
+     26,
+     0.9975872576866351
+    ],
+    [
+     27,
+     0.9978721089336123
+    ],
+    [
+     28,
+     0.9980882760995169
+    ],
+    [
+     29,
+     0.9980798073114713
+    ],
+    [
+     30,
+     0.9980314757330582
+    ],
+    [
+     31,
+     0.9980624900737509
+    ],
+    [
+     32,
+     0.9980996261402987
+    ],
+    [
+     33,
+     0.9980667900393511
+    ],
+    [
+     34,
+     0.9981847180216339
+    ],
+    [
+     35,
+     0.9980523115202772
+    ],
+    [
+     36,
+     0.9980146835852982
+    ],
+    [
+     37,
+     0.9981282929634833
+    ],
+    [
+     38,
+     0.9981131647784135
+    ],
+    [
+     39,
+     0.9981363553632204
+    ],
+    [
+     40,
+     0.9983470862317921
+    ],
+    [
+     41,
+     0.9982277957522302
+    ],
+    [
+     42,
+     0.9983486319613011
+    ],
+    [
+     43,
+     0.998428120879058
+    ],
+    [
+     44,
+     0.9984536916487297
+    ],
+    [
+     45,
+     0.998628629358679
+    ],
+    [
+     46,
+     0.9988285922032601
+    ],
+    [
+     47,
+     0.9988714057294196
+    ],
+    [
+     48,
+     0.9989673694158465
+    ],
+    [
+     49,
+     0.9989014829379678
+    ],
+    [
+     50,
+     0.9990020146486625
+    ],
+    [
+     51,
+     0.9990005533066717
+    ],
+    [
+     52,
+     0.9990036956874161
+    ],
+    [
+     53,
+     0.9990333939530374
+    ],
+    [
+     54,
+     0.9990333939530374
+    ],
+    [
+     55,
+     0.9990634185732259
+    ],
+    [
+     56,
+     0.9990688621607764
+    ],
+    [
+     57,
+     0.9991329465227341
+    ],
+    [
+     58,
+     0.9990660458857263
+    ],
+    [
+     59,
+     0.9990960705059149
+    ],
+    [
+     60,
+     0.9990660458857263
+    ],
+    [
+     61,
+     0.9991004811474343
+    ],
+    [
+     62,
+     0.9990660458857263
+    ],
+    [
+     63,
+     0.999097959994345
+    ],
+    [
+     64,
+     0.99906658068997
+    ],
+    [
+     65,
+     0.99906658068997
+    ],
+    [
+     66,
+     0.9991648606313528
+    ],
+    [
+     67,
+     0.9991990884517251
+    ],
+    [
+     68,
+     0.9991990884517251
+    ],
+    [
+     69,
+     0.9991990884517251
+    ],
+    [
+     70,
+     0.9991990884517251
+    ],
+    [
+     71,
+     0.9992291130719138
+    ],
+    [
+     72,
+     0.9992927489491538
+    ],
+    [
+     73,
+     0.9993227735693423
+    ],
+    [
+     74,
+     0.9993227735693423
+    ],
+    [
+     75,
+     0.9994188887040333
+    ],
+    [
+     76,
+     0.999388028425268
+    ],
+    [
+     77,
+     0.999388028425268
+    ],
+    [
+     78,
+     0.9994188887040333
+    ],
+    [
+     79,
+     0.9994188887040333
+    ],
+    [
+     80,
+     0.9994500957275038
+    ],
+    [
+     81,
+     0.9994500957275038
+    ],
+    [
+     82,
+     0.9994500957275038
+    ],
+    [
+     83,
+     0.9994839160738241
+    ],
+    [
+     84,
+     0.999517536299752
+    ],
+    [
+     85,
+     0.9995482299768544
+    ],
+    [
+     86,
+     0.9995482299768544
+    ],
+    [
+     87,
+     0.9995146097509267
+    ],
+    [
+     88,
+     0.9995146097509267
+    ],
+    [
+     89,
+     0.9995467083341616
+    ],
+    [
+     90,
+     0.999544447633046
+    ],
+    [
+     91,
+     0.999544447633046
+    ],
+    [
+     92,
+     0.9995782679793663
+    ],
+    [
+     93,
+     0.999544447633046
+    ],
+    [
+     94,
+     0.9995782679793663
+    ],
+    [
+     95,
+     0.9996412228801183
+    ],
+    [
+     96,
+     0.9996118882052941
+    ],
+    [
+     97,
+     0.9996763472884026
+    ],
+    [
+     98,
+     0.9997082655659391
+    ],
+    [
+     99,
+     0.9997082655659391
+    ],
+    [
+     100,
+     0.9997082655659391
+    ],
+    [
+     101,
+     0.9997082655659391
+    ],
+    [
+     102,
+     0.999739650915258
+    ],
+    [
+     103,
+     0.999739650915258
+    ],
+    [
+     104,
+     0.999739650915258
+    ],
+    [
+     105,
+     0.999739650915258
+    ],
+    [
+     106,
+     0.999739650915258
+    ],
+    [
+     107,
+     0.999739650915258
+    ],
+    [
+     108,
+     0.999739650915258
+    ],
+    [
+     109,
+     0.999739650915258
+    ],
+    [
+     110,
+     0.999739650915258
+    ],
+    [
+     111,
+     0.999739650915258
+    ],
+    [
+     112,
+     0.999739650915258
+    ],
+    [
+     113,
+     0.999739650915258
+    ],
+    [
+     114,
+     0.9997713909012923
+    ],
+    [
+     115,
+     0.9997713909012923
+    ],
+    [
+     116,
+     0.9998046179082035
+    ],
+    [
+     117,
+     0.9998046179082035
+    ],
+    [
+     118,
+     0.9998046179082035
+    ],
+    [
+     119,
+     0.999837651734842
+    ],
+    [
+     120,
+     0.999837651734842
+    ],
+    [
+     121,
+     0.999837651734842
+    ],
+    [
+     122,
+     0.9998704946145057
+    ],
+    [
+     123,
+     0.9998704946145057
+    ],
+    [
+     124,
+     0.9999031487419874
+    ],
+    [
+     125,
+     0.9999031487419874
+    ],
+    [
+     126,
+     0.9999031487419874
+    ],
+    [
+     127,
+     0.9999031487419874
+    ],
+    [
+     128,
+     0.9999031487419874
+    ],
+    [
+     129,
+     0.9999031487419874
+    ],
+    [
+     130,
+     0.9999031487419874
+    ],
+    [
+     131,
+     0.9999031487419874
+    ],
+    [
+     132,
+     0.9999031487419874
+    ],
+    [
+     133,
+     0.9999031487419874
+    ],
+    [
+     134,
+     0.9999031487419874
+    ],
+    [
+     135,
+     0.9999031487419874
+    ],
+    [
+     136,
+     0.9999031487419874
+    ],
+    [
+     137,
+     0.9999356162744548
+    ],
+    [
+     138,
+     0.9999356162744548
+    ],
+    [
+     139,
+     0.9999356162744548
+    ],
+    [
+     140,
+     0.9999356162744548
+    ],
+    [
+     141,
+     0.9999356162744548
+    ],
+    [
+     142,
+     0.9999356162744548
+    ],
+    [
+     143,
+     0.9999356162744548
+    ],
+    [
+     144,
+     0.9999356162744548
+    ],
+    [
+     145,
+     0.9999356162744548
+    ],
+    [
+     146,
+     0.9999678993323061
+    ],
+    [
+     147,
+     0.9999678993323061
+    ],
+    [
+     148,
+     0.9999678993323061
+    ],
+    [
+     149,
+     0.9999678993323061
+    ],
+    [
+     150,
+     0.9999678993323061
+    ],
+    [
+     151,
+     0.9999678993323061
+    ],
+    [
+     152,
+     0.9999678993323061
+    ],
+    [
+     153,
+     0.9999678993323061
+    ],
+    [
+     154,
+     0.9999678993323061
+    ],
+    [
+     155,
+     0.9999678993323061
+    ],
+    [
+     156,
+     0.9999678993323061
+    ],
+    [
+     157,
+     0.9999678993323061
+    ],
+    [
+     158,
+     0.9999678993323061
+    ],
+    [
+     159,
+     0.9999678993323061
+    ],
+    [
+     160,
+     1.0
+    ],
+    [
+     161,
+     1.0
+    ],
+    [
+     162,
+     0.9999678993323061
+    ],
+    [
+     163,
+     1.0
+    ],
+    [
+     164,
+     1.0
+    ],
+    [
+     165,
+     1.0
+    ],
+    [
+     166,
+     1.0
+    ],
+    [
+     167,
+     1.0
+    ],
+    [
+     168,
+     1.0
+    ],
+    [
+     169,
+     1.0
+    ],
+    [
+     170,
+     1.0
+    ],
+    [
+     171,
+     1.0
+    ],
+    [
+     172,
+     1.0
+    ],
+    [
+     173,
+     1.0
+    ],
+    [
+     174,
+     1.0
+    ],
+    [
+     175,
+     1.0
+    ],
+    [
+     176,
+     1.0
+    ],
+    [
+     177,
+     1.0
+    ],
+    [
+     178,
+     1.0
+    ],
+    [
+     179,
+     1.0
+    ],
+    [
+     180,
+     1.0
+    ],
+    [
+     181,
+     1.0
+    ],
+    [
+     182,
+     1.0
+    ],
+    [
+     183,
+     1.0
+    ],
+    [
+     184,
+     1.0
+    ],
+    [
+     185,
+     1.0
+    ],
+    [
+     186,
+     1.0
+    ],
+    [
+     187,
+     1.0
+    ],
+    [
+     188,
+     1.0
+    ],
+    [
+     189,
+     1.0
+    ],
+    [
+     190,
+     1.0
+    ],
+    [
+     191,
+     1.0
+    ],
+    [
+     192,
+     1.0
+    ],
+    [
+     193,
+     1.0
+    ],
+    [
+     194,
+     1.0
+    ],
+    [
+     195,
+     1.0
+    ],
+    [
+     196,
+     1.0
+    ],
+    [
+     197,
+     1.0
+    ],
+    [
+     198,
+     1.0
+    ],
+    [
+     199,
+     1.0
+    ],
+    [
+     200,
+     1.0
+    ],
+    [
+     201,
+     1.0
+    ],
+    [
+     202,
+     1.0
+    ],
+    [
+     203,
+     1.0
+    ],
+    [
+     204,
+     1.0
+    ],
+    [
+     205,
+     1.0
+    ],
+    [
+     206,
+     1.0
+    ],
+    [
+     207,
+     1.0
+    ],
+    [
+     208,
+     1.0
+    ],
+    [
+     209,
+     1.0
+    ],
+    [
+     210,
+     1.0
+    ],
+    [
+     211,
+     1.0
+    ],
+    [
+     212,
+     1.0
+    ],
+    [
+     213,
+     1.0
+    ],
+    [
+     214,
+     1.0
+    ],
+    [
+     215,
+     1.0
+    ],
+    [
+     216,
+     1.0
+    ],
+    [
+     217,
+     1.0
+    ],
+    [
+     218,
+     1.0
+    ],
+    [
+     219,
+     1.0
+    ],
+    [
+     220,
+     1.0
+    ],
+    [
+     221,
+     1.0
+    ],
+    [
+     222,
+     1.0
+    ],
+    [
+     223,
+     1.0
+    ],
+    [
+     224,
+     1.0
+    ],
+    [
+     225,
+     1.0
+    ],
+    [
+     226,
+     1.0
+    ],
+    [
+     227,
+     1.0
+    ],
+    [
+     228,
+     1.0
+    ],
+    [
+     229,
+     1.0
+    ],
+    [
+     230,
+     1.0
+    ],
+    [
+     231,
+     1.0
+    ],
+    [
+     232,
+     1.0
+    ],
+    [
+     233,
+     1.0
+    ],
+    [
+     234,
+     1.0
+    ],
+    [
+     235,
+     1.0
+    ],
+    [
+     236,
+     1.0
+    ],
+    [
+     237,
+     1.0
+    ],
+    [
+     238,
+     1.0
+    ],
+    [
+     239,
+     1.0
+    ],
+    [
+     240,
+     1.0
+    ]
+   ],
+   "val": [
+    [
+     1,
+     0.6341463414634146
+    ],
+    [
+     2,
+     0.6341463414634146
+    ],
+    [
+     3,
+     0.6341463414634146
+    ],
+    [
+     4,
+     0.6341463414634146
+    ],
+    [
+     5,
+     0.6419753086419753
+    ],
+    [
+     6,
+     0.6419753086419753
+    ],
+    [
+     7,
+     0.6419753086419753
+    ],
+    [
+     8,
+     0.6619460786127452
+    ],
+    [
+     9,
+     0.6619460786127452
+    ],
+    [
+     10,
+     0.6619460786127452
+    ],
+    [
+     11,
+     0.9512198930748064
+    ],
+    [
+     12,
+     0.9512198930748064
+    ],
+    [
+     13,
+     0.9512198930748064
+    ],
+    [
+     14,
+     0.9512198930748064
+    ],
+    [
+     15,
+     0.9512198930748064
+    ],
+    [
+     16,
+     0.9512198930748064
+    ],
+    [
+     17,
+     0.9512198930748064
+    ],
+    [
+     18,
+     0.9512198930748064
+    ],
+    [
+     19,
+     0.9512198930748064
+    ],
+    [
+     20,
+     0.9512198930748064
+    ],
+    [
+     21,
+     0.9512198930748064
+    ],
+    [
+     22,
+     0.9512198930748064
+    ],
+    [
+     23,
+     0.9445823080437186
+    ],
+    [
+     24,
+     0.93605995076506
+    ],
+    [
+     25,
+     0.9586556384404763
+    ],
+    [
+     26,
+     0.9586556384404763
+    ],
+    [
+     27,
+     0.9959623359934979
+    ],
+    [
+     28,
+     0.9955957743954672
+    ],
+    [
+     29,
+     0.9955957743954672
+    ],
+    [
+     30,
+     0.9955957743954672
+    ],
+    [
+     31,
+     0.9955957743954672
+    ],
+    [
+     32,
+     0.9955957743954672
+    ],
+    [
+     33,
+     0.9955957743954672
+    ],
+    [
+     34,
+     0.9955957743954672
+    ],
+    [
+     35,
+     0.9955957743954672
+    ],
+    [
+     36,
+     0.9955957743954672
+    ],
+    [
+     37,
+     0.9992673328123256
+    ],
+    [
+     38,
+     0.9992673328123256
+    ],
+    [
+     39,
+     0.9992673328123256
+    ],
+    [
+     40,
+     1.0
+    ],
+    [
+     41,
+     1.0
+    ],
+    [
+     42,
+     1.0
+    ],
+    [
+     43,
+     1.0
+    ],
+    [
+     44,
+     1.0
+    ],
+    [
+     45,
+     1.0
+    ],
+    [
+     46,
+     0.9992673328123256
+    ],
+    [
+     47,
+     0.9992673328123256
+    ],
+    [
+     48,
+     0.9992673328123256
+    ],
+    [
+     49,
+     0.9992673328123256
+    ],
+    [
+     50,
+     0.9992673328123256
+    ],
+    [
+     51,
+     0.9992673328123256
+    ],
+    [
+     52,
+     1.0
+    ],
+    [
+     53,
+     1.0
+    ],
+    [
+     54,
+     1.0
+    ],
+    [
+     55,
+     1.0
+    ],
+    [
+     56,
+     1.0
+    ],
+    [
+     57,
+     1.0
+    ],
+    [
+     58,
+     1.0
+    ],
+    [
+     59,
+     1.0
+    ],
+    [
+     60,
+     1.0
+    ],
+    [
+     61,
+     1.0
+    ],
+    [
+     62,
+     1.0
+    ],
+    [
+     63,
+     1.0
+    ],
+    [
+     64,
+     1.0
+    ],
+    [
+     65,
+     1.0
+    ],
+    [
+     66,
+     1.0
+    ],
+    [
+     67,
+     1.0
+    ],
+    [
+     68,
+     1.0
+    ],
+    [
+     69,
+     1.0
+    ],
+    [
+     70,
+     1.0
+    ],
+    [
+     71,
+     1.0
+    ],
+    [
+     72,
+     1.0
+    ],
+    [
+     73,
+     1.0
+    ],
+    [
+     74,
+     1.0
+    ],
+    [
+     75,
+     1.0
+    ],
+    [
+     76,
+     1.0
+    ],
+    [
+     77,
+     1.0
+    ],
+    [
+     78,
+     1.0
+    ],
+    [
+     79,
+     1.0
+    ],
+    [
+     80,
+     1.0
+    ],
+    [
+     81,
+     1.0
+    ],
+    [
+     82,
+     1.0
+    ],
+    [
+     83,
+     1.0
+    ],
+    [
+     84,
+     1.0
+    ],
+    [
+     85,
+     1.0
+    ],
+    [
+     86,
+     1.0
+    ],
+    [
+     87,
+     1.0
+    ],
+    [
+     88,
+     1.0
+    ],
+    [
+     89,
+     1.0
+    ],
+    [
+     90,
+     1.0
+    ],
+    [
+     91,
+     1.0
+    ],
+    [
+     92,
+     1.0
+    ],
+    [
+     93,
+     1.0
+    ],
+    [
+     94,
+     1.0
+    ],
+    [
+     95,
+     1.0
+    ],
+    [
+     96,
+     1.0
+    ],
+    [
+     97,
+     1.0
+    ],
+    [
+     98,
+     1.0
+    ],
+    [
+     99,
+     1.0
+    ],
+    [
+     100,
+     1.0
+    ],
+    [
+     101,
+     1.0
+    ],
+    [
+     102,
+     1.0
+    ],
+    [
+     103,
+     1.0
+    ],
+    [
+     104,
+     1.0
+    ],
+    [
+     105,
+     1.0
+    ],
+    [
+     106,
+     1.0
+    ],
+    [
+     107,
+     1.0
+    ],
+    [
+     108,
+     1.0
+    ],
+    [
+     109,
+     1.0
+    ],
+    [
+     110,
+     1.0
+    ],
+    [
+     111,
+     1.0
+    ],
+    [
+     112,
+     1.0
+    ],
+    [
+     113,
+     1.0
+    ],
+    [
+     114,
+     1.0
+    ],
+    [
+     115,
+     1.0
+    ],
+    [
+     116,
+     1.0
+    ],
+    [
+     117,
+     1.0
+    ],
+    [
+     118,
+     1.0
+    ],
+    [
+     119,
+     1.0
+    ],
+    [
+     120,
+     1.0
+    ],
+    [
+     121,
+     1.0
+    ],
+    [
+     122,
+     1.0
+    ],
+    [
+     123,
+     1.0
+    ],
+    [
+     124,
+     1.0
+    ],
+    [
+     125,
+     1.0
+    ],
+    [
+     126,
+     1.0
+    ],
+    [
+     127,
+     1.0
+    ],
+    [
+     128,
+     1.0
+    ],
+    [
+     129,
+     1.0
+    ],
+    [
+     130,
+     1.0
+    ],
+    [
+     131,
+     1.0
+    ],
+    [
+     132,
+     1.0
+    ],
+    [
+     133,
+     1.0
+    ],
+    [
+     134,
+     1.0
+    ],
+    [
+     135,
+     1.0
+    ],
+    [
+     136,
+     1.0
+    ],
+    [
+     137,
+     1.0
+    ],
+    [
+     138,
+     1.0
+    ],
+    [
+     139,
+     1.0
+    ],
+    [
+     140,
+     1.0
+    ],
+    [
+     141,
+     1.0
+    ],
+    [
+     142,
+     1.0
+    ],
+    [
+     143,
+     1.0
+    ],
+    [
+     144,
+     1.0
+    ],
+    [
+     145,
+     1.0
+    ],
+    [
+     146,
+     1.0
+    ],
+    [
+     147,
+     1.0
+    ],
+    [
+     148,
+     1.0
+    ],
+    [
+     149,
+     1.0
+    ],
+    [
+     150,
+     1.0
+    ],
+    [
+     151,
+     1.0
+    ],
+    [
+     152,
+     1.0
+    ],
+    [
+     153,
+     1.0
+    ],
+    [
+     154,
+     1.0
+    ],
+    [
+     155,
+     1.0
+    ],
+    [
+     156,
+     1.0
+    ],
+    [
+     157,
+     1.0
+    ],
+    [
+     158,
+     1.0
+    ],
+    [
+     159,
+     1.0
+    ],
+    [
+     160,
+     1.0
+    ],
+    [
+     161,
+     1.0
+    ],
+    [
+     162,
+     1.0
+    ],
+    [
+     163,
+     1.0
+    ],
+    [
+     164,
+     1.0
+    ],
+    [
+     165,
+     1.0
+    ],
+    [
+     166,
+     1.0
+    ],
+    [
+     167,
+     1.0
+    ],
+    [
+     168,
+     1.0
+    ],
+    [
+     169,
+     1.0
+    ],
+    [
+     170,
+     1.0
+    ],
+    [
+     171,
+     1.0
+    ],
+    [
+     172,
+     1.0
+    ],
+    [
+     173,
+     1.0
+    ],
+    [
+     174,
+     1.0
+    ],
+    [
+     175,
+     1.0
+    ],
+    [
+     176,
+     1.0
+    ],
+    [
+     177,
+     1.0
+    ],
+    [
+     178,
+     1.0
+    ],
+    [
+     179,
+     1.0
+    ],
+    [
+     180,
+     1.0
+    ],
+    [
+     181,
+     1.0
+    ],
+    [
+     182,
+     1.0
+    ],
+    [
+     183,
+     1.0
+    ],
+    [
+     184,
+     1.0
+    ],
+    [
+     185,
+     1.0
+    ],
+    [
+     186,
+     1.0
+    ],
+    [
+     187,
+     1.0
+    ],
+    [
+     188,
+     1.0
+    ],
+    [
+     189,
+     1.0
+    ],
+    [
+     190,
+     1.0
+    ],
+    [
+     191,
+     1.0
+    ],
+    [
+     192,
+     1.0
+    ],
+    [
+     193,
+     1.0
+    ],
+    [
+     194,
+     1.0
+    ],
+    [
+     195,
+     1.0
+    ],
+    [
+     196,
+     1.0
+    ],
+    [
+     197,
+     1.0
+    ],
+    [
+     198,
+     1.0
+    ],
+    [
+     199,
+     1.0
+    ],
+    [
+     200,
+     1.0
+    ],
+    [
+     201,
+     1.0
+    ],
+    [
+     202,
+     1.0
+    ],
+    [
+     203,
+     1.0
+    ],
+    [
+     204,
+     1.0
+    ],
+    [
+     205,
+     1.0
+    ],
+    [
+     206,
+     1.0
+    ],
+    [
+     207,
+     1.0
+    ],
+    [
+     208,
+     1.0
+    ],
+    [
+     209,
+     1.0
+    ],
+    [
+     210,
+     1.0
+    ],
+    [
+     211,
+     1.0
+    ],
+    [
+     212,
+     1.0
+    ],
+    [
+     213,
+     1.0
+    ],
+    [
+     214,
+     1.0
+    ],
+    [
+     215,
+     1.0
+    ],
+    [
+     216,
+     1.0
+    ],
+    [
+     217,
+     1.0
+    ],
+    [
+     218,
+     1.0
+    ],
+    [
+     219,
+     1.0
+    ],
+    [
+     220,
+     1.0
+    ],
+    [
+     221,
+     1.0
+    ],
+    [
+     222,
+     1.0
+    ],
+    [
+     223,
+     1.0
+    ],
+    [
+     224,
+     1.0
+    ],
+    [
+     225,
+     1.0
+    ],
+    [
+     226,
+     1.0
+    ],
+    [
+     227,
+     1.0
+    ],
+    [
+     228,
+     1.0
+    ],
+    [
+     229,
+     1.0
+    ],
+    [
+     230,
+     1.0
+    ],
+    [
+     231,
+     1.0
+    ],
+    [
+     232,
+     1.0
+    ],
+    [
+     233,
+     1.0
+    ],
+    [
+     234,
+     1.0
+    ],
+    [
+     235,
+     1.0
+    ],
+    [
+     236,
+     1.0
+    ],
+    [
+     237,
+     1.0
+    ],
+    [
+     238,
+     1.0
+    ],
+    [
+     239,
+     1.0
+    ],
+    [
+     240,
+     1.0
+    ]
+   ]
+  }
+ },
+ "metrics": {
+  "test_sets": {
+   "own": {
+    "n": 150,
+    "n_pos": 135,
+    "threshold_from": "all validation",
+    "recall_at_global_val_threshold": 0.9925925925925926,
+    "roc_auc": 0.9945679012345678,
+    "pr_auc": 0.9994419076610858,
+    "eer": 0.003703703703703709,
+    "recall_at_1pct_fpr": 0.9925925925925926,
+    "fpr_at_val_1pct_threshold": 0.0,
+    "recall_at_0.1pct_fpr": 0.9925925925925926,
+    "segments": {
+     "bank_account=tampered|qr_payload=tampered": {
+      "n_fraud": 58,
+      "recall": 1.0
+     },
+     "amount=tampered|beneficiary=tampered|qr_payload=tampered": {
+      "n_fraud": 77,
+      "recall": 0.987012987012987
+     }
+    }
+   },
+   "own_laundered": {
+    "n": 150,
+    "n_pos": 135,
+    "threshold_from": "all validation",
+    "recall_at_global_val_threshold": 0.48148148148148145,
+    "roc_auc": 0.9827160493827161,
+    "pr_auc": 0.9979978650802344,
+    "eer": 0.1296296296296296,
+    "recall_at_1pct_fpr": 0.48148148148148145,
+    "fpr_at_val_1pct_threshold": 0.0,
+    "recall_at_0.1pct_fpr": 0.48148148148148145,
+    "segments": {
+     "bank_account=tampered|qr_payload=tampered": {
+      "n_fraud": 58,
+      "recall": 0.41379310344827586
+     },
+     "amount=tampered|beneficiary=tampered|qr_payload=tampered": {
+      "n_fraud": 77,
+      "recall": 0.5324675324675324
+     }
+    }
+   }
+  },
+  "threshold_val_1pct_fpr": 0.8353413067644033,
+  "threshold_val_0_1pct_fpr": 0.8353413067644033,
+  "pr_auc": 0.9994419076610858,
+  "roc_auc": 0.9945679012345678,
+  "eer": 0.003703703703703709,
+  "primary_test_set": "own",
+  "recall_at_1pct_fpr": 0.9925925925925926,
+  "recall_at_0.1pct_fpr": 0.9925925925925926,
+  "operating_points": {
+   "best_f1_on_val": {
+    "threshold": 0.8398390072224622,
+    "precision": 1.0,
+    "recall": 0.9925925925925926,
+    "f1": 0.996282527881041,
+    "false_positive_rate": 0.0,
+    "tp": 134,
+    "fp": 0,
+    "fn": 1,
+    "tn": 15
+   },
+   "fpr_1pct_on_val": {
+    "threshold": 0.8353413067644033,
+    "precision": 1.0,
+    "recall": 0.9925925925925926,
+    "f1": 0.996282527881041,
+    "false_positive_rate": 0.0,
+    "tp": 134,
+    "fp": 0,
+    "fn": 1,
+    "tn": 15
+   },
+   "fpr_0.1pct_on_val": {
+    "threshold": 0.8353413067644033,
+    "precision": 1.0,
+    "recall": 0.9925925925925926,
+    "f1": 0.996282527881041,
+    "false_positive_rate": 0.0,
+    "tp": 134,
+    "fp": 0,
+    "fn": 1,
+    "tn": 15
+   }
+  },
+  "segments": {
+   "bank_account=tampered|qr_payload=tampered": {
+    "n_fraud": 58,
+    "recall": 1.0
+   },
+   "amount=tampered|beneficiary=tampered|qr_payload=tampered": {
+    "n_fraud": 77,
+    "recall": 0.987012987012987
+   }
+  },
+  "adversarial": {
+   "threshold": "fpr_1pct_on_val",
+   "set": "own",
+   "per_cell": {
+    "bank_account=tampered|qr_payload=tampered": {
+     "n": 58,
+     "recall": 1.0,
+     "mean_score": 0.867972742382191
+    },
+    "amount=tampered|beneficiary=tampered|qr_payload=tampered": {
+     "n": 77,
+     "recall": 0.987012987012987,
+     "mean_score": 0.8669586550543981
+    }
+   },
+   "recall_at_fpr_0.1pct": 0.9925925925925926,
+   "recall_held_out_cells": 0.9925925925925926,
+   "recall_train_cells": null,
+   "n_probe_fraud_rows": 135
+  },
+  "adversarial_recall": 0.9925925925925926,
+  "adversarial_held_out_recall": 0.9925925925925926
+ },
+ "changes": [
+  {
+   "at": "07:59:53",
+   "text": "vendor master built from 62 TRAINING-split genuine invoices: 10 beneficiaries, 56 accounts on file"
+  },
+  {
+   "at": "08:03:16",
+   "text": "added 150 laundered copies (JPEG 60-80, 0.7-0.9x resize, blur) of training images"
+  }
+ ],
+ "diff_vs_previous": {
+  "previous_run": "20261210-233924-document__smoke-75ff2f",
+  "params_changed": {
+   "best_iteration": [
+    28,
+    40
+   ]
+  },
+  "features_added": [],
+  "features_removed": [],
+  "sources_added": [],
+  "sources_removed": [],
+  "metrics": {
+   "pr_auc": [
+    1.0,
+    0.9994419076610858
+   ],
+   "roc_auc": [
+    1.0,
+    0.9945679012345678
+   ],
+   "eer": [
+    0.0,
+    0.003703703703703709
+   ],
+   "recall_at_0.1pct_fpr": [
+    1.0,
+    0.9925925925925926
+   ],
+   "recall_at_1pct_fpr": [
+    1.0,
+    0.9925925925925926
+   ],
+   "adversarial_recall": [
+    1.0,
+    0.9925925925925926
+   ]
+  }
+ },
+ "artifacts": {
+  "model": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\models\\v2\\document__smoke\\20261211-075945-document__smoke-ed1412.lgbm.txt"
+ },
+ "version_id": "document__smoke-20261211-080317-2cd4",
+ "decision": "test set differs from the champion's (different data range or --nrows); not comparable, champion kept",
+ "error": null,
+ "notes": [],
+ "top_features": [
+  {
+   "feature": "content_vendor_account_on_file",
+   "importance": 2101.308177947998
+  },
+  {
+   "feature": "content_mismatch_invoice_number",
+   "importance": 367.9289446771145
+  },
+  {
+   "feature": "content_mismatch_bank_account",
+   "importance": 173.88977074623108
+  },
+  {
+   "feature": "ela_block_max",
+   "importance": 167.792320728302
+  },
+  {
+   "feature": "ela_block_std",
+   "importance": 105.73896014690399
+  },
+  {
+   "feature": "content_total_err",
+   "importance": 85.5789145231247
+  },
+  {
+   "feature": "content_mismatch_amount",
+   "importance": 72.15590953826904
+  },
+  {
+   "feature": "content_mismatch_beneficiary",
+   "importance": 66.82216458022594
+  },
+  {
+   "feature": "content_tax_ratio",
+   "importance": 65.14227013289928
+  },
+  {
+   "feature": "noise_block_var_mean",
+   "importance": 38.60805982351303
+  },
+  {
+   "feature": "edge_block_std",
+   "importance": 28.14982032775879
+  },
+  {
+   "feature": "noise_block_var_max",
+   "importance": 21.83113956451416
+  },
+  {
+   "feature": "edge_block_mean",
+   "importance": 19.694353878498077
+  },
+  {
+   "feature": "copymove_matches",
+   "importance": 19.4818657040596
+  },
+  {
+   "feature": "content_items_vs_subtotal_err",
+   "importance": 15.249989986419678
+  },
+  {
+   "feature": "ela_block_p99",
+   "importance": 13.997107803821564
+  },
+  {
+   "feature": "edge_block_p99",
+   "importance": 13.118467174470425
+  },
+  {
+   "feature": "ela_block_top1pct_over_median",
+   "importance": 9.576090216636658
+  },
+  {
+   "feature": "noise_block_var_std",
+   "importance": 9.155020236968994
+  },
+  {
+   "feature": "edge_block_max",
+   "importance": 8.250459909439087
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+[run] 20261211-075231-baf__smoke-4a11aa · smoke · baf__smoke · lightgbm / full
+=== baf / full / lightgbm: 30 features | train 202,839 (1,972 fraud, 0 synthetic) | val 35,905 | test 61,256 | probes 0
+[200]	train's average_precision: 0.748358	val's average_precision: 0.172955
+[test] ROC-AUC 0.8830  PR-AUC 0.1944 (random 0.0151)  recall@0.1%FPR 0.0787  best_iter 132  8s
+[registry] baf__smoke-20261211-075245-a345: first version for this domain
+[run] 20261211-075231-baf__smoke-4a11aa succeeded in 8.7s

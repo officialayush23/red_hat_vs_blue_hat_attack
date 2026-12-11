@@ -41,7 +41,7 @@ param(
   [switch]$WithInTheWild,    # +8.2 GB In-the-Wild voice deepfakes (cross-domain test)
   [switch]$InstallApp,       # run the built installer at the end
   [switch]$Force,            # ignore the "already done" markers
-  [string[]]$Only = @(),     # run only these training stages: tabular, adaptive, voice, face, text, document
+  [string[]]$Only = @(),     # run only these training stages: behaviour, tabular, adaptive, voice, face, text, kyc, gnn, document
   [string]$OllamaDir = "D:\Ollama"
 )
 
@@ -265,6 +265,18 @@ if (-not $SkipTraining) {
   $sfx = ""; if ($q) { $sfx = "-quick" }
 
   if (Want "text") { Step "redteam-text" { PyRun (Join-Path $V2 "redteam_text.py") } }
+  if (Want "behaviour") {
+    # customer histories with the 4 transaction attack families inside them, then the behaviour model
+    $a = @((Join-Path $V2 "redteam_behaviour.py"))
+    if ($q) { $a += @("--customers", "1500", "--attacks-per-cell", "10") }
+    Step "redteam-behaviour$sfx" { PyRun @a }
+    $a = @((Join-Path $V2 "train_v2.py"), "--domain", "behaviour")
+    if ($q) { $a += @("--model", "lightgbm") } else { $a += "--all-models" }
+    Step "train-behaviour$sfx" { PyRun @a }
+    # adaptive red team: targets the weakest validation cells, frozen test set, held-out cells never trained on
+    $a = @((Join-Path $V2 "adaptive_behaviour.py"), "--rounds", "3", "--fresh")
+    Step "adaptive-behaviour$sfx" { PyRun @a }
+  }
 
   if (Want "tabular") {
     foreach ($dom in @("paysim", "ieee_cis", "ulb_card", "baf", "elliptic", "ibm_aml")) {
@@ -295,6 +307,20 @@ if (-not $SkipTraining) {
     if ($q) { $a += @("--smoke", "--max-difraud", "4000") }
     Step "train-text$sfx" { PyRun @a }
   }
+  if (Want "kyc") {
+    $a = @((Join-Path $V2 "train_kyc_v2.py"))
+    if ($q) { $a += @("--smoke", "--max-lfw", "400") }
+    Step "train-kyc$sfx" { PyRun @a }
+  }
+  if (Want "gnn") {
+    # hybrid graph transformer (FraudGT-style + ST-CGNN parts) and its LightGBM baseline + late fusion
+    $a = @((Join-Path $V2 "train_gnn_v2.py"), "--dataset", "ibm_aml")
+    if ($q) { $a += @("--smoke", "--max-edges", "1500000", "--epochs", "5") }
+    Step "train-gnn-ibm$sfx" { PyRun @a }
+    $a = @((Join-Path $V2 "train_gnn_v2.py"), "--dataset", "elliptic")
+    if ($q) { $a += @("--smoke", "--epochs", "60") }
+    Step "train-gnn-elliptic$sfx" { PyRun @a }
+  }
   if (Want "document") {
     $a = @((Join-Path $V2 "train_document_v2.py"))
     if ($q) { $a += @("--smoke", "--max-per-split", "150") }
@@ -318,10 +344,11 @@ if (-not $SkipBuild) {
     if (-not $nsis) { throw "no installer found under desktop\src-tauri\target\release\bundle\nsis" }
     $out = Join-Path $Repo "dist_app"
     New-Item -ItemType Directory -Force -Path $out | Out-Null
+    Get-ChildItem $out -File -ErrorAction SilentlyContinue | Remove-Item -Force      # only the newest build stays
     Copy-Item $nsis.FullName $out -Force
     $script:Installer = Join-Path $out $nsis.Name
-    $exe = Join-Path $Repo "desktop\src-tauri\target\release\FraudShield.exe"
-    if (Test-Path $exe) { Copy-Item $exe $out -Force }
+    $exe = Join-Path $Repo "desktop\src-tauri\target\release\fraudshield-desktop.exe"   # cargo names it after the crate
+    if (Test-Path $exe) { Copy-Item $exe (Join-Path $out "FraudShield.exe") -Force }
   }
   if ($InstallApp -and $script:Installer) { Say "installing the app"; Start-Process $script:Installer -Wait }
 }

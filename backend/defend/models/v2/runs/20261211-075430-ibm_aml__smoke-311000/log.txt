@@ -1,0 +1,9 @@
+[run] 20261211-075430-ibm_aml__smoke-311000 · smoke · ibm_aml__smoke · lightgbm / full
+=== ibm_aml / full / lightgbm: 21 features | train 214,328 (4,661 fraud, 4,476 synthetic) | val 44,771 | test 45,377 | probes 18,116
+[200]	train's average_precision: 0.998748	val's average_precision: 0.0329339
+[change] added 4,476 red-team training rows from rounds 1..2 and scored 18,116 frozen probe rows separately
+[change] adaptive loop round 2: bandit-targeted red-team batch added to training
+[test] ROC-AUC 0.9671  PR-AUC 0.1459 (random 0.0022)  recall@0.1%FPR 0.1717  best_iter 74  4s
+   red-team probes @0.1%FPR: recall 1.000 (train cells 1.0, held-out 1.0)
+[registry] ibm_aml__smoke-20261211-075436-e130: test set differs from the champion's (different data range or --nrows); not comparable, champion kept
+[run] 20261211-075430-ibm_aml__smoke-311000 succeeded in 4.1s

@@ -1,0 +1,2758 @@
+{
+ "run_id": "20261211-075503-voice__smoke-87359d",
+ "kind": "smoke",
+ "domain": "voice__smoke",
+ "name": "wavlm-base-plus + layer-weighted MLP",
+ "model_family": "ssl_head",
+ "tags": [
+  "deepfake",
+  "voice"
+ ],
+ "status": "succeeded",
+ "started_at": "2026-12-11T07:55:03",
+ "ended_at": "2026-12-11T07:57:43",
+ "duration_s": 157.3,
+ "command": "python.exe D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\v2\\train_voice_v2.py --asvspoof-hf --compare-v1 --smoke --max-train 600 --max-val 300 --max-test 600 --max-itw 300",
+ "git": {
+  "commit": "bd8135b0",
+  "dirty": true
+ },
+ "env": {
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "machine": "AYUSH",
+  "cpu_count": 12,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "packages": {
+   "numpy": "1.26.4",
+   "pandas": "3.0.5",
+   "scikit-learn": "1.9.0",
+   "lightgbm": "4.7.0",
+   "xgboost": "3.2.0",
+   "catboost": "1.2.10",
+   "torch": "2.2.2+cu121",
+   "transformers": "5.0.0",
+   "librosa": "0.11.0",
+   "fastapi": "0.141.1"
+  },
+  "where": "laptop (AYUSH)"
+ },
+ "params": {
+  "encoder": "microsoft/wavlm-base-plus",
+  "max_seconds": 4.0,
+  "asvspoof_hf": true,
+  "max_train": 600,
+  "max_val": 300,
+  "max_test": 600,
+  "max_itw": 300,
+  "train_bona_frac": 0.3,
+  "no_own_train": false,
+  "augment": 0.5,
+  "epochs": 60,
+  "patience": 8,
+  "hidden": 256,
+  "dropout": 0.3,
+  "lr": 0.001,
+  "weight_decay": 0.001,
+  "batch_size": 128,
+  "embed_batch": 16,
+  "primary": null,
+  "compare_v1": true,
+  "custom": null,
+  "smoke": true,
+  "device": null
+ },
+ "data": {
+  "sources": [
+   {
+    "kind": "real",
+    "name": "ASVspoof 2019 LA / train",
+    "where": "huggingface (streamed)",
+    "rows": 600,
+    "fraud_rows": 579,
+    "fingerprint": "asvspoof2019la:train:600:0.3"
+   },
+   {
+    "kind": "real",
+    "name": "ASVspoof 2019 LA / validation",
+    "where": "huggingface (streamed)",
+    "rows": 300,
+    "fraud_rows": 225,
+    "fingerprint": "asvspoof2019la:validation:300:None"
+   },
+   {
+    "kind": "real",
+    "name": "ASVspoof 2019 LA / test",
+    "where": "huggingface (streamed)",
+    "rows": 600,
+    "fraud_rows": 542,
+    "fingerprint": "asvspoof2019la:test:600:None"
+   },
+   {
+    "kind": "own_generated",
+    "name": "FraudShield voice clones + bonafide",
+    "rows": 166,
+    "held_out_cells": [
+     "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer"
+    ],
+    "fingerprint": "own_voice:166"
+   }
+  ],
+  "splits": {
+   "train": {
+    "n": 1036,
+    "n_pos": 921,
+    "pos_rate": 0.888996138996139,
+    "augmented": 341,
+    "by_source": {
+     "asvspoof2019_la/train": {
+      "count": 893,
+      "sum": 866
+     },
+     "own:voice_attacks": {
+      "count": 55,
+      "sum": 55
+     },
+     "own:voice_bonafide": {
+      "count": 88,
+      "sum": 0
+     }
+    }
+   },
+   "val": {
+    "n": 320,
+    "n_pos": 233,
+    "pos_rate": 0.728125,
+    "by_source": {
+     "asvspoof2019_la/validation": {
+      "count": 300,
+      "sum": 225
+     },
+     "own:voice_attacks": {
+      "count": 8,
+      "sum": 8
+     },
+     "own:voice_bonafide": {
+      "count": 12,
+      "sum": 0
+     }
+    }
+   },
+   "test: asvspoof_eval": {
+    "n": 600,
+    "n_pos": 542,
+    "pos_rate": 0.9033333333333333,
+    "by_segment": {
+     "bonafide": 58,
+     "A19": 52,
+     "A16": 50,
+     "A14": 47,
+     "A10": 46,
+     "A18": 45,
+     "A15": 44,
+     "A17": 42,
+     "A13": 42,
+     "A09": 39,
+     "A08": 39,
+     "A12": 34,
+     "A11": 33,
+     "A07": 29
+    }
+   },
+   "test: own": {
+    "n": 51,
+    "n_pos": 40,
+    "pos_rate": 0.7843137254901961,
+    "by_segment": {
+     "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer": 40,
+     "bonafide": 11
+    }
+   }
+  },
+  "features": [],
+  "preview": {},
+  "samples": {
+   "train": [
+    {
+     "id": "asv:LA_T_5696999",
+     "label": 1,
+     "segment": "A01",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_2099752",
+     "label": 1,
+     "segment": "A01",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_1736329",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_045",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_6243480",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "modulation"
+    },
+    {
+     "id": "asv:LA_T_1451038",
+     "label": 1,
+     "segment": "A01",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_9483476",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "telephone_8k"
+    },
+    {
+     "id": "asv:LA_T_7736653",
+     "label": 1,
+     "segment": "A06",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_5329371",
+     "label": 1,
+     "segment": "A01",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_5526945",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "noise"
+    },
+    {
+     "id": "asv:LA_T_6957313",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_7961155",
+     "label": 1,
+     "segment": "A01",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_4551441",
+     "label": 1,
+     "segment": "A06",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "telephone_8k"
+    },
+    {
+     "id": "own:librispeech_bonafide_002",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_7829469",
+     "label": 1,
+     "segment": "A01",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "mulaw"
+    },
+    {
+     "id": "asv:LA_T_6431312",
+     "label": 1,
+     "segment": "A01",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_5701632",
+     "label": 1,
+     "segment": "A02",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_5726173",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_4388574",
+     "label": 1,
+     "segment": "A01",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_006",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_9085745",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_3847366",
+     "label": 1,
+     "segment": "A01",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "mulaw"
+    },
+    {
+     "id": "asv:LA_T_4359814",
+     "label": 1,
+     "segment": "A02",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "telephone_8k"
+    },
+    {
+     "id": "asv:LA_T_9210982",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "noise"
+    },
+    {
+     "id": "asv:LA_T_1032079",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_068",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": "mulaw"
+    },
+    {
+     "id": "asv:LA_T_9210982",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_3965671",
+     "label": 1,
+     "segment": "A01",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "noise"
+    },
+    {
+     "id": "asv:LA_T_3644525",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_3993412",
+     "label": 1,
+     "segment": "A01",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_5160331",
+     "label": 1,
+     "segment": "A06",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_8847275",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_9199787",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_002",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": "gain"
+    },
+    {
+     "id": "asv:LA_T_1036683",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "gain"
+    },
+    {
+     "id": "asv:LA_T_2112199",
+     "label": 1,
+     "segment": "A01",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_3850846",
+     "label": 1,
+     "segment": "A06",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "gain"
+    },
+    {
+     "id": "asv:LA_T_6094845",
+     "label": 1,
+     "segment": "A02",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "gain"
+    },
+    {
+     "id": "own:librispeech_bonafide_069",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": "modulation"
+    },
+    {
+     "id": "asv:LA_T_7311890",
+     "label": 1,
+     "segment": "A01",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "modulation"
+    },
+    {
+     "id": "asv:LA_T_6497447",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "modulation"
+    },
+    {
+     "id": "asv:LA_T_1975117",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_5569411",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_3653342",
+     "label": 1,
+     "segment": "A06",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_3871941",
+     "label": 1,
+     "segment": "A02",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_44a4a11a589f",
+     "label": 1,
+     "segment": "script_type=kyc_reverification|urgency=high",
+     "source": "own:voice_attacks",
+     "cell": "script_type=kyc_reverification|urgency=high",
+     "augmentation": "gain"
+    },
+    {
+     "id": "asv:LA_T_5763402",
+     "label": 1,
+     "segment": "A06",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "mulaw"
+    },
+    {
+     "id": "own:librispeech_bonafide_072",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_9364567",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "telephone_8k"
+    },
+    {
+     "id": "asv:LA_T_7445024",
+     "label": 1,
+     "segment": "A02",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_1569111",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_2590155",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_4630359",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "modulation"
+    },
+    {
+     "id": "asv:LA_T_5663821",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_004",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_5451432",
+     "label": 1,
+     "segment": "A01",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": "mulaw"
+    },
+    {
+     "id": "asv:LA_T_5519166",
+     "label": 1,
+     "segment": "A02",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_1942388",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_T_1526279",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/train",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_5a157a60e518",
+     "label": 1,
+     "segment": "script_type=bank_manager_verification|urgency=high",
+     "source": "own:voice_attacks",
+     "cell": "script_type=bank_manager_verification|urgency=high",
+     "augmentation": null
+    }
+   ],
+   "val": [
+    {
+     "id": "asv:LA_D_2490273",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_3394845",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_6517704",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_4670510",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_6226339",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_8067809",
+     "label": 1,
+     "segment": "A06",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_8600478",
+     "label": 1,
+     "segment": "A06",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_7748381",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_8754373",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_3597738",
+     "label": 1,
+     "segment": "A02",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_6547198",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_8503024",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_3738196",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_8262471",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_7200791",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_063",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_2112026",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_6710195",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_7499183",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_4224972",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_000",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_1607104",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_7668086",
+     "label": 1,
+     "segment": "A06",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_6866603",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_4026006",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_9798493",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_2831844",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_7250160",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_3495463",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_4194240",
+     "label": 1,
+     "segment": "A02",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_9080371",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_4016003",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_2482996",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_1cd66f608473",
+     "label": 1,
+     "segment": "script_type=bank_manager_verification|urgency=high",
+     "source": "own:voice_attacks",
+     "cell": "script_type=bank_manager_verification|urgency=high",
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_9359637",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_8384378",
+     "label": 1,
+     "segment": "A06",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_2987509",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_6000471",
+     "label": 1,
+     "segment": "A02",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_7833764",
+     "label": 1,
+     "segment": "A06",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_082",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_6809474",
+     "label": 1,
+     "segment": "A02",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_4253580",
+     "label": 1,
+     "segment": "A02",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_3355540",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_062",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_4278889",
+     "label": 1,
+     "segment": "A02",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_1364216",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_9755271",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_2798127",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_2292607",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_9948386",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_061",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_8111410",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_92b30cecd2d1",
+     "label": 1,
+     "segment": "script_type=bank_manager_verification|urgency=high",
+     "source": "own:voice_attacks",
+     "cell": "script_type=bank_manager_verification|urgency=high",
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_9661221",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_5563808",
+     "label": 1,
+     "segment": "A02",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_1793742",
+     "label": 1,
+     "segment": "A03",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_9735662",
+     "label": 1,
+     "segment": "A05",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_4103449",
+     "label": 1,
+     "segment": "A04",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_9160310",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_D_1481335",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/validation",
+     "cell": null,
+     "augmentation": null
+    }
+   ],
+   "test: asvspoof_eval": [
+    {
+     "id": "asv:LA_E_8204017",
+     "label": 1,
+     "segment": "A19",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_8072505",
+     "label": 1,
+     "segment": "A13",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_4479321",
+     "label": 1,
+     "segment": "A17",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_3001970",
+     "label": 1,
+     "segment": "A13",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_9407639",
+     "label": 1,
+     "segment": "A13",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_1560440",
+     "label": 1,
+     "segment": "A09",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_4203641",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_7930635",
+     "label": 1,
+     "segment": "A10",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_1709002",
+     "label": 1,
+     "segment": "A18",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_7747422",
+     "label": 1,
+     "segment": "A18",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_5434918",
+     "label": 1,
+     "segment": "A08",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_2819187",
+     "label": 1,
+     "segment": "A19",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_2950738",
+     "label": 1,
+     "segment": "A09",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_8801730",
+     "label": 1,
+     "segment": "A15",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_3519585",
+     "label": 1,
+     "segment": "A17",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_2006350",
+     "label": 1,
+     "segment": "A19",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_1324715",
+     "label": 1,
+     "segment": "A18",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_9705372",
+     "label": 1,
+     "segment": "A14",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_1126649",
+     "label": 1,
+     "segment": "A19",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_7974517",
+     "label": 1,
+     "segment": "A08",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_4411110",
+     "label": 1,
+     "segment": "A10",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_5733317",
+     "label": 1,
+     "segment": "A14",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_6465809",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_9098238",
+     "label": 1,
+     "segment": "A18",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_9110462",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_1961491",
+     "label": 1,
+     "segment": "A16",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_1499467",
+     "label": 1,
+     "segment": "A14",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_5075873",
+     "label": 1,
+     "segment": "A16",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_9045698",
+     "label": 1,
+     "segment": "A08",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_4847733",
+     "label": 1,
+     "segment": "A13",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_8321614",
+     "label": 1,
+     "segment": "A12",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_5777734",
+     "label": 1,
+     "segment": "A14",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_5927426",
+     "label": 1,
+     "segment": "A13",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_5664137",
+     "label": 1,
+     "segment": "A18",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_3535796",
+     "label": 1,
+     "segment": "A18",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_9450731",
+     "label": 1,
+     "segment": "A17",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_5506628",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_2692228",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_1637201",
+     "label": 1,
+     "segment": "A19",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_9375426",
+     "label": 1,
+     "segment": "A15",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_4564898",
+     "label": 1,
+     "segment": "A10",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_7321192",
+     "label": 1,
+     "segment": "A11",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_6110022",
+     "label": 1,
+     "segment": "A15",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_6356050",
+     "label": 1,
+     "segment": "A14",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_1825038",
+     "label": 1,
+     "segment": "A09",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_4931790",
+     "label": 1,
+     "segment": "A16",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_6606104",
+     "label": 1,
+     "segment": "A13",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_5569970",
+     "label": 1,
+     "segment": "A13",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_1715781",
+     "label": 1,
+     "segment": "A16",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_5256029",
+     "label": 1,
+     "segment": "A07",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_7609664",
+     "label": 1,
+     "segment": "A09",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_3120067",
+     "label": 1,
+     "segment": "A14",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_4113233",
+     "label": 1,
+     "segment": "A09",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_7997683",
+     "label": 1,
+     "segment": "A17",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_8863857",
+     "label": 1,
+     "segment": "A11",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_4675044",
+     "label": 1,
+     "segment": "A15",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_5921124",
+     "label": 1,
+     "segment": "A10",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_8593989",
+     "label": 1,
+     "segment": "A15",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_3313524",
+     "label": 1,
+     "segment": "A10",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    },
+    {
+     "id": "asv:LA_E_1815676",
+     "label": 1,
+     "segment": "A07",
+     "source": "asvspoof2019_la/test",
+     "cell": null,
+     "augmentation": null
+    }
+   ],
+   "test: own": [
+    {
+     "id": "own:voice_scam_92f7183d92a3",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_058f534e296f",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_057",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_b413b7ec9151",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_d532e342155b",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_028",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_bc58fb97b46f",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_078",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_ce9a2bbadd9b",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_b6078bbf6ea9",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_0ab10b3e4783",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_b86de1bcec12",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_052",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_020",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_fee196a72e49",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_9173bcc64691",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_009",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_fdbce3211957",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_6f93ae28231d",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_b15b0776c199",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_3d14142e66b4",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_022",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_6dde065f9c67",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_038",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_e448d29c7675",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_999e2d908218",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_1044ab1e7119",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_df38dea71ee6",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_5610bc1151e4",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_be7e29274d5c",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_307d85a56316",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_b6ba0f2ef237",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_036",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_e3db95bec6ec",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_6de92985e655",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_81d35704e3c1",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_b1c666bfe703",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_1671f8e357b9",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_1ed1d15d20b8",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_055",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_0549069f32b4",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_6be214282134",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_000f356b8d2d",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_593ad7265bf2",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_11fd69817b95",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_32ba6ce3f91b",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_23e22364dd3d",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_21896ccca2be",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_3baeb343c628",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    },
+    {
+     "id": "own:librispeech_bonafide_023",
+     "label": 0,
+     "segment": "bonafide",
+     "source": "own:voice_bonafide",
+     "cell": "bonafide",
+     "augmentation": null
+    },
+    {
+     "id": "own:voice_scam_f2001cef03e6",
+     "label": 1,
+     "segment": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "source": "own:voice_attacks",
+     "cell": "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer",
+     "augmentation": null
+    }
+   ]
+  },
+  "notes": [
+   "Primary (registered, frozen) test set: asvspoof_eval. Thresholds are picked on the validation set (320 clips) and applied unchanged to every test set.",
+   "Held-out voice cells (never trained on): script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer"
+  ]
+ },
+ "curves": {
+  "loss": {
+   "train": [
+    [
+     1,
+     0.11157304760514539
+    ],
+    [
+     2,
+     0.059361721867242374
+    ],
+    [
+     3,
+     0.04236928998532213
+    ],
+    [
+     4,
+     0.04078195265648908
+    ],
+    [
+     5,
+     0.032558238450222036
+    ],
+    [
+     6,
+     0.02441794314317434
+    ],
+    [
+     7,
+     0.019289390863599005
+    ],
+    [
+     8,
+     0.021228396595800905
+    ],
+    [
+     9,
+     0.018918293814128084
+    ],
+    [
+     10,
+     0.013385728519395512
+    ],
+    [
+     11,
+     0.02950465153636677
+    ],
+    [
+     12,
+     0.02277429194754155
+    ],
+    [
+     13,
+     0.017118149259915165
+    ],
+    [
+     14,
+     0.010696164787203994
+    ],
+    [
+     15,
+     0.012428898189008294
+    ],
+    [
+     16,
+     0.00898705459555834
+    ],
+    [
+     17,
+     0.006006139105825926
+    ],
+    [
+     18,
+     0.0076411922427337495
+    ],
+    [
+     19,
+     0.008582687496232826
+    ],
+    [
+     20,
+     0.004873918419754183
+    ],
+    [
+     21,
+     0.005255771105080613
+    ],
+    [
+     22,
+     0.003848590295555962
+    ],
+    [
+     23,
+     0.003421801355897546
+    ],
+    [
+     24,
+     0.003069827413999091
+    ],
+    [
+     25,
+     0.0029666189088137338
+    ]
+   ],
+   "val": [
+    [
+     1,
+     0.34038397669792175
+    ],
+    [
+     2,
+     0.22961612045764923
+    ],
+    [
+     3,
+     0.22183355689048767
+    ],
+    [
+     4,
+     0.17830851674079895
+    ],
+    [
+     5,
+     0.10721709579229355
+    ],
+    [
+     6,
+     0.17585375905036926
+    ],
+    [
+     7,
+     0.17743924260139465
+    ],
+    [
+     8,
+     0.344984233379364
+    ],
+    [
+     9,
+     0.13978144526481628
+    ],
+    [
+     10,
+     0.09612743556499481
+    ],
+    [
+     11,
+     0.5622292160987854
+    ],
+    [
+     12,
+     0.06269346177577972
+    ],
+    [
+     13,
+     0.2875071167945862
+    ],
+    [
+     14,
+     0.09976723045110703
+    ],
+    [
+     15,
+     0.2914925813674927
+    ],
+    [
+     16,
+     0.12986966967582703
+    ],
+    [
+     17,
+     0.27254584431648254
+    ],
+    [
+     18,
+     0.07814961671829224
+    ],
+    [
+     19,
+     0.30384498834609985
+    ],
+    [
+     20,
+     0.17243950068950653
+    ],
+    [
+     21,
+     0.23258554935455322
+    ],
+    [
+     22,
+     0.2091398537158966
+    ],
+    [
+     23,
+     0.21517673134803772
+    ],
+    [
+     24,
+     0.23268628120422363
+    ],
+    [
+     25,
+     0.2082100659608841
+    ]
+   ]
+  },
+  "val ROC-AUC": {
+   "val": [
+    [
+     1,
+     0.8816042622465591
+    ],
+    [
+     2,
+     0.9511617581767057
+    ],
+    [
+     3,
+     0.9677371614621874
+    ],
+    [
+     4,
+     0.962310690148488
+    ],
+    [
+     5,
+     0.9740516008090376
+    ],
+    [
+     6,
+     0.975778205317942
+    ],
+    [
+     7,
+     0.9742489270386265
+    ],
+    [
+     8,
+     0.9786394356469834
+    ],
+    [
+     9,
+     0.9818459868778058
+    ],
+    [
+     10,
+     0.9773074835972572
+    ],
+    [
+     11,
+     0.9739036061368457
+    ],
+    [
+     12,
+     0.9851512012234226
+    ],
+    [
+     13,
+     0.9871244635193134
+    ],
+    [
+     14,
+     0.9771101573676682
+    ],
+    [
+     15,
+     0.98357259138671
+    ],
+    [
+     16,
+     0.9840659069606826
+    ],
+    [
+     17,
+     0.9894923782743822
+    ],
+    [
+     18,
+     0.9815993290908194
+    ],
+    [
+     19,
+     0.9824872971239702
+    ],
+    [
+     20,
+     0.9781461200730106
+    ],
+    [
+     21,
+     0.977850130728627
+    ],
+    [
+     22,
+     0.9777021360564353
+    ],
+    [
+     23,
+     0.9803660401558878
+    ],
+    [
+     24,
+     0.9798233930245177
+    ],
+    [
+     25,
+     0.9773074835972572
+    ]
+   ]
+  },
+  "val EER (lower is better)": {
+   "val": [
+    [
+     1,
+     0.20645256770756254
+    ],
+    [
+     2,
+     0.10897341029056286
+    ],
+    [
+     3,
+     0.10537220660056235
+    ],
+    [
+     4,
+     0.09104138917665633
+    ],
+    [
+     5,
+     0.07096344531596864
+    ],
+    [
+     6,
+     0.09747915741699964
+    ],
+    [
+     7,
+     0.09318731192343743
+    ],
+    [
+     8,
+     0.07096344531596864
+    ],
+    [
+     9,
+     0.05448670514528146
+    ],
+    [
+     10,
+     0.08529426273987473
+    ],
+    [
+     11,
+     0.09104138917665633
+    ],
+    [
+     12,
+     0.0523407823985003
+    ],
+    [
+     13,
+     0.04873957870849985
+    ],
+    [
+     14,
+     0.08314833999309357
+    ],
+    [
+     15,
+     0.06881752256918754
+    ],
+    [
+     16,
+     0.07096344531596864
+    ],
+    [
+     17,
+     0.04659365596171869
+    ],
+    [
+     18,
+     0.06667159982240638
+    ],
+    [
+     19,
+     0.06092447338562477
+    ],
+    [
+     20,
+     0.09104138917665633
+    ],
+    [
+     21,
+     0.08100241724631246
+    ],
+    [
+     22,
+     0.08100241724631246
+    ],
+    [
+     23,
+     0.08100241724631246
+    ],
+    [
+     24,
+     0.08314833999309357
+    ],
+    [
+     25,
+     0.09104138917665633
+    ]
+   ]
+  }
+ },
+ "metrics": {
+  "test_sets": {
+   "asvspoof_eval": {
+    "n": 600,
+    "n_pos": 542,
+    "threshold_from": "asvspoof_eval validation slice",
+    "recall_at_global_val_threshold": 0.8874538745387454,
+    "roc_auc": 0.9486257793612419,
+    "pr_auc": 0.9937114802823682,
+    "eer": 0.10246214531110825,
+    "recall_at_1pct_fpr": 0.8874538745387454,
+    "fpr_at_val_1pct_threshold": 0.06896551724137931,
+    "recall_at_0.1pct_fpr": 0.8874538745387454,
+    "segments": {
+     "A09": {
+      "n_fraud": 39,
+      "recall": 0.9743589743589743
+     },
+     "A14": {
+      "n_fraud": 47,
+      "recall": 0.8936170212765957
+     },
+     "A17": {
+      "n_fraud": 42,
+      "recall": 0.7857142857142857
+     },
+     "A13": {
+      "n_fraud": 42,
+      "recall": 1.0
+     },
+     "A16": {
+      "n_fraud": 50,
+      "recall": 0.98
+     },
+     "A08": {
+      "n_fraud": 39,
+      "recall": 1.0
+     },
+     "A12": {
+      "n_fraud": 34,
+      "recall": 0.9705882352941176
+     },
+     "A10": {
+      "n_fraud": 46,
+      "recall": 0.9347826086956522
+     },
+     "A18": {
+      "n_fraud": 45,
+      "recall": 0.9111111111111111
+     },
+     "A19": {
+      "n_fraud": 52,
+      "recall": 0.36538461538461536
+     },
+     "A07": {
+      "n_fraud": 29,
+      "recall": 1.0
+     },
+     "A15": {
+      "n_fraud": 44,
+      "recall": 0.9545454545454546
+     },
+     "A11": {
+      "n_fraud": 33,
+      "recall": 0.9393939393939394
+     }
+    }
+   },
+   "own": {
+    "n": 51,
+    "n_pos": 40,
+    "threshold_from": "own validation slice",
+    "recall_at_global_val_threshold": 0.025,
+    "roc_auc": 0.9590909090909091,
+    "pr_auc": 0.9877394861739263,
+    "eer": 0.08295454545454543,
+    "recall_at_1pct_fpr": 0.225,
+    "fpr_at_val_1pct_threshold": 0.0,
+    "recall_at_0.1pct_fpr": 0.225,
+    "segments": {
+     "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer": {
+      "n_fraud": 40,
+      "recall": 0.225
+     }
+    }
+   }
+  },
+  "threshold_val_1pct_fpr": 0.9829136729250417,
+  "threshold_val_0_1pct_fpr": 0.9829136729250417,
+  "pr_auc": 0.9937114802823682,
+  "roc_auc": 0.9486257793612419,
+  "eer": 0.10246214531110825,
+  "primary_test_set": "asvspoof_eval",
+  "recall_at_1pct_fpr": 0.8874538745387454,
+  "recall_at_0.1pct_fpr": 0.8874538745387454,
+  "operating_points": {
+   "best_f1_on_val": {
+    "threshold": 0.950718104839325,
+    "precision": 0.9788053949903661,
+    "recall": 0.9372693726937269,
+    "f1": 0.9575871819038643,
+    "false_positive_rate": 0.1896551724137931,
+    "tp": 508,
+    "fp": 11,
+    "fn": 34,
+    "tn": 47
+   },
+   "fpr_1pct_on_val": {
+    "threshold": 0.9829136729250417,
+    "precision": 0.9917525773195877,
+    "recall": 0.8874538745387454,
+    "f1": 0.9367088607594938,
+    "false_positive_rate": 0.06896551724137931,
+    "tp": 481,
+    "fp": 4,
+    "fn": 61,
+    "tn": 54
+   },
+   "fpr_0.1pct_on_val": {
+    "threshold": 0.9829136729250417,
+    "precision": 0.9917525773195877,
+    "recall": 0.8874538745387454,
+    "f1": 0.9367088607594938,
+    "false_positive_rate": 0.06896551724137931,
+    "tp": 481,
+    "fp": 4,
+    "fn": 61,
+    "tn": 54
+   }
+  },
+  "segments": {
+   "A09": {
+    "n_fraud": 39,
+    "recall": 0.9743589743589743
+   },
+   "A14": {
+    "n_fraud": 47,
+    "recall": 0.8936170212765957
+   },
+   "A17": {
+    "n_fraud": 42,
+    "recall": 0.7857142857142857
+   },
+   "A13": {
+    "n_fraud": 42,
+    "recall": 1.0
+   },
+   "A16": {
+    "n_fraud": 50,
+    "recall": 0.98
+   },
+   "A08": {
+    "n_fraud": 39,
+    "recall": 1.0
+   },
+   "A12": {
+    "n_fraud": 34,
+    "recall": 0.9705882352941176
+   },
+   "A10": {
+    "n_fraud": 46,
+    "recall": 0.9347826086956522
+   },
+   "A18": {
+    "n_fraud": 45,
+    "recall": 0.9111111111111111
+   },
+   "A19": {
+    "n_fraud": 52,
+    "recall": 0.36538461538461536
+   },
+   "A07": {
+    "n_fraud": 29,
+    "recall": 1.0
+   },
+   "A15": {
+    "n_fraud": 44,
+    "recall": 0.9545454545454546
+   },
+   "A11": {
+    "n_fraud": 33,
+    "recall": 0.9393939393939394
+   }
+  },
+  "adversarial": {
+   "threshold": "fpr_1pct_on_val",
+   "set": "own",
+   "per_cell": {
+    "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer": {
+     "n": 40,
+     "recall": 0.225,
+     "mean_score": 0.3076767325401306
+    }
+   },
+   "recall_at_fpr_0.1pct": 0.225,
+   "recall_held_out_cells": 0.225,
+   "recall_train_cells": null,
+   "n_probe_fraud_rows": 40
+  },
+  "adversarial_recall": 0.225,
+  "adversarial_held_out_recall": 0.225
+ },
+ "changes": [
+  {
+   "at": "07:56:45",
+   "text": "telephony/modulation augmentation on 50% of training clips: telephone_8k, mulaw, noise, gain, modulation"
+  },
+  {
+   "at": "07:57:21",
+   "text": "embedded 1,036 new train clips with microsoft/wavlm-base-plus (cached for later runs)"
+  },
+  {
+   "at": "07:57:27",
+   "text": "embedded 320 new val clips with microsoft/wavlm-base-plus (cached for later runs)"
+  },
+  {
+   "at": "07:57:39",
+   "text": "embedded 600 new asvspoof_eval clips with microsoft/wavlm-base-plus (cached for later runs)"
+  },
+  {
+   "at": "07:57:41",
+   "text": "embedded 51 new own clips with microsoft/wavlm-base-plus (cached for later runs)"
+  },
+  {
+   "at": "07:57:42",
+   "text": "head kept epoch 17 (best val EER 0.0466); encoder layers weighted most: L0 0.08, L7 0.08, L5 0.08"
+  },
+  {
+   "at": "07:57:42",
+   "text": "thresholds calibrated per source (own clones vs ASVspoof): each test set uses its own validation slice"
+  }
+ ],
+ "diff_vs_previous": {
+  "previous_run": "20261210-223852-voice__smoke-f4de31",
+  "params_changed": {
+   "compare_v1": [
+    false,
+    true
+   ],
+   "embed_batch": [
+    8,
+    16
+   ],
+   "max_itw": [
+    3000,
+    300
+   ],
+   "epochs": [
+    40,
+    60
+   ]
+  },
+  "features_added": [],
+  "features_removed": [],
+  "sources_added": [],
+  "sources_removed": [],
+  "metrics": {
+   "pr_auc": [
+    0.992954328091111,
+    0.9937114802823682
+   ],
+   "roc_auc": [
+    0.9433770199770963,
+    0.9486257793612419
+   ],
+   "eer": [
+    0.10707469143656956,
+    0.10246214531110825
+   ],
+   "recall_at_0.1pct_fpr": [
+    0.7693726937269373,
+    0.8874538745387454
+   ],
+   "recall_at_1pct_fpr": [
+    0.7693726937269373,
+    0.8874538745387454
+   ],
+   "adversarial_recall": [
+    0.025,
+    0.225
+   ]
+  }
+ },
+ "artifacts": {
+  "head": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\models\\v2\\voice__smoke\\20261211-075503-voice__smoke-87359d.head.pt"
+ },
+ "version_id": "voice__smoke-20261211-075742-54b5",
+ "decision": "promoted: PR-AUC +0.0008, recall@0.1%FPR +0.1181, adversarial-probe recall +0.2000 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)",
+ "error": null,
+ "notes": [],
+ "layer_weights": [
+  0.08241896331310272,
+  0.07684601843357086,
+  0.07718051224946976,
+  0.07805781066417694,
+  0.07679097354412079,
+  0.07890067994594574,
+  0.07809624820947647,
+  0.07930533587932587,
+  0.07599493861198425,
+  0.07394015043973923,
+  0.07298710942268372,
+  0.0755389928817749,
+  0.07394225150346756
+ ]
+}

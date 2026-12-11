@@ -1599,3 +1599,229 @@ What the system changed:
 | recall_at_0.1pct_fpr | 0.1133 | 0.4967 | 0.3833 |
 | adversarial_probe_recall | 0.5467 | 0.5133 | -0.0333 |
 
+
+## v2 ledger — baf__smoke-20261211-075245-a345 (2026-12-11T07:52:45)
+
+Domain `baf__smoke`, feature set `full`, frozen time-based test n=61,256 (927 positive). **first version for this domain**
+
+PR-AUC 0.1944 (random 0.0151) · ROC-AUC 0.8830 · recall@0.1%FPR 0.0787
+
+
+## v2 ledger — baf__smoke-20261211-075255-4472 (2026-12-11T07:52:55)
+
+Domain `baf__smoke`, feature set `no_device`, frozen time-based test n=61,256 (927 positive). **kept champion: PR-AUC -0.0330, recall@0.1%FPR -0.0119 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)**
+
+PR-AUC 0.1614 (random 0.0151) · ROC-AUC 0.8685 · recall@0.1%FPR 0.0669
+
+What the system changed:
+- feature set full -> no_device
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.1944 | 0.1614 | -0.0330 |
+| roc_auc | 0.8830 | 0.8685 | -0.0145 |
+| recall_at_0.1pct_fpr | 0.0787 | 0.0669 | -0.0119 |
+
+
+## v2 ledger — ibm_aml__smoke-20261211-075318-7db2 (2026-12-11T07:53:18)
+
+Domain `ibm_aml__smoke`, feature set `full`, frozen time-based test n=45,377 (99 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.1266 (random 0.0022) · ROC-AUC 0.9655 · recall@0.1%FPR 0.1717
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.0301 | 0.1266 | 0.0965 |
+| roc_auc | 0.4830 | 0.9655 | 0.4825 |
+| recall_at_0.1pct_fpr | 0.0122 | 0.1717 | 0.1595 |
+| adversarial_probe_recall | 1.0000 | — | — |
+
+
+## v2 ledger — ibm_aml__smoke-20261211-075322-abb0 (2026-12-11T07:53:22)
+
+Domain `ibm_aml__smoke`, feature set `no_account_history`, frozen time-based test n=45,377 (99 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.1038 (random 0.0022) · ROC-AUC 0.9389 · recall@0.1%FPR 0.1414
+
+What the system changed:
+- feature set full -> no_account_history
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.0301 | 0.1038 | 0.0737 |
+| roc_auc | 0.4830 | 0.9389 | 0.4559 |
+| recall_at_0.1pct_fpr | 0.0122 | 0.1414 | 0.1292 |
+| adversarial_probe_recall | 1.0000 | — | — |
+
+
+## v2 ledger — ibm_aml__smoke-20261211-075348-45f0 (2026-12-11T07:53:48)
+
+Domain `ibm_aml__smoke`, feature set `full`, frozen time-based test n=45,377 (99 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.1266 (random 0.0022) · ROC-AUC 0.9655 · recall@0.1%FPR 0.1717
+
+What the system changed:
+- added 0 red-team training rows from rounds 1..0 and scored 18,116 frozen probe rows separately
+- adaptive loop round 0: real data only, probes attached
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.0301 | 0.1266 | 0.0965 |
+| roc_auc | 0.4830 | 0.9655 | 0.4825 |
+| recall_at_0.1pct_fpr | 0.0122 | 0.1717 | 0.1595 |
+| adversarial_probe_recall | 1.0000 | 0.0066 | -0.9934 |
+
+
+## v2 ledger — ibm_aml__smoke-20261211-075412-791d (2026-12-11T07:54:12)
+
+Domain `ibm_aml__smoke`, feature set `full`, frozen time-based test n=45,377 (99 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.1144 (random 0.0022) · ROC-AUC 0.9659 · recall@0.1%FPR 0.1212
+
+What the system changed:
+- added 2,278 red-team training rows from rounds 1..1 and scored 18,116 frozen probe rows separately
+- adaptive loop round 1: bandit-targeted red-team batch added to training
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.0301 | 0.1144 | 0.0842 |
+| roc_auc | 0.4830 | 0.9659 | 0.4829 |
+| recall_at_0.1pct_fpr | 0.0122 | 0.1212 | 0.1090 |
+| adversarial_probe_recall | 1.0000 | 1.0000 | 0.0000 |
+
+
+## v2 ledger — ibm_aml__smoke-20261211-075436-e130 (2026-12-11T07:54:36)
+
+Domain `ibm_aml__smoke`, feature set `full`, frozen time-based test n=45,377 (99 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.1459 (random 0.0022) · ROC-AUC 0.9671 · recall@0.1%FPR 0.1717
+
+What the system changed:
+- added 4,476 red-team training rows from rounds 1..2 and scored 18,116 frozen probe rows separately
+- adaptive loop round 2: bandit-targeted red-team batch added to training
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.0301 | 0.1459 | 0.1157 |
+| roc_auc | 0.4830 | 0.9671 | 0.4841 |
+| recall_at_0.1pct_fpr | 0.0122 | 0.1717 | 0.1595 |
+| adversarial_probe_recall | 1.0000 | 1.0000 | 0.0000 |
+
+
+## v2 ledger — ibm_aml__smoke-20261211-075501-d958 (2026-12-11T07:55:01)
+
+Domain `ibm_aml__smoke`, feature set `full`, frozen time-based test n=45,377 (99 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.1191 (random 0.0022) · ROC-AUC 0.9665 · recall@0.1%FPR 0.1212
+
+What the system changed:
+- added 6,721 red-team training rows from rounds 1..3 and scored 18,116 frozen probe rows separately
+- adaptive loop round 3: bandit-targeted red-team batch added to training
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.0301 | 0.1191 | 0.0890 |
+| roc_auc | 0.4830 | 0.9665 | 0.4835 |
+| recall_at_0.1pct_fpr | 0.0122 | 0.1212 | 0.1090 |
+| adversarial_probe_recall | 1.0000 | 1.0000 | 0.0000 |
+
+
+## v2 ledger — voice__smoke-20261211-075742-54b5 (2026-12-11T07:57:43)
+
+Domain `voice__smoke`, feature set `microsoft/wavlm-base-plus`, frozen time-based test n=600 (542 positive). **promoted: PR-AUC +0.0008, recall@0.1%FPR +0.1181, adversarial-probe recall +0.2000 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)**
+
+PR-AUC 0.9937 (random 0.9033) · ROC-AUC 0.9486 · recall@0.1%FPR 0.8875
+
+What the system changed:
+- telephony/modulation augmentation on 50% of training clips: telephone_8k, mulaw, noise, gain, modulation
+- embedded 1,036 new train clips with microsoft/wavlm-base-plus (cached for later runs)
+- embedded 320 new val clips with microsoft/wavlm-base-plus (cached for later runs)
+- embedded 600 new asvspoof_eval clips with microsoft/wavlm-base-plus (cached for later runs)
+- embedded 51 new own clips with microsoft/wavlm-base-plus (cached for later runs)
+- head kept epoch 17 (best val EER 0.0466); encoder layers weighted most: L0 0.08, L7 0.08, L5 0.08
+- thresholds calibrated per source (own clones vs ASVspoof): each test set uses its own validation slice
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.9930 | 0.9937 | 0.0008 |
+| roc_auc | 0.9434 | 0.9486 | 0.0052 |
+| recall_at_0.1pct_fpr | 0.7694 | 0.8875 | 0.1181 |
+| adversarial_probe_recall | 0.0250 | 0.2250 | 0.2000 |
+
+
+## v2 ledger — face__smoke-20261211-075942-8f8e (2026-12-11T07:59:42)
+
+Domain `face__smoke`, feature set `openai/clip-vit-base-patch32`, frozen time-based test n=1,000 (500 positive). **first version for this domain**
+
+PR-AUC 0.9810 (random 0.5000) · ROC-AUC 0.9829 · recall@0.1%FPR 0.5340
+
+What the system changed:
+- embedded 2,000 new train images with openai/clip-vit-base-patch32 (cached)
+- embedded 1,000 new train (laundered) images with openai/clip-vit-base-patch32 (cached)
+- added 1,000 laundered training faces (JPEG 50-75, 0.5-0.8x down/up-scale) to mimic a video call
+- embedded 500 new val images with openai/clip-vit-base-patch32 (cached)
+- embedded 1,000 new test images with openai/clip-vit-base-patch32 (cached)
+- embedded 1,000 new test (laundered) images with openai/clip-vit-base-patch32 (cached)
+- embedded 72 new own KYC frames images with openai/clip-vit-base-patch32 (cached)
+- head kept epoch 9 (best val EER 0.0360); encoder layers weighted most: L3 0.27, L2 0.25, L1 0.24
+
+
+## v2 ledger — document__smoke-20261211-080317-2cd4 (2026-12-11T08:03:17)
+
+Domain `document__smoke`, feature set `forensics_lgbm+content`, frozen time-based test n=150 (135 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.9994 (random 0.9000) · ROC-AUC 0.9946 · recall@0.1%FPR 0.9926
+
+What the system changed:
+- vendor master built from 62 TRAINING-split genuine invoices: 10 beneficiaries, 56 accounts on file
+- added 150 laundered copies (JPEG 60-80, 0.7-0.9x resize, blur) of training images
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.9196 | 0.9994 | 0.0799 |
+| roc_auc | 0.6108 | 0.9946 | 0.3837 |
+| recall_at_0.1pct_fpr | 0.0583 | 0.9926 | 0.9343 |
+| adversarial_probe_recall | 0.0583 | 0.9926 | 0.9343 |
+
+
+## v2 ledger — ibm_aml_graph-20261211-095857-2a52 (2026-12-11T09:58:57)
+
+Domain `ibm_aml_graph`, feature set `tabular+causal`, frozen time-based test n=1,015,669 (1,796 positive). **first version for this domain**
+
+PR-AUC 0.0713 (random 0.0018) · ROC-AUC 0.4894 · recall@0.1%FPR 0.2038
+
+What the system changed:
+- graph model: 2 edge-gated graph-transformer layers, 4 heads, hidden 64; components: temporal decay, contrastive, evidential head, reverse MP, ports
+
+
+## v2 ledger — ibm_aml_graph-20261211-095857-07bd (2026-12-11T09:58:57)
+
+Domain `ibm_aml_graph`, feature set `graph`, frozen time-based test n=1,015,669 (1,796 positive). **promoted: PR-AUC +0.5651, recall@0.1%FPR +0.4894 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)**
+
+PR-AUC 0.6364 (random 0.0018) · ROC-AUC 0.9872 · recall@0.1%FPR 0.6932
+
+What the system changed:
+- graph model: 2 edge-gated graph-transformer layers, 4 heads, hidden 64; components: temporal decay, contrastive, evidential head, reverse MP, ports
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.0713 | 0.6364 | 0.5651 |
+| roc_auc | 0.4894 | 0.9872 | 0.4978 |
+| recall_at_0.1pct_fpr | 0.2038 | 0.6932 | 0.4894 |
+
+
+## v2 ledger — ibm_aml_graph-20261211-095857-352f (2026-12-11T09:58:57)
+
+Domain `ibm_aml_graph`, feature set `tabular+graph late fusion`, frozen time-based test n=1,015,669 (1,796 positive). **kept champion: PR-AUC -0.0985, recall@0.1%FPR -0.0161 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)**
+
+PR-AUC 0.5379 (random 0.0018) · ROC-AUC 0.9863 · recall@0.1%FPR 0.6771
+
+What the system changed:
+- graph model: 2 edge-gated graph-transformer layers, 4 heads, hidden 64; components: temporal decay, contrastive, evidential head, reverse MP, ports
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.6364 | 0.5379 | -0.0985 |
+| roc_auc | 0.9872 | 0.9863 | -0.0009 |
+| recall_at_0.1pct_fpr | 0.6932 | 0.6771 | -0.0161 |
+

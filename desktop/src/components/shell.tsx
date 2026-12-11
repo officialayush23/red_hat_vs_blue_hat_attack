@@ -3,7 +3,7 @@ import { motion, useReducedMotion, AnimatePresence } from "motion/react"
 import { Link, NavLink, useLocation } from "react-router-dom"
 import {
   ActivityIcon, BrainCircuitIcon, ListChecksIcon, CrosshairIcon, DatabaseIcon, GaugeIcon, LayoutGridIcon, MoonIcon,
-  RadarIcon, ServerIcon, GitForkIcon, ScrollTextIcon, TrendingUpIcon, MousePointerClickIcon, ShieldHalfIcon, SunIcon, SwordsIcon, WorkflowIcon,
+  RadarIcon, ServerIcon, GitForkIcon, ScrollTextIcon, TrendingUpIcon, MousePointerClickIcon, ShieldCheckIcon, ShieldHalfIcon, SunIcon, SwordsIcon, WorkflowIcon,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
@@ -27,6 +27,7 @@ export const NAV: NavItem[] = [
   { id: "audit", label: "Audit trail", to: "/audit", icon: ScrollTextIcon, ws: "overview" },
   { id: "lab", label: "Model Lab", to: "/lab", icon: BrainCircuitIcon, ws: "defend" },
   { id: "improve", label: "Improvement", to: "/improvement", icon: TrendingUpIcon, ws: "defend" },
+  { id: "coverage", label: "Coverage", to: "/coverage", icon: ShieldCheckIcon, ws: "defend" },
   { id: "train", label: "Training", to: "/train", icon: GaugeIcon, ws: "defend" },
   { id: "detectors", label: "Detectors", to: "/detectors", icon: ShieldHalfIcon, ws: "defend" },
   { id: "loop", label: "Adaptive loop", to: "/loop", icon: SwordsIcon, ws: "attack" },

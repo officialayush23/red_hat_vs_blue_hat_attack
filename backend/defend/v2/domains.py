@@ -71,7 +71,7 @@ def _find(root: Path, pattern: str) -> Path:
     return hits[0]
 
 
-TIME_AXIS = {"custom_tx": "custom split (0 = train, 1 = val, 2 = test)","paysim": "step (simulated hour, 1-743)", "ieee_cis": "TransactionDT (seconds from a reference)",
+TIME_AXIS = {"behaviour": "seconds since day 0 of the generated 90 days","custom_tx": "custom split (0 = train, 1 = val, 2 = test)","paysim": "step (simulated hour, 1-743)", "ieee_cis": "TransactionDT (seconds from a reference)",
              "ulb_card": "Time (seconds over 2 days)", "baf": "month (0-7)", "elliptic": "time_step (1-49)",
              "ibm_aml": "Timestamp (unix seconds)"}
 
@@ -130,6 +130,28 @@ def _finish(name, feats, time, feature_sets, cats, segments, axis, sources,
                       np.asarray(segments), axis, real, adv, cut, sources, cells, TIME_AXIS.get(name, ""), raw_preview)
 
 
+# ------------------------------------------------- graph patterns + behaviour drift
+def _with_patterns(feats: pd.DataFrame, sets: dict, extra_graph: pd.DataFrame | None,
+                   extra_drift: pd.DataFrame | None, base_set: str = "full"):
+    """Append graph-pattern (GFP-style) and behaviour-drift columns and add three feature
+    sets next to the existing ones, so each addition is its own ablation:
+      <base>+graph+drift, <base>+graph, <base>+drift. Existing set names are unchanged
+    (older versions stay comparable)."""
+    parts = [feats] + [x.set_axis(feats.index) for x in (extra_graph, extra_drift) if x is not None]
+    out = pd.concat(parts, axis=1)
+    base = list(sets[base_set])
+    g = list(extra_graph.columns) if extra_graph is not None else []
+    d = list(extra_drift.columns) if extra_drift is not None else []
+    new = {}
+    if g and d:
+        new[f"{base_set}+graph+drift"] = base + g + d
+    if g:
+        new[f"{base_set}+graph"] = base + g
+    if d:
+        new[f"{base_set}+drift"] = base + d
+    return out, {**new, **sets}
+
+
 # ------------------------------------------------------------------ paysim
 def load_paysim(args) -> DomainData:
     path = Path(args.paysim or RAW / "paysim" / "PS_20174392719_1491204439457_log.csv")
@@ -140,8 +162,18 @@ def load_paysim(args) -> DomainData:
     df = df.sort_values("step", kind="stable").reset_index(drop=True)
     real, adv, cells = _masks_after_sort(df)
     feats = paysim_features.build_features(df)
+    from graph_features import graph_pattern_features, behaviour_drift_features
+    codes, _ = pd.factorize(pd.concat([df["nameOrig"].astype(str), df["nameDest"].astype(str)], ignore_index=True))
+    n = len(df)
+    tsec = df["step"].to_numpy(np.float64) * 3600.0
+    gfe = graph_pattern_features(codes[:n], codes[n:], tsec, df["amount"].to_numpy(np.float64))
+    drift = pd.concat([behaviour_drift_features(df["nameOrig"].to_numpy(), tsec, df["amount"].to_numpy(),
+                                                counterparty=df["nameDest"].to_numpy(), prefix="ds_"),
+                       behaviour_drift_features(df["nameDest"].to_numpy(), tsec, df["amount"].to_numpy(),
+                                                counterparty=df["nameOrig"].to_numpy(), prefix="dr_")], axis=1)
+    feats, fsets = _with_patterns(feats, dict(paysim_features.FEATURE_SETS), gfe, drift, "no_balance_artifacts")
     seg = df["type"].astype(str).to_numpy()
-    return _finish("paysim", feats, df["step"].to_numpy(), paysim_features.FEATURE_SETS,
+    return _finish("paysim", feats, df["step"].to_numpy(), fsets,
                    ["type_code"], seg, "transaction type", sources, real, adv, cells, cut,
                    raw_preview=_raw_preview(df, "isFraud"))
 
@@ -164,6 +196,14 @@ def load_ieee(args) -> DomainData:
     preview = _raw_preview(df, "isFraud")
     feats, raw_cols, cats = ieee_features.build_features(df.drop(columns=[c for c in ("rt_split", "rt_cell", "rt_episode") if c in df]))
     sets = {fs: ieee_features.feature_columns(fs, raw_cols) for fs in ("full", "raw_only", "v1_equiv")}
+    from graph_features import behaviour_drift_features
+    dt = df["TransactionDT"].to_numpy(np.float64)
+    d1n = np.floor(dt / 86400.0) - df["D1"].to_numpy(np.float64) if "D1" in df else np.zeros(len(df))
+    uid = (df["card1"].astype("string").fillna("na") + "_" + df["addr1"].astype("string").fillna("na") + "_"
+           + pd.Series(d1n).astype("string").fillna("na").to_numpy())
+    cp = df["P_emaildomain"].astype("string").fillna("na").to_numpy() if "P_emaildomain" in df else None
+    drift = behaviour_drift_features(uid.to_numpy(), dt, df["TransactionAmt"].to_numpy(), counterparty=cp, prefix="du_")
+    feats, sets = _with_patterns(feats, sets, None, drift, "full")
     return _finish("ieee_cis", feats, df["TransactionDT"].to_numpy(), sets, cats,
                    df["ProductCD"].astype(str).to_numpy(), "ProductCD", sources, real, adv, cells, cut, raw_preview=preview)
 
@@ -339,10 +379,15 @@ def load_ibm_aml(args) -> DomainData:
     ev["recv_prev"] = causal_sum(ev["acct"], ev["recv_amt"])
     f["src_received_prev"] = ev[ev["order"] % 2 == 1].sort_values("order")["recv_prev"].to_numpy(np.float32)
     f["src_out_over_in"] = safe_ratio(amt, f["src_received_prev"])
-    f["is_fraud"] = df["is_laundering"].astype(np.int8)
-    allc = [c for c in f.columns if c != "is_fraud"]
+    allc = list(f.columns)
     sets = {"full": allc,
             "no_account_history": [c for c in allc if not c.startswith(("src_", "dst_"))]}
+    from graph_features import graph_pattern_features, behaviour_drift_features
+    gfe = graph_pattern_features(src.to_numpy(), dst.to_numpy(), t.to_numpy(), amt.to_numpy(np.float64))
+    drift = pd.concat([behaviour_drift_features(src.to_numpy(), t.to_numpy(), amt.to_numpy(), counterparty=dst.to_numpy(), prefix="ds_"),
+                       behaviour_drift_features(dst.to_numpy(), t.to_numpy(), amt.to_numpy(), counterparty=src.to_numpy(), prefix="dr_")], axis=1)
+    f, sets = _with_patterns(f, sets, gfe, drift, "full")
+    f["is_fraud"] = df["is_laundering"].astype(np.int8).to_numpy()
     return _finish("ibm_aml", f, t.to_numpy(), sets, ["fmt", "cur_paid"], df["fmt"].astype(str).to_numpy(),
                    "payment format", sources, real, adv, cells, cut, raw_preview=preview)
 
@@ -402,17 +447,89 @@ def load_custom_tx(args) -> DomainData:
                    src, cutoffs=(1.0, 2.0), raw_preview=_raw_preview(df.drop(columns=["_case"]), "is_fraud"))
 
 
-LOADERS = {"custom_tx": load_custom_tx, "paysim": load_paysim, "ieee_cis": load_ieee, "ulb_card": load_ulb, "baf": load_baf,
+# --------------------------------------------------------------- behaviour (generated histories)
+def load_behaviour(args) -> DomainData:
+    """Customer histories with attacks inside them (redteam_behaviour.py). Every feature is
+    computed causally from raw fields: device, location, beneficiary, amount, time."""
+    from graph_features import graph_pattern_features, behaviour_drift_features
+    path = REPO_ROOT / "data" / "generated" / "behaviour_v2" / "transactions.parquet"
+    if not path.exists():
+        raise FileNotFoundError("run backend/defend/v2/redteam_behaviour.py first")
+    df = pd.read_parquet(path)
+    df["extra_round"] = 0
+    k = getattr(args, "augment", None) or 0
+    extras = [path.parent / f"extra_round_{r}.parquet" for r in range(1, k + 1)]
+    missing = [str(p.name) for p in extras if not p.exists()]
+    if missing:
+        raise FileNotFoundError(f"adaptive rounds requested but not generated: {missing}")
+    if extras:
+        df = pd.concat([df] + [pd.read_parquet(p) for p in extras], ignore_index=True)
+    df = df.sort_values("ts", kind="stable").reset_index(drop=True)
+    if args.nrows:
+        df = df[df["day"] < max(20, int(90 * min(1.0, args.nrows / max(1, len(df)))))].reset_index(drop=True)
+    t = df["ts"].to_numpy(np.float64)
+    amt = df["amount"].to_numpy(np.float64)
+    cust, ben, dev = df["customer_id"].astype(str), df["beneficiary_id"].astype(str), df["device_id"].astype(str)
+    f = pd.DataFrame(index=df.index)
+    f["log_amount"] = np.log1p(amt).astype(np.float32)
+    f["hour"] = ((t % 86400) / 3600).astype(np.float32)
+    f["weekday"] = ((t // 86400) % 7).astype(np.float32)
+    for c in ("txn_type", "channel", "country", "merchant_category"):
+        f[c] = pd.Series(pd.factorize(df[c].astype(str))[0]).astype(np.int32)
+    f["foreign"] = (df["country"] != "IN").astype(np.int8)
+    raw = list(f.columns)
+    # identity / device / payee history of the PAYING customer (all causal)
+    pair = lambda a, b: (~pd.DataFrame({"a": a.to_numpy(), "b": b.to_numpy()}).duplicated()).astype(np.float32).to_numpy()  # noqa: E731
+    f["new_device_for_customer"] = pair(cust, dev)
+    f["new_beneficiary_for_customer"] = pair(cust, ben)
+    f["new_country_for_customer"] = pair(cust, df["country"].astype(str))
+    f["new_city_for_customer"] = pair(cust, df["city"].astype(str))
+    f["customer_devices_so_far"] = causal_unique_count(cust, dev)
+    f["customer_n_prev"] = causal_count(cust)
+    f["customer_age_s"] = (t - pd.Series(t).groupby(cust.to_numpy()).transform("first").to_numpy()).astype(np.float32)
+    f["device_customers_so_far"] = causal_unique_count(dev, cust)          # one device, many accounts = shared device
+    # the RECEIVING side (mules): how many distinct payers, how new is the payee
+    f["beneficiary_payers_so_far"] = causal_unique_count(ben, cust)
+    f["beneficiary_n_prev"] = causal_count(ben)
+    first_seen = pd.concat([pd.Series(t, index=cust.to_numpy()), pd.Series(t, index=ben.to_numpy())]).groupby(level=0).min()
+    f["beneficiary_age_s"] = (t - first_seen.reindex(ben.to_numpy()).to_numpy()).astype(np.float32)
+    history = [c for c in f.columns if c not in raw]
+    codes, _ = pd.factorize(pd.concat([cust, ben], ignore_index=True))
+    n = len(df)
+    g = graph_pattern_features(codes[:n], codes[n:], t, amt)
+    d = pd.concat([behaviour_drift_features(cust.to_numpy(), t, amt, counterparty=ben.to_numpy(), prefix="d_"),
+                   behaviour_drift_features(ben.to_numpy(), t, amt, counterparty=cust.to_numpy(), prefix="r_")], axis=1)
+    f = pd.concat([f, g.set_axis(f.index), d.set_axis(f.index)], axis=1)
+    f["is_fraud"] = df["is_fraud"].astype(np.int8).to_numpy()
+    G, D = list(g.columns), list(d.columns)
+    sets = {"full": raw + history + G + D, "no_drift": raw + history + G, "no_graph": raw + history + D,
+            "no_history": raw + G + D, "raw_only": raw}
+    seg = np.where(df["is_fraud"] == 1, df["family"] + " | " + df["cell"] + np.where(df["held_out_cell"], " [held-out]", ""), "legit")
+    cut = (60 * 86400.0, 75 * 86400.0)
+    real = (df["extra_round"] == 0).to_numpy()            # adaptive rows are training-only, never in val/test
+    src = [dict(kind="synthetic", name="behaviour red team v2 (data/generated/behaviour_v2)", rows=int(real.sum()),
+                fraud_rows=int(df.loc[real, "is_fraud"].sum()))]
+    for r in range(1, k + 1):
+        m = df["extra_round"] == r
+        src.append(dict(kind="synthetic", name=f"adaptive round {r} (training period only)", rows=int(m.sum()),
+                        fraud_rows=int(df.loc[m, "is_fraud"].sum())))
+    return _finish("behaviour", f, t, sets, ["txn_type", "channel", "country", "merchant_category"], seg,
+                   "attack family | cell", src, real_mask=real, cutoffs=cut, raw_preview=_raw_preview(df, "is_fraud"))
+
+
+LOADERS = {"behaviour": load_behaviour, "custom_tx": load_custom_tx, "paysim": load_paysim, "ieee_cis": load_ieee, "ulb_card": load_ulb, "baf": load_baf,
            "elliptic": load_elliptic, "ibm_aml": load_ibm_aml}
 
 DEFAULT_PLAN = {
+    "behaviour": ["full", "no_drift", "no_graph", "no_history", "raw_only"],
     "custom_tx": ["full"],
-    "paysim": ["full", "no_balance_artifacts", "v1_equiv"],
-    "ieee_cis": ["full", "raw_only", "v1_equiv"],
+    "paysim": ["no_balance_artifacts+graph+drift", "no_balance_artifacts+graph", "no_balance_artifacts+drift",
+               "full", "no_balance_artifacts", "v1_equiv"],
+    "ieee_cis": ["full+drift", "full", "raw_only", "v1_equiv"],
     "ulb_card": ["full", "pca_only"],
     "baf": ["full", "no_device"],
     "elliptic": ["full", "local_only", "local_plus_graph"],
-    "ibm_aml": ["full", "no_account_history"],
+    "ibm_aml": ["full+graph+drift", "full+graph", "full+drift", "full", "no_account_history"],
 }
 
 LGBM_PARAMS = {
