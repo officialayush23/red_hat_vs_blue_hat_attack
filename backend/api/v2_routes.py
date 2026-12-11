@@ -35,8 +35,31 @@ import time
 import uuid
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import JSONResponse
+from fastapi.routing import APIRoute
 from pydantic import BaseModel
+
+
+class _SafeRoute(APIRoute):
+    """An unhandled exception in an endpoint used to escape the CORS middleware: the browser
+    then saw a response with no CORS headers, which looks exactly like "engine offline", so
+    one page said Online and another said not running (2026-12-11, /v2/pipeline). Every v2
+    endpoint now returns a normal JSON 500 with the real error instead."""
+
+    def get_route_handler(self):
+        handler = super().get_route_handler()
+
+        async def safe(request: Request):
+            try:
+                return await handler(request)
+            except HTTPException:
+                raise
+            except Exception as e:  # noqa: BLE001
+                import traceback
+                traceback.print_exc()
+                return JSONResponse(status_code=500, content={"detail": f"{type(e).__name__}: {e}", "path": request.url.path})
+        return safe
 
 REPO = Path(__file__).resolve().parents[2]
 V2 = REPO / "backend" / "defend" / "v2"
@@ -46,7 +69,7 @@ JOBS_DIR = REPO / "data" / "generated" / "jobs_v2"
 
 sys.path.insert(0, str(V2))
 
-router = APIRouter(prefix="/v2", tags=["v2"])
+router = APIRouter(prefix="/v2", tags=["v2"], route_class=_SafeRoute)
 _jobs: dict[str, dict] = {}
 
 RUNS = MODELS / "runs"
@@ -148,7 +171,7 @@ def redteam(domain: str = "paysim"):
 
 
 @router.get("/runs")
-def runs(domain: str | None = None, kind: str | None = None, limit: int = 500):
+def runs(domain: str | None = None, kind: str | None = None, limit: int = 100000):
     from tracker import list_runs
     rows = list_runs()
     if domain:
@@ -473,7 +496,7 @@ def pipeline():
         cur, prev = last(lambda r, d=dom: r["kind"] == "redteam" and _base(r["domain"]) == d)
         st = _read_json(MODELS / f"redteam_{dom}_state.json", None) or _read_json(MODELS / f"redteam_{dom}__smoke_state.json", None)
         stages.append({"id": f"redteam:{dom}", "title": f"Red team: {dom}", "group": "redteam", "status": status(cur),
-                       "detail": f"{st['rounds']} bandit rounds" if st else ("generated" if cur else "not initialised"),
+                       "detail": (f"{st.get('rounds', len(st.get('history', [])))} rounds" if st else ("generated" if cur else "not initialised")),
                        "last": slim(cur), "previous": slim(prev)})
     for dom in TABULAR + MEDIA:
         cur, prev = last(lambda r, d=dom: r["kind"] in ("train", "smoke", "adaptive", "media") and _base(r["domain"]) == d)
@@ -499,8 +522,9 @@ def pipeline():
 
 
 @router.get("/audit")
-def audit(limit: int = 2000):
-    """One timeline: runs (start + finish), promotion decisions, dataset builds and jobs launched from the app."""
+def audit(limit: int = 2000, run: str | None = None, domain: str | None = None):
+    """One timeline: runs (start + finish), promotion decisions, dataset builds and jobs launched from the app.
+    ?run= keeps only that run's events (its start/finish and the gate decision on it); ?domain= one model."""
     from tracker import list_runs
     ev = []
     for r in list_runs():
@@ -521,6 +545,10 @@ def audit(limit: int = 2000):
                            "kind": j["kind"], "title": " ".join(Path(a).name if "/" in a or "\\" in a else a for a in j["args"])[:200],
                            "status": "launched", "detail": j["job_id"]})
     ev = [e for e in ev if e["ts"]]
+    if run:
+        ev = [e for e in ev if e.get("run_id") == run]
+    if domain:
+        ev = [e for e in ev if e.get("domain") and _base(e["domain"]) == _base(domain)]
     ev.sort(key=lambda e: str(e["ts"]), reverse=True)
     return ev[:limit]
 
@@ -591,10 +619,17 @@ def _pick_version(reg, dom):
 
 
 @router.get("/coverage")
-def coverage():
+def coverage(run: str | None = None):
     """Every attack family and variant (cell) -> which detector covers it, recall at its
-    operating threshold, and why misses happen (from the run's miss analysis)."""
+    operating threshold, and why misses happen (from the run's miss analysis).
+    ?run= measures coverage with the version that run produced (only the families it covers)."""
     reg = _read_json(MODELS / "registry.json", {})
+    pinned = None
+    if run:
+        for k, d in reg.items():
+            for ver in d.get("versions", []):
+                if ver.get("run_id") == run:
+                    pinned = (k, ver)
     try:
         import redteam_behaviour as rb
         beh_cells = {f: [rb.cell_key(p) for p in rb.all_cells(f)] for f in rb.CELLS}
@@ -603,7 +638,12 @@ def coverage():
         beh_cells, beh_held = {}, {}
     fams = []
     for fam, dom in COVERAGE_MAP.items():
-        key, v = _pick_version(reg, dom)
+        if run:
+            if not pinned or _base(pinned[0]) != dom:
+                continue
+            key, v = pinned
+        else:
+            key, v = _pick_version(reg, dom)
         cells = {}
         if v:
             if dom == "behaviour":
@@ -652,3 +692,73 @@ def coverage():
                      "n_partial": sum(r["status"] == "partial" for r in rows), "n_missed": sum(r["status"] == "missed" for r in rows),
                      "n_untested": sum(r["status"] == "untested" for r in rows), "cells": rows, "miss_analysis": miss})
     return fams
+
+
+# ------------------------------------------------------------------ simulations (episode replays)
+@router.get("/runs/{run_id}/episodes")
+def run_episodes(run_id: str):
+    p = RUNS / run_id / "episodes.json"
+    if ".." in run_id or not p.exists():
+        raise HTTPException(404, "this run has no episodes")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+@router.get("/simulations")
+def simulations(limit: int = 200):
+    """Runs that can be replayed: red-team generations (unscored chains), trainings that scored
+    episodes, and adaptive loops (red team round -> blue team retrain)."""
+    from tracker import list_runs
+    out = []
+    for r in reversed(list_runs()):
+        has_ep = (RUNS / r["run_id"] / "episodes.json").exists()
+        if not (has_ep or r.get("kind") == "adaptive"):
+            continue
+        rj = _read_json(RUNS / r["run_id"] / "run.json", {})
+        out.append({**{k: r.get(k) for k in ("run_id", "kind", "domain", "name", "status", "started_at", "duration_s")},
+                    "has_episodes": has_ep, "n_episodes": rj.get("n_episodes"),
+                    "rounds": len(rj.get("history") or []) or None})
+        if len(out) >= limit:
+            break
+    return out
+
+
+# ------------------------------------------------------------------ improvement story + LLM explanation
+@router.get("/improvement/stories")
+def improvement_stories():
+    from improvement_story import all_stories
+    return all_stories()
+
+
+@router.get("/improvement/{domain}/story")
+def improvement_story_one(domain: str):
+    from improvement_story import story
+    return story(domain)
+
+
+@router.get("/improvement/{domain}/explain")
+def improvement_explain(domain: str, refresh: bool = False):
+    """Evidence-locked narration. Uses the local LLM when Ollama runs; otherwise the rule-based text."""
+    from improvement_story import explain
+    return explain(domain, refresh)
+
+
+@router.get("/runs/{run_id}/context")
+def run_context(run_id: str):
+    """Everything the other pages need to scope themselves to one run."""
+    from improvement_story import story
+    r = run_detail(run_id)
+    dom = r.get("domain") or ""
+    reg = _read_json(MODELS / "registry.json", {})
+    reg_key = None
+    for k, d in reg.items():
+        if any(v.get("run_id") == run_id for v in d.get("versions", [])):
+            reg_key = k
+            break
+    st = story(reg_key) if reg_key else None
+    step = next((x for x in (st or {}).get("steps", []) if x.get("run_id") == run_id), None)
+    stage = ("redteam:" + _base(dom)) if r.get("kind") == "redteam" else ("custom" if r.get("kind") == "dataset" else "train:" + _base(dom))
+    return {"run_id": run_id, "kind": r.get("kind"), "domain": dom, "name": r.get("name"), "status": r.get("status"),
+            "started_at": r.get("started_at"), "model_family": r.get("model_family"), "version_id": r.get("version_id"),
+            "decision": r.get("decision"), "registry_domain": reg_key, "pipeline_stage": stage, "story_step": step,
+            "has_episodes": (RUNS / run_id / "episodes.json").exists(), "is_adaptive": r.get("kind") == "adaptive",
+            "history": r.get("history"), "miss_analysis": r.get("miss_analysis")}

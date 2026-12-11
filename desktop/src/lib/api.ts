@@ -14,7 +14,12 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   } catch {
     throw new ApiError(0, "The engine is not running on this PC.")
   }
-  if (!res.ok) throw new ApiError(res.status, (await res.text()) || res.statusText)
+  if (!res.ok) {
+    const txt = await res.text()
+    let msg = txt || res.statusText
+    try { const j = JSON.parse(txt); msg = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail) } catch { /* plain text */ }
+    throw new ApiError(res.status, res.status >= 500 ? `The engine is running, but this request failed: ${msg}` : msg)
+  }
   return res.json() as Promise<T>
 }
 

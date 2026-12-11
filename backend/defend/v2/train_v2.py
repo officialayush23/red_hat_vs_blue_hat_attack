@@ -217,6 +217,16 @@ def run_one(dom: domains.DomainData, feature_set: str, family: str, args) -> dic
         except Exception as e:
             run.data_note(f"miss analysis not computed: {e}")
 
+        # episode replays (generated domains): every attack scenario in the TEST period as a chain of
+        # steps with the blue team's score per step, plus a sample of genuine customers for contrast
+        if getattr(dom, "events", None) is not None:
+            try:
+                from episodes import write_episodes
+                n_ep = write_episodes(run, dom.events.iloc[te].reset_index(drop=True), s_te, thr_op)
+                run.data_note(f"{n_ep} attack episodes from the test period saved for replay (Simulation tab)")
+            except Exception as e:
+                run.data_note(f"episodes not written: {e}")
+
         # population drift: did the inputs (and the model's scores) shift between the training
         # period and the test period? PSI > 0.25 = major shift, 0.1-0.25 = moderate.
         try:

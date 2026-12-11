@@ -2,8 +2,9 @@ import * as React from "react"
 import { Link } from "react-router-dom"
 import { CheckCircle2Icon, CircleDashedIcon, Loader2Icon, XCircleIcon } from "lucide-react"
 
-import { Card, Chip, ErrorNote, PageHeader, Skeleton, cn, type Tone } from "@/components/ui"
+import { Card, Chip, ErrorNote, PageHeader, Skeleton, cn, type Tone, Note } from "@/components/ui"
 import { WORKSPACES } from "@/components/shell"
+import { useScope } from "@/lib/scope"
 import { domainLabel, fmtDur, num, signed, useApi, type Pipeline, type Stage, type StageRun } from "@/lib/api"
 
 const COLS: { id: Stage["group"][]; title: string }[] = [
@@ -24,7 +25,9 @@ const head = (r?: StageRun | null) => {
 export function PipelinePage() {
   const ws = WORKSPACES.overview
   const p = useApi<Pipeline>("/v2/pipeline", 5000)
+  const { runId, ctx } = useScope()
   const [sel, setSel] = React.useState<string | null>(null)
+  React.useEffect(() => { if (ctx?.pipeline_stage) setSel(ctx.pipeline_stage) }, [ctx?.pipeline_stage])
   const box = React.useRef<HTMLDivElement>(null)
   const refs = React.useRef<Record<string, HTMLButtonElement | null>>({})
   const [paths, setPaths] = React.useState<{ d: string; hot: boolean; on: boolean }[]>([])
@@ -53,6 +56,7 @@ export function PipelinePage() {
       <PageHeader eyebrow={ws.heading} color={ws.color} title="Pipeline"
         subtitle="Every stage from data to the promotion gate: what has run, what is running, what has never run, and what ran before it. Click a stage." />
       <ErrorNote error={p.error} />
+      {runId && ctx ? <Note>Run <b>{ctx.name}</b> belongs to the stage outlined below ({ctx.pipeline_stage}). Its status: {ctx.status}{ctx.decision ? ` · gate: ${ctx.decision}` : ""}.</Note> : null}
       {p.data ? (
         <div className="mb-5 flex flex-wrap gap-2">
           <Chip tone="pass">{counts.done} ran</Chip><Chip tone="review">{counts.running} running</Chip><Chip tone="fail">{counts.failed} failed</Chip><Chip tone="nc">{counts.not_run} not run yet</Chip>

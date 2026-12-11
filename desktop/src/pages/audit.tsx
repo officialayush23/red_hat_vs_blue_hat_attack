@@ -5,14 +5,19 @@ import { DownloadIcon } from "lucide-react"
 
 import { Button, Card, Chip, Empty, ErrorNote, Note, PageHeader, Segmented, Skeleton, cn, type Tone } from "@/components/ui"
 import { WORKSPACES } from "@/components/shell"
-import { domainLabel, num, pct, signed, useApi, type AuditEvent, type Improvement } from "@/lib/api"
+import { api, domainLabel, num, pct, signed, useApi, type AuditEvent, type Improvement } from "@/lib/api"
+import { useScope, type Story } from "@/lib/scope"
+import { SparklesIcon } from "lucide-react"
 
 const TYPE_TONE: Record<string, Tone> = { run: "blue", decision: "phys", job: "retake" }
 const STATUS_TONE: Record<string, Tone> = { succeeded: "pass", promoted: "pass", failed: "fail", rejected: "review", running: "review", launched: "nc" }
 
 export function AuditPage() {
   const ws = WORKSPACES.overview
-  const ev = useApi<AuditEvent[]>("/v2/audit", 8000)
+  const { runId, ctx } = useScope()
+  const [span, setSpan] = React.useState<"run" | "model">("run")
+  const path = !runId ? "/v2/audit" : span === "run" ? `/v2/audit?run=${runId}` : `/v2/audit?domain=${encodeURIComponent(ctx?.domain ?? "")}`
+  const ev = useApi<AuditEvent[]>(path, 8000)
   const [type, setType] = React.useState<"all" | "run" | "decision" | "job">("all")
   const [q, setQ] = React.useState("")
   const list = (ev.data ?? []).filter((e) => (type === "all" || e.type === type) && (!q || JSON.stringify(e).toLowerCase().includes(q.toLowerCase())))
@@ -31,6 +36,7 @@ export function AuditPage() {
       <div className="mb-5 flex flex-wrap items-center gap-3">
         <Segmented label="audit-type" value={type} onChange={setType} options={[{ value: "all", label: "All" }, { value: "run", label: "Runs" }, { value: "decision", label: "Decisions" }, { value: "job", label: "Jobs" }]} />
         <input className="ee-input w-72" placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} />
+        {runId ? <Segmented label="audit-span" value={span} onChange={setSpan} options={[{ value: "run", label: "This run" }, { value: "model", label: `Every ${ctx ? domainLabel(ctx.domain) : ""} run` }]} /> : null}
         <span className="text-[13px] text-ink-3">{list.length.toLocaleString()} events</span>
       </div>
       <ErrorNote error={ev.error} />
@@ -64,20 +70,88 @@ const VERDICT_TONE: Record<Improvement["verdict"], Tone> = { improved: "pass", w
 
 export function ImprovementPage() {
   const ws = WORKSPACES.defend
-  const imp = useApi<Improvement[]>("/v2/improvement", 10000)
+  const { runId, ctx } = useScope()
+  const imp = useApi<Improvement[]>("/v2/improvement", 15000)
+  const stories = useApi<Story[]>("/v2/improvement/stories", 15000)
   const [showSmoke, setShowSmoke] = React.useState<"all" | "real" | "smoke">("all")
-  const list = (imp.data ?? []).filter((x) => showSmoke === "all" || (showSmoke === "smoke") === x.smoke)
+  const byDom = Object.fromEntries((stories.data ?? []).map((s) => [s.domain, s]))
+  let list = (imp.data ?? []).filter((x) => showSmoke === "all" || (showSmoke === "smoke") === x.smoke)
+  if (runId) list = list.filter((x) => x.domain === ctx?.registry_domain)
   return (
     <>
-      <PageHeader eyebrow={ws.heading} color={ws.color} title="Did the models improve?"
-        subtitle="Each model's registered versions in order, on the same frozen test set. The verdict compares the current champion with the first comparable version." />
-      <div className="mb-5"><Segmented label="smoke" value={showSmoke} onChange={setShowSmoke} options={[{ value: "all", label: "All" }, { value: "real", label: "Full runs" }, { value: "smoke", label: "Smoke tests" }]} /></div>
-      <ErrorNote error={imp.error} />
-      <Note>A version trained on a different test set (other data range, other <span className="ee-mono">--max-per-split</span>, custom data) cannot be compared, so it is shown grey and never counted in the verdict.</Note>
-      <div className="mt-5 grid gap-5 lg:grid-cols-2">
-        {imp.loading ? <Skeleton className="h-72" /> : !list.length ? <Empty>No registered models yet.</Empty> : list.map((m) => <ImproveCard key={m.domain} m={m} />)}
+      <PageHeader eyebrow={ws.heading} color={ws.color} title="Did the models improve, and why?"
+        subtitle="Each model's versions in order on the same frozen test set: what the system changed for every version, what that did to the score, what the promotion gate decided, and what to try for the models that did not improve." />
+      {!runId ? <div className="mb-5"><Segmented label="smoke" value={showSmoke} onChange={setShowSmoke} options={[{ value: "all", label: "All" }, { value: "real", label: "Full runs" }, { value: "smoke", label: "Smoke tests" }]} /></div> : null}
+      <ErrorNote error={imp.error ?? stories.error} />
+      {runId && ctx && !ctx.registry_domain ? <Note>Run <b>{ctx.name}</b> did not register a model version ({ctx.kind} run), so there is no improvement history for it. Clear the scope to see every model.</Note> : null}
+      <Note>Versions trained on a different test set cannot be compared; they are greyed out and never counted. The explanation only restates the recorded facts: if the local model writes a number that is not in them, its text is discarded and the rule-based text is shown.</Note>
+      <div className="mt-5 grid gap-5">
+        {imp.loading ? <Skeleton className="h-72" /> : !list.length ? <Empty>No registered models yet.</Empty> : list.map((m) => (
+          <div key={m.domain} className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+            <ImproveCard m={m} />
+            {byDom[m.domain] ? <StoryCard s={byDom[m.domain]} highlightRun={runId} /> : <Skeleton className="h-72" />}
+          </div>
+        ))}
       </div>
     </>
+  )
+}
+
+interface Explanation { source: "llm" | "rules"; text: string; model?: string; llm_unavailable?: string; llm_rejected?: string }
+const OUTCOME_TONE: Record<string, Tone> = { improved: "pass", worse: "fail", "no meaningful change": "nc", "first on this test set": "blue" }
+
+function StoryCard({ s, highlightRun }: { s: Story; highlightRun: string | null }) {
+  const [ex, setEx] = React.useState<Explanation>()
+  const [busy, setBusy] = React.useState(false)
+  const [err, setErr] = React.useState<string>()
+  const [all, setAll] = React.useState(false)
+  const explain = async (refresh = false) => {
+    setBusy(true); setErr(undefined)
+    try { setEx(await api<Explanation>(`/v2/improvement/${encodeURIComponent(s.domain)}/explain${refresh ? "?refresh=true" : ""}`)) }
+    catch (e) { setErr((e as Error).message) } finally { setBusy(false) }
+  }
+  const steps = [...s.steps].reverse().filter((x) => x.comparable || all)
+  const shown = highlightRun ? steps.filter((x) => x.run_id === highlightRun).concat(steps.filter((x) => x.run_id !== highlightRun)) : steps
+  return (
+    <Card title="What the system changed, version by version" subtitle={`${s.n_comparable} comparable of ${s.n_versions} versions · newest first`}
+      actions={<Button size="sm" onClick={() => explain(!!ex)} disabled={busy}><SparklesIcon />{busy ? "Explaining…" : ex ? "Explain again" : "Explain"}</Button>}>
+      {err ? <Note tone="warn">{err}</Note> : null}
+      {ex ? (
+        <div className="mb-4 rounded-2xl bg-(--soft) p-4">
+          <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
+            <Chip tone={ex.source === "llm" ? "pass" : "nc"}>{ex.source === "llm" ? `local LLM · ${ex.model}` : "rule-based (from the records)"}</Chip>
+            {ex.llm_unavailable ? <span className="text-ink-3">Ollama not reachable ({ex.llm_unavailable.slice(0, 80)}). Start it to get a written explanation.</span> : null}
+            {ex.llm_rejected ? <span className="text-review">{ex.llm_rejected}</span> : null}
+          </div>
+          <pre className="text-[13px] leading-relaxed whitespace-pre-wrap font-[inherit]">{ex.text}</pre>
+        </div>
+      ) : null}
+      {s.recommendations.length && !ex ? (
+        <div className="mb-4">
+          <div className="mb-1 text-xs font-medium text-ink-3">{s.verdict === "improved" ? "Still worth trying" : "Why it did not improve, and what to try"}</div>
+          <ul className="list-disc space-y-1 pl-5 text-[13px]">{s.recommendations.map((r, i) => <li key={i}>{r}</li>)}</ul>
+        </div>
+      ) : null}
+      <ol className="max-h-[460px] space-y-2 overflow-y-auto pr-1">
+        {shown.map((x) => (
+          <li key={x.version_id} className={cn("rounded-2xl p-3", x.run_id && x.run_id === highlightRun ? "shadow-[0_0_0_2px_var(--foreground)]" : "bg-(--soft)", !x.comparable && "opacity-60")}>
+            <div className="flex flex-wrap items-center gap-2 text-[12px]">
+              <span className="ee-mono">{x.version_id.split("-").slice(-3).join("-")}</span>
+              <Chip tone={OUTCOME_TONE[x.outcome] ?? "nc"}>{x.comparable ? x.outcome : "other test set"}</Chip>
+              {x.champion ? <Chip tone="pass" dot={false}>champion</Chip> : null}
+              <span className="text-ink-3">{x.model_family} · {x.feature_set}</span>
+              <span className="ml-auto tabular-nums">PR-AUC {num(x.metrics.pr_auc, 4)}{x.delta.pr_auc != null ? <span className={x.delta.pr_auc > 0.002 ? "text-pass" : x.delta.pr_auc < -0.002 ? "text-fail" : "text-ink-3"}> ({signed(x.delta.pr_auc, 4)})</span> : null}
+                {x.metrics.adversarial_recall != null ? <span className="text-ink-3"> · attacks {pct(x.metrics.adversarial_recall)}</span> : null}</span>
+            </div>
+            {x.what_changed.length ? <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-xs text-ink-2">{x.what_changed.map((c, i) => <li key={i}>{c}</li>)}</ul>
+              : <p className="mt-1 text-xs text-ink-3">No recorded change: retrained on the same data and settings.</p>}
+            {x.gate_decision ? <p className="mt-1 text-[11px] text-ink-3">Gate: {x.gate_decision}</p> : null}
+            {x.run_id ? <Link to={`/runs/${x.run_id}`} className="mt-1 inline-block text-[11px] underline-offset-2 hover:underline">open run</Link> : null}
+          </li>
+        ))}
+      </ol>
+      {s.n_comparable < s.n_versions ? <button onClick={() => setAll((a) => !a)} className="mt-2 text-xs text-ink-3 hover:text-foreground">{all ? "Hide" : "Show"} {s.n_versions - s.n_comparable} versions on other test sets</button> : null}
+    </Card>
   )
 }
 

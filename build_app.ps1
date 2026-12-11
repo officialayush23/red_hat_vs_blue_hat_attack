@@ -28,9 +28,34 @@ Write-Host "==> stopping a running FraudShield (if any)" -ForegroundColor Cyan
 Get-Process -Name "FraudShield", "fraudshield-desktop" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 
 if ($Uninstall) {
-  $un = Get-ChildItem "$env:LOCALAPPDATA\FraudShield", "$env:LOCALAPPDATA\Programs\FraudShield" -Filter "uninstall*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
-  if ($un) { Write-Host "==> uninstalling the installed version ($($un.FullName))" -ForegroundColor Cyan; Start-Process $un.FullName -ArgumentList "/S" -Wait }
-  else { Write-Host "    no installed FraudShield found" -ForegroundColor Gray }
+  # every installed FraudShield (any version, per-user or machine-wide), found through the Windows
+  # "Apps & features" registry entries, then the usual install folders as a fallback
+  $keys = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*",
+          "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*",
+          "HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*"
+  $apps = Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match "FraudShield|fraudshield" }
+  $done = 0
+  foreach ($a in $apps) {
+    $cmd = if ($a.QuietUninstallString) { $a.QuietUninstallString } else { $a.UninstallString }
+    if (-not $cmd) { continue }
+    Write-Host "==> uninstalling $($a.DisplayName) $($a.DisplayVersion)" -ForegroundColor Cyan
+    if ($cmd -match "msiexec") {
+      $code = [regex]::Match($cmd, "\{[0-9A-Fa-f-]+\}").Value
+      Start-Process "msiexec.exe" -ArgumentList "/x $code /qn" -Wait
+    } else {
+      $exe = if ($cmd -match '^"([^"]+)"') { $Matches[1] } else { ($cmd -split " /")[0] }
+      if (Test-Path $exe) { Start-Process $exe -ArgumentList "/S" -Wait }
+    }
+    $done++
+  }
+  if (-not $done) {
+    $un = Get-ChildItem "$env:LOCALAPPDATA\FraudShield", "$env:LOCALAPPDATA\Programs\FraudShield", "$env:ProgramFiles\FraudShield" -Filter "uninstall*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($un) { Write-Host "==> uninstalling $($un.FullName)" -ForegroundColor Cyan; Start-Process $un.FullName -ArgumentList "/S" -Wait; $done++ }
+  }
+  if (-not $done) { Write-Host "    no installed FraudShield found (nothing to remove)" -ForegroundColor Gray }
+  foreach ($l in @("$env:USERPROFILE\Desktop\FraudShield.lnk", "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\FraudShield.lnk")) {
+    if (Test-Path $l) { Remove-Item $l -Force -ErrorAction SilentlyContinue }
+  }
 }
 
 Write-Host "==> removing old build outputs" -ForegroundColor Cyan

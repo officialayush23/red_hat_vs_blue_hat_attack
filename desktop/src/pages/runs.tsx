@@ -5,9 +5,11 @@ import { ArrowLeftIcon, RotateCwIcon } from "lucide-react"
 
 import { Button, Card, Chip, Empty, ErrorNote, Note, PageHeader, Segmented, Skeleton, Table, cn, type Tone } from "@/components/ui"
 import { WORKSPACES } from "@/components/shell"
+import { useScope } from "@/lib/scope"
+import { EpisodeReplay, RoundsFlow } from "@/pages/simulations"
 import { domainLabel, fmtDur, fmtVal, pct, useApi, type MissAnalysis, type Preview, type RunDetail, type RunSummary } from "@/lib/api"
 
-const KIND_TONE: Record<string, Tone> = { train: "blue", smoke: "nc", eval: "phys", redteam: "fail", acquire: "retake" }
+const KIND_TONE: Record<string, Tone> = { train: "blue", smoke: "nc", eval: "phys", redteam: "fail", acquire: "retake", adaptive: "review", media: "phys", dataset: "retake" }
 const STATUS_TONE: Record<string, Tone> = { succeeded: "pass", failed: "fail", running: "review" }
 const SERIES_COLOR = ["var(--foreground)", "var(--review-dot)", "var(--pass-dot)", "var(--fail-dot)", "var(--ws-rev)", "var(--phys-dot)"]
 const tip = { contentStyle: { background: "var(--card-bg)", border: "none", borderRadius: 14, fontSize: 12 } }
@@ -27,6 +29,7 @@ export function RunsPage() {
   const [kind, setKind] = React.useState("all")
   const [domain, setDomain] = React.useState("all")
   const all = runs.data ?? []
+  const { runId: scopeId } = useScope()
   const domains = Array.from(new Set(all.map((r) => r.domain))).sort()
   const list = all.filter((r) => (kind === "all" || r.kind === kind) && (domain === "all" || r.domain === domain))
   // improvement over runs for the selected domain (training-type runs with a headline metric)
@@ -42,7 +45,7 @@ export function RunsPage() {
         actions={<Button onClick={runs.reload}><RotateCwIcon /> Refresh</Button>} />
       <ErrorNote error={runs.error} />
       <div className="flex flex-wrap gap-3">
-        <Segmented label="kind" value={kind} onChange={setKind} options={["all", "train", "eval", "redteam", "smoke", "acquire"].map((k) => ({ value: k, label: k }))} />
+        <Segmented label="kind" value={kind} onChange={setKind} options={["all", ...Array.from(new Set(all.map((r) => r.kind))).sort()].map((k) => ({ value: k, label: k }))} />
         <select value={domain} onChange={(e) => setDomain(e.target.value)} className="h-11 rounded-full bg-card px-4 text-sm outline-none">
           <option value="all">All datasets / detectors</option>
           {domains.map((d) => <option key={d} value={d}>{domainLabel(d)}</option>)}
@@ -70,7 +73,7 @@ export function RunsPage() {
         {runs.loading ? <Skeleton className="h-40" /> : list.length ? (
           <Table head={["Started", "Run", "Dataset / detector", "Kind", "Status", "Duration", "Headline", "Outcome", "Changes"]}>
             {list.map((r) => (
-              <tr key={r.run_id} className="cursor-pointer" onClick={() => nav(`/runs/${r.run_id}`)}>
+              <tr key={r.run_id} className={cn("cursor-pointer", scopeId === r.run_id && "bg-(--soft)")} onClick={() => nav(`/runs/${r.run_id}`)}>
                 <td className="whitespace-nowrap text-ink-3">{new Date(r.started_at).toLocaleString()}</td>
                 <td><div className="font-medium">{r.name}</div><div className="ee-mono text-[11px] text-ink-3">{r.run_id}</div></td>
                 <td>{domainLabel(r.domain)}</td>
@@ -179,13 +182,15 @@ function LogTab({ id, live }: { id: string; live: boolean }) {
   return <pre className="ee-mono max-h-[640px] overflow-auto rounded-(--radius) bg-(--soft) p-4 text-[12px] leading-relaxed whitespace-pre-wrap">{log.data?.log || "No output recorded."}</pre>
 }
 
-type Tab = "overview" | "data" | "params" | "curves" | "results" | "log"
+type Tab = "overview" | "data" | "params" | "curves" | "results" | "simulation" | "log"
 
 export function RunDetailPage() {
   const { id = "" } = useParams()
   const nav = useNavigate()
   const run = useApi<RunDetail>(`/v2/runs/${id}`, 5000)
   const [tab, setTab] = React.useState<Tab>("overview")
+  const { runId, ctx, setRun } = useScope()
+  React.useEffect(() => { if (id) setRun(id) }, [id, setRun])   // opening a run scopes every page to it
   const r = run.data
   const ws = WORKSPACES.overview
   if (run.error) return <ErrorNote error={run.error} />
@@ -210,7 +215,14 @@ export function RunDetailPage() {
       {r.decision ? <Note>{r.decision}</Note> : null}
       <Segmented label="run tabs" value={tab} onChange={setTab} options={[
         { value: "overview", label: "Overview" }, { value: "data", label: "Data" }, { value: "params", label: "Hyperparameters" },
-        { value: "curves", label: `Training curves (${Object.keys(r.curves).length})` }, { value: "results", label: "Results" }, { value: "log", label: "Log" }]} />
+        { value: "curves", label: `Training curves (${Object.keys(r.curves).length})` }, { value: "results", label: "Results" },
+        ...(ctx && runId === id && (ctx.has_episodes || (ctx.is_adaptive && ctx.history?.length)) ? [{ value: "simulation" as Tab, label: "Simulation" }] : []),
+        { value: "log", label: "Log" }]} />
+      {runId === id ? <p className="-mt-2 text-xs text-ink-3">Every page (Pipeline, Audit trail, Improvement, Coverage, Simulations) now shows only this run. Use “Show all runs” in the dark bar to go back.</p> : null}
+      {tab === "simulation" && ctx ? (<>
+        {ctx.is_adaptive && ctx.history?.length ? <RoundsFlow history={ctx.history} /> : null}
+        {ctx.has_episodes ? <EpisodeReplay runId={id} /> : null}
+      </>) : null}
 
       {tab === "overview" ? (
         <div className="grid gap-(--space-grid) xl:grid-cols-2">

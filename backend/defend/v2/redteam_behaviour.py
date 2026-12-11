@@ -409,6 +409,11 @@ def generate(args, run):
         d = df[df["period"] == per]
         run.split(per, int(len(d)), int(d["is_fraud"].sum()))
     run.samples("events", df.sample(min(80, len(df)), random_state=1).to_dict("records"))
+    try:
+        from episodes import write_episodes                # unscored chains: what the red team generated
+        write_episodes(run, df, max_per_cell=3, n_legit_customers=6)
+    except Exception as e:
+        run.data_note(f"episodes not written: {e}")
     run.metrics(rows=int(len(df)), fraud_rows=int(df["is_fraud"].sum()), n_cells=sum(len(list(all_cells(f))) for f in CELLS),
                 n_held_out_cells=sum(len(v) for v in HELD_OUT.values()))
     run.change(f"{sum(counts.values()):,} attack scenarios over {len(counts)} cells in 4 families; held-out cells: "
@@ -449,6 +454,11 @@ def extra_round(args, run):
     run.data_source(kind="synthetic", name=f"behaviour red team round {args.extra_round}", rows=int(len(df)),
                     fraud_rows=int(df["is_fraud"].sum()), fingerprint=f"behaviour_v2:round{args.extra_round}:{len(df)}")
     run.set(plan=plan)
+    try:
+        from episodes import write_episodes
+        write_episodes(run, df, max_per_cell=4, n_legit_customers=0)
+    except Exception as e:
+        run.data_note(f"episodes not written: {e}")
     run.metrics(rows=int(len(df)), fraud_rows=int(df["is_fraud"].sum()), scenarios=n_scen)
     print(f"wrote {path}: {len(df):,} rows, {int(df['is_fraud'].sum()):,} fraud")
 

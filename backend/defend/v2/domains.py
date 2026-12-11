@@ -55,6 +55,7 @@ class DomainData:
     adv_cells: np.ndarray | None = None
     time_axis: str = ""
     raw_preview: dict | None = None               # a few RAW input rows (before features), for the run record
+    events: pd.DataFrame | None = None            # raw events aligned with feats rows (generated domains): for episode replays
 
 
 def _file_fp(path: Path) -> dict:
@@ -513,8 +514,18 @@ def load_behaviour(args) -> DomainData:
         m = df["extra_round"] == r
         src.append(dict(kind="synthetic", name=f"adaptive round {r} (training period only)", rows=int(m.sum()),
                         fraud_rows=int(df.loc[m, "is_fraud"].sum())))
-    return _finish("behaviour", f, t, sets, ["txn_type", "channel", "country", "merchant_category"], seg,
-                   "attack family | cell", src, real_mask=real, cutoffs=cut, raw_preview=_raw_preview(df, "is_fraud"))
+    dd = _finish("behaviour", f, t, sets, ["txn_type", "channel", "country", "merchant_category"], seg,
+                 "attack family | cell", src, real_mask=real, cutoffs=cut, raw_preview=_raw_preview(df, "is_fraud"))
+    keep = ["event_id", "ts", "customer_id", "beneficiary_id", "amount", "txn_type", "channel", "country", "city", "device_id",
+            "merchant_category", "is_fraud", "family", "cell", "held_out_cell", "scenario_id", "victim_leg", "extra_round"]
+    ev = df[[c for c in keep if c in df.columns]].copy()
+    # facts the detector derived itself (shown next to each step; computed causally above)
+    for c in ("new_device_for_customer", "new_beneficiary_for_customer", "new_country_for_customer", "device_customers_so_far",
+              "beneficiary_payers_so_far", "d_amount_drift", "g_passthrough_ratio", "g_src_fanin_w"):
+        if c in f.columns:
+            ev["f_" + c] = f[c].to_numpy()
+    dd.events = ev
+    return dd
 
 
 LOADERS = {"behaviour": load_behaviour, "custom_tx": load_custom_tx, "paysim": load_paysim, "ieee_cis": load_ieee, "ulb_card": load_ulb, "baf": load_baf,

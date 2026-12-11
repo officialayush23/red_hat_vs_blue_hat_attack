@@ -3,12 +3,13 @@ import { motion, useReducedMotion, AnimatePresence } from "motion/react"
 import { Link, NavLink, useLocation } from "react-router-dom"
 import {
   ActivityIcon, BrainCircuitIcon, ListChecksIcon, CrosshairIcon, DatabaseIcon, GaugeIcon, LayoutGridIcon, MoonIcon,
-  RadarIcon, ServerIcon, GitForkIcon, ScrollTextIcon, TrendingUpIcon, MousePointerClickIcon, ShieldCheckIcon, ShieldHalfIcon, SunIcon, SwordsIcon, WorkflowIcon,
+  RadarIcon, ServerIcon, PlayCircleIcon, GitForkIcon, ScrollTextIcon, TrendingUpIcon, MousePointerClickIcon, ShieldCheckIcon, ShieldHalfIcon, SunIcon, SwordsIcon, WorkflowIcon,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 import { API_BASE } from "@/lib/api"
 import { SPRING, cn } from "@/components/ui"
+import { ScopeBanner, ScopeProvider } from "@/lib/scope"
 
 export interface Workspace { id: string; heading: string; color: string }
 export const WORKSPACES: Record<string, Workspace> = {
@@ -30,6 +31,7 @@ export const NAV: NavItem[] = [
   { id: "coverage", label: "Coverage", to: "/coverage", icon: ShieldCheckIcon, ws: "defend" },
   { id: "train", label: "Training", to: "/train", icon: GaugeIcon, ws: "defend" },
   { id: "detectors", label: "Detectors", to: "/detectors", icon: ShieldHalfIcon, ws: "defend" },
+  { id: "sims", label: "Simulations", to: "/simulations", icon: PlayCircleIcon, ws: "attack" },
   { id: "loop", label: "Adaptive loop", to: "/loop", icon: SwordsIcon, ws: "attack" },
   { id: "blind", label: "Blind-spot map", to: "/blindspots", icon: CrosshairIcon, ws: "attack" },
   { id: "episodes", label: "Scam episodes", to: "/episodes", icon: WorkflowIcon, ws: "investigate" },
@@ -148,11 +150,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const scroller = React.useRef<HTMLElement>(null)
   React.useEffect(() => { scroller.current?.scrollTo({ top: 0 }) }, [loc.pathname])
   return (
+    <ScopeProvider>
     <div className="flex h-screen w-full overflow-hidden bg-background text-foreground">
       <Rail />
       <div className="flex min-w-0 flex-1 flex-col">
         <main ref={scroller} className="min-h-0 flex-1 overflow-y-auto">
           <TopBar />
+          <ScopeBanner />
           <div className="mx-auto flex max-w-[1600px] flex-col gap-(--space-section) px-(--space-content-x) pt-(--space-content-y) pb-12">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={loc.pathname} className="flex flex-col gap-(--space-section)"
@@ -165,5 +169,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
     </div>
+    </ScopeProvider>
   )
 }

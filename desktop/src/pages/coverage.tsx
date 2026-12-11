@@ -5,6 +5,7 @@ import { Card, Chip, Empty, ErrorNote, Note, PageHeader, Segmented, Skeleton, cn
 import { WORKSPACES } from "@/components/shell"
 import { FAMILY_LABEL, pct, useApi, type CoverageCell, type CoverageFamily } from "@/lib/api"
 import { MissCard } from "@/pages/runs"
+import { useScope } from "@/lib/scope"
 
 const STATUS: Record<CoverageCell["status"], { tone: Tone; label: string }> = {
   caught: { tone: "pass", label: "caught ≥ 90%" }, partial: { tone: "review", label: "partly caught" },
@@ -13,7 +14,8 @@ const STATUS: Record<CoverageCell["status"], { tone: Tone; label: string }> = {
 
 export function CoveragePage() {
   const ws = WORKSPACES.defend
-  const cov = useApi<CoverageFamily[]>("/v2/coverage", 10000)
+  const { runId, ctx } = useScope()
+  const cov = useApi<CoverageFamily[]>(runId ? `/v2/coverage?run=${runId}` : "/v2/coverage", 10000)
   const [open, setOpen] = React.useState<string | null>(null)
   const [filter, setFilter] = React.useState<"all" | "gaps">("gaps")
   const fams = cov.data ?? []
@@ -24,7 +26,8 @@ export function CoveragePage() {
       <PageHeader eyebrow={ws.heading} color={ws.color} title="Attack coverage"
         subtitle="Every attack family and variant, the detector responsible for it, how much of it is caught at the detector's operating threshold, and why the rest is missed." />
       <ErrorNote error={cov.error} />
-      {cov.loading ? <Skeleton className="h-96" /> : !fams.length ? <Empty>No coverage yet.</Empty> : (
+      {runId ? <Note>Coverage measured with the model that run <b>{ctx?.name ?? runId}</b> produced{ctx?.version_id ? ` (version ${ctx.version_id})` : ""}. Families it does not cover are hidden.</Note> : null}
+      {cov.loading ? <Skeleton className="h-96" /> : !fams.length ? <Empty>{runId ? "This run did not register a model, so it has no coverage. Clear the scope to see the current models." : "No coverage yet."}</Empty> : (
         <>
           <div className="mb-5 flex flex-wrap items-center gap-2">
             <Chip tone="pass">{totals.caught} caught</Chip><Chip tone="review">{totals.partial} partly</Chip>

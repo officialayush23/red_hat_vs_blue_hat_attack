@@ -14,6 +14,7 @@ import { DataPickerPage } from "@/pages/data-picker"
 import { PipelinePage } from "@/pages/pipeline"
 import { AuditPage, ImprovementPage } from "@/pages/audit"
 import { CoveragePage } from "@/pages/coverage"
+import { SimulationsPage } from "@/pages/simulations"
 
 if (localStorage.getItem("fs.theme") === "dark") document.documentElement.classList.add("dark")
 
@@ -30,6 +31,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           <Route path="/audit" element={<AuditPage />} />
           <Route path="/improvement" element={<ImprovementPage />} />
           <Route path="/coverage" element={<CoveragePage />} />
+          <Route path="/simulations" element={<SimulationsPage />} />
           <Route path="/picker" element={<DataPickerPage />} />
           <Route path="/train" element={<TrainingPage />} />
           <Route path="/detectors" element={<DetectorsPage />} />
