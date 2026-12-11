@@ -1,0 +1,3 @@
+[run] 20261211-010336-baf__smoke-03f707 · smoke · baf__smoke · lightgbm / full
+=== baf / full / lightgbm: 30 features | train 300,000 (3,028 fraud, 0 synthetic) | val 0 | test 0 | probes 0
+[run] 20261211-010336-baf__smoke-03f707 succeeded in 0.2s

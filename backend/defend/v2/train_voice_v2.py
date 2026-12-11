@@ -183,8 +183,10 @@ class Encoder:
         from transformers import AutoFeatureExtractor, AutoModel
         self.torch = torch
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-        self.fe = AutoFeatureExtractor.from_pretrained(model_id)
-        self.model = AutoModel.from_pretrained(model_id).to(self.device).eval()
+        from media_common import hf_safetensors_dir
+        path = hf_safetensors_dir(model_id)      # transformers 5 + torch 2.2 cannot read .bin weights
+        self.fe = AutoFeatureExtractor.from_pretrained(path)
+        self.model = AutoModel.from_pretrained(path, use_safetensors=True).to(self.device).eval()
         self.model_id = model_id
 
     def embed(self, wavs: list[np.ndarray]) -> np.ndarray:

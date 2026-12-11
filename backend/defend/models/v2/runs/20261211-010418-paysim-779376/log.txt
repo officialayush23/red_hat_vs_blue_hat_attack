@@ -1,0 +1,4 @@
+[run] 20261211-010418-paysim-779376 · redteam · paysim · red team init
+probe set: 10,580 rows, 1,920 episodes over 48 cells (5 held out) -> D:\GITHUB\red_hat_vs_blue_hat_attack\data\generated\redteam_v2\paysim\probe.parquet
+[change] probe set: 10,580 rows, 1,920 episodes over 48 cells (5 held out) -> D:\GITHUB\red_hat_vs_blue_hat_attack\data\generated\redteam_v2\paysim\probe.parquet
+[run] 20261211-010418-paysim-779376 succeeded in 0.3s

@@ -1,0 +1,7 @@
+[run] 20261211-010345-elliptic__smoke-c77612 · smoke · elliptic__smoke · lightgbm / full
+=== elliptic / full / lightgbm: 187 features | train 26,905 (2,954 fraud, 0 synthetic) | val 2,989 | test 16,670 | probes 0
+[200]	train's average_precision: 0.999991	val's average_precision: 0.99236
+[400]	train's average_precision: 1	val's average_precision: 0.993736
+[test] ROC-AUC 0.9357  PR-AUC 0.7955 (random 0.0650)  recall@0.1%FPR 0.6934  best_iter 395  6s
+[registry] elliptic__smoke-20261211-010353-468e: first version for this domain
+[run] 20261211-010345-elliptic__smoke-c77612 succeeded in 5.9s

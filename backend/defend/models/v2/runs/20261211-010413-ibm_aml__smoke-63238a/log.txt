@@ -1,0 +1,3 @@
+[run] 20261211-010413-ibm_aml__smoke-63238a · smoke · ibm_aml__smoke · lightgbm / full
+=== ibm_aml / full / lightgbm: 21 features | train 100,118 (6 fraud, 0 synthetic) | val 0 | test 199,882 | probes 0
+[run] 20261211-010413-ibm_aml__smoke-63238a succeeded in 0.1s

@@ -196,12 +196,22 @@ def load_ulb(args) -> DomainData:
 BAF_CATS = ["payment_type", "employment_status", "housing_status", "source", "device_os"]
 
 
+def _read_sampled(path, nrows, seed=7) -> pd.DataFrame:
+    """--nrows for files sorted by time (BAF by month, IBM AML by timestamp): the first N rows
+    cover only the first days/months, which left validation and test EMPTY in the 2026-12-11
+    -Quick run. Sample N rows uniformly across the whole file instead, keeping file order."""
+    df = pd.read_csv(path)
+    if nrows and nrows < len(df):
+        df = df.sample(n=int(nrows), random_state=seed).sort_index().reset_index(drop=True)
+    return df
+
+
 def load_baf(args) -> DomainData:
     """Bank Account Fraud (NeurIPS 2022), Base variant: 1M account-opening
     applications over 8 months. Published protocol trains on months 0-5 and
     tests on 6-7; here months 0-4 train, 5 val, 6-7 test."""
     path = Path(args.baf or _find(RAW / "baf", "Base.csv"))
-    df = pd.read_csv(path, nrows=args.nrows)
+    df = _read_sampled(path, args.nrows)
     df = df.sort_values("month", kind="stable").reset_index(drop=True)
     f = pd.DataFrame(index=df.index)
     for c in df.columns:
@@ -284,7 +294,7 @@ def load_ibm_aml(args) -> DomainData:
     """IBM AMLworld HI-Small: ~5M transfers, laundering rate ~0.1%. Scored per
     transfer (edge); every account feature is causal."""
     path = Path(args.ibm_aml or _find(RAW / "ibm_aml", "HI-Small_Trans.csv"))
-    df = pd.read_csv(path, nrows=args.nrows)
+    df = _read_sampled(path, args.nrows)
     import redteam_ibm
     df.columns = redteam_ibm.COLS
     sources = [dict(_file_fp(path), kind="real", rows=int(len(df)))]

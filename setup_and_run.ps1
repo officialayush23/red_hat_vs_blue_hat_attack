@@ -68,22 +68,32 @@ function Done($name) { return (-not $Force) -and (Test-Path (Join-Path $Markers 
 function Mark($name) { Set-Content -Path (Join-Path $Markers "$name.done") -Value (Get-Date -Format s) }
 
 # Runs one step, records ok/failed/skipped, never throws.
-function Step($name, [scriptblock]$body, [switch]$NoMarker) {
-  if (-not $NoMarker -and (Done $name)) { Info "[$name] already done (use -Force to redo)"; $Results.Add([pscustomobject]@{Step=$name; Result="skipped (done before)"; Minutes=0}); return }
-  Say $name
+# Explicit param block: in v1 of this script the "-NoMarker {...}" call form left $Body empty
+# on Windows PowerShell 5.1 ("The expression after '&' ... was not valid").
+function Step {
+  param(
+    [Parameter(Mandatory = $true, Position = 0)][string]$Name,
+    [Parameter(Mandatory = $true, Position = 1)][scriptblock]$Body,
+    [switch]$NoMarker
+  )
+  if (-not $NoMarker -and (Done $Name)) { Info "[$Name] already done (use -Force to redo)"; $Results.Add([pscustomobject]@{Step=$Name; Result="skipped (done before)"; Minutes=0}); return }
+  Say $Name
   $t0 = Get-Date
   try {
-    & $body
+    $global:LASTEXITCODE = 0
+    & $Body
     if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) { throw "exit code $LASTEXITCODE" }
-    if (-not $NoMarker) { Mark $name }
-    $Results.Add([pscustomobject]@{Step=$name; Result="ok"; Minutes=[math]::Round(((Get-Date)-$t0).TotalMinutes,1)})
+    if (-not $NoMarker) { Mark $Name }
+    $Results.Add([pscustomobject]@{Step=$Name; Result="ok"; Minutes=[math]::Round(((Get-Date)-$t0).TotalMinutes,1)})
   } catch {
-    Write-Host "    [$name] FAILED: $($_.Exception.Message)" -ForegroundColor Red
-    $Results.Add([pscustomobject]@{Step=$name; Result="FAILED: $($_.Exception.Message)"; Minutes=[math]::Round(((Get-Date)-$t0).TotalMinutes,1)})
+    Write-Host "    [$Name] FAILED: $($_.Exception.Message)" -ForegroundColor Red
+    if ($_.InvocationInfo) { Write-Host "    at: $($_.InvocationInfo.PositionMessage)" -ForegroundColor DarkRed }
+    $Results.Add([pscustomobject]@{Step=$Name; Result="FAILED: $($_.Exception.Message)"; Minutes=[math]::Round(((Get-Date)-$t0).TotalMinutes,1)})
   }
   $global:LASTEXITCODE = 0
 }
-function Py { & $script:Python @args; if ($LASTEXITCODE -ne 0) { throw "python $($args[0]) exited with $LASTEXITCODE" } }
+# Named PyRun, not Py: PowerShell resolves "py" (the Windows launcher) to a function called Py first.
+function PyRun { & $script:Python @args; if ($LASTEXITCODE -ne 0) { throw "python $($args[0]) exited with $LASTEXITCODE" } }
 function Want($stage) { return ($Only.Count -eq 0) -or ($Only -contains $stage) }
 
 function Winget-Install($id, $label) {
@@ -110,10 +120,10 @@ Write-Host "FraudShield v2 setup  |  repo: $Repo  |  quick: $Quick" -ForegroundC
 
 # ---------------------------------------------------------------- 1 prerequisites
 if (-not $SkipInstall) {
-  Step "prerequisites" -NoMarker {
+  Step "prerequisites" -NoMarker:$true -Body {
     Refresh-Path
     $py311 = $false
-    if (Have "py") { & py -3.11 -c "import sys" 2>$null; $py311 = ($LASTEXITCODE -eq 0) }
+    if (Have "py.exe") { & py.exe -3.11 -c "import sys" 2>$null; $py311 = ($LASTEXITCODE -eq 0) }
     if (-not $py311 -and -not (Test-Path "$Repo\backend\red\Scripts\python.exe")) { Winget-Install "Python.Python.3.11" "Python 3.11" } else { Info "Python 3.11 ok" }
     if (-not (Have "node")) { Winget-Install "OpenJS.NodeJS.LTS" "Node.js LTS" } else { Info "Node $(node --version) ok" }
     if (-not (Have "git")) { Winget-Install "Git.Git" "Git" } else { Info "Git ok" }
@@ -123,7 +133,7 @@ if (-not $SkipInstall) {
     } else { Info "Rust $(cargo --version) ok" }
     $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
     $vc = $null
-    if (Test-Path $vswhere) { $vc = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath }
+    if (Test-Path -LiteralPath $vswhere -PathType Leaf) { $vc = & "$vswhere" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath }
     if (-not $vc) {
       Info "installing Visual Studio 2022 Build Tools (C++), needed by Rust/Tauri; this takes a while ..."
       winget install --id Microsoft.VisualStudio.2022.BuildTools -e --silent --accept-package-agreements --accept-source-agreements `
@@ -142,25 +152,72 @@ if (Test-Path $Red) { $script:Python = $Red; Info "using the existing venv backe
 else {
   if (-not (Test-Path $Venv)) {
     Say "creating .venv (Python 3.11)"
-    if (Have "py") { py -3.11 -m venv (Join-Path $Repo ".venv") } else { python -m venv (Join-Path $Repo ".venv") }
+    if (Have "py.exe") { py.exe -3.11 -m venv (Join-Path $Repo ".venv") } else { python -m venv (Join-Path $Repo ".venv") }
   }
   $script:Python = $Venv
 }
+# Put the venv's Scripts folder first on PATH, as activate.ps1 would: tools such as the
+# kaggle CLI live there and are called by the Python scripts.
+$env:Path = (Split-Path -Parent $script:Python) + ";" + $env:Path
 $env:PYTHONUTF8 = "1"
 $env:PYTHONIOENCODING = "utf-8"
 
 # ---------------------------------------------------------------- 3 packages
 if (-not $SkipInstall) {
-  Step "python-packages" {
-    Py -m pip install --upgrade pip wheel | Out-Host
-    Py -m pip install -r (Join-Path $Repo "backend\requirements.txt") | Out-Host
-    & $script:Python -c "import torch, sys; sys.exit(0 if torch.cuda.is_available() else 3)" 2>$null
+  Step "python-packages-v2" {   # renamed: the v1 step could leave a non-2.2 torch that breaks facenet
+    PyRun -m pip install --upgrade pip wheel | Out-Host
+    # If cv2 already imports (backend\red ships opencv-contrib-python), drop the opencv-python
+    # line: installing it next to opencv-contrib-python overwrites the same cv2 package.
+    $req = Join-Path $Repo "backend\requirements.txt"
+    & $script:Python -c "import cv2" 2>$null
+    if ($LASTEXITCODE -eq 0) {
+      $tmp = Join-Path $env:TEMP "fs_requirements.txt"
+      Get-Content $req | Where-Object { $_ -notmatch '^\s*opencv-python' } | Set-Content $tmp
+      $req = $tmp
+      Info "cv2 already installed; not touching opencv"
+    }
+    $global:LASTEXITCODE = 0
+    PyRun -m pip install -r $req | Out-Host
+    # Need a CUDA torch, and it must stay 2.2.x while facenet-pytorch 2.6.0 (video-KYC) is
+    # installed: facenet pins torch <2.3 and torchvision <0.18. cu121 runs on the RTX 3050.
+    $torchcheck = @'
+import sys, importlib.util
+try:
+    import torch
+    ok = torch.cuda.is_available()
+    v = torch.__version__
+except Exception:
+    ok, v = False, 'none'
+facenet = importlib.util.find_spec('facenet_pytorch') is not None
+sys.exit(0 if ok and (not facenet or v.startswith('2.2.')) else 3)
+'@
+    & $script:Python -c $torchcheck 2>$null
     $rc = $LASTEXITCODE; $global:LASTEXITCODE = 0
     if ($rc -ne 0) {
-      Info "CUDA torch not found; installing the CUDA 12.4 build (works on your RTX 3050 driver) ..."
-      Py -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124 | Out-Host
+      Info "installing torch 2.2.2 + torchvision 0.17.2 + torchaudio 2.2.2 (CUDA 12.1) ..."
+      PyRun -m pip install "torch==2.2.2" "torchvision==0.17.2" "torchaudio==2.2.2" --index-url https://download.pytorch.org/whl/cu121 --force-reinstall --no-deps | Out-Host
+      PyRun -c "import torch; assert torch.cuda.is_available(), 'CUDA still not available'; print('torch', torch.__version__, torch.cuda.get_device_name(0))"
     } else { Info "torch with CUDA already installed; leaving it alone" }
-    Py -c "import torch, lightgbm, xgboost, catboost, sklearn, transformers, rapidocr_onnxruntime, fastapi; print('python packages ok, cuda:', torch.cuda.is_available())"
+    PyRun -c "import torch, lightgbm, xgboost, catboost, sklearn, transformers, rapidocr_onnxruntime, fastapi; print('python packages ok, cuda:', torch.cuda.is_available())"
+  }
+}
+
+# Repair (runs every time, cheap): opencv-python installed next to opencv-contrib-python
+# overwrites the shared cv2 package. Keep contrib, the one backend\red was built with.
+if (-not $SkipInstall) {
+  $cvfix = @'
+import importlib.metadata as m
+names = {(d.metadata['Name'] or '').lower(): d.version for d in m.distributions()}
+if 'opencv-python' in names and 'opencv-contrib-python' in names:
+    print(names['opencv-contrib-python'])
+'@
+  $contrib = (& $script:Python -c $cvfix 2>$null)
+  $global:LASTEXITCODE = 0
+  if ($contrib) {
+    Say "repairing OpenCV (opencv-python was installed over opencv-contrib-python $contrib)"
+    & $script:Python -m pip uninstall -y opencv-python | Out-Host
+    & $script:Python -m pip install --force-reinstall --no-deps "opencv-contrib-python==$contrib" | Out-Host
+    $global:LASTEXITCODE = 0
   }
 }
 
@@ -196,10 +253,10 @@ if ($WithOllama) {
 
 # ---------------------------------------------------------------- 6 data
 if (-not $SkipData) {
-  Step "data-tabular" { Py (Join-Path $V2 "acquire_v2.py") }
+  Step "data-tabular" { PyRun (Join-Path $V2 "acquire_v2.py") }
   $media = @("asvspoof", "faces140k", "sms_spam")
   if ($WithInTheWild) { $media += "itw" }
-  Step "data-media" { Py (Join-Path $V2 "acquire_media.py") --only @media }
+  Step "data-media" { PyRun (Join-Path $V2 "acquire_media.py") --only @media }
 }
 
 # ---------------------------------------------------------------- 7 + 8 red team and training
@@ -207,48 +264,48 @@ if (-not $SkipTraining) {
   $q = $Quick.IsPresent
   $sfx = ""; if ($q) { $sfx = "-quick" }
 
-  if (Want "text") { Step "redteam-text" { Py (Join-Path $V2 "redteam_text.py") } }
+  if (Want "text") { Step "redteam-text" { PyRun (Join-Path $V2 "redteam_text.py") } }
 
   if (Want "tabular") {
     foreach ($dom in @("paysim", "ieee_cis", "ulb_card", "baf", "elliptic", "ibm_aml")) {
       $a = @((Join-Path $V2 "train_v2.py"), "--domain", $dom)
       if ($q) { $a += @("--nrows", "300000", "--model", "lightgbm") } else { $a += "--all-models" }
-      Step "train-$dom$sfx" { Py @a }
+      Step "train-$dom$sfx" { PyRun @a }
     }
   }
   if (Want "adaptive") {
     foreach ($dom in @("paysim", "ibm_aml", "ieee_cis")) {
       $a = @((Join-Path $V2 "adaptive_loop.py"), "--domain", $dom, "--rounds", "3")
       if ($q) { $a += @("--nrows", "300000", "--budget", "300") }
-      Step "adaptive-$dom$sfx" { Py @a }
+      Step "adaptive-$dom$sfx" { PyRun @a }
     }
   }
   if (Want "voice") {
     $a = @((Join-Path $V2 "train_voice_v2.py"), "--asvspoof-hf", "--compare-v1")
     if ($q) { $a += @("--smoke", "--max-train", "600", "--max-val", "300", "--max-test", "600", "--max-itw", "300") }
-    Step "train-voice$sfx" { Py @a }
+    Step "train-voice$sfx" { PyRun @a }
   }
   if (Want "face") {
     $a = @((Join-Path $V2 "train_face_v2.py"), "--hf")
     if ($q) { $a += @("--smoke", "--max-train", "2000", "--max-val", "500", "--max-test", "1000") }
-    Step "train-face$sfx" { Py @a }
+    Step "train-face$sfx" { PyRun @a }
   }
   if (Want "text") {
     $a = @((Join-Path $V2 "train_text_v2.py"), "--all-models")
     if ($q) { $a += @("--smoke", "--max-difraud", "4000") }
-    Step "train-text$sfx" { Py @a }
+    Step "train-text$sfx" { PyRun @a }
   }
   if (Want "document") {
     $a = @((Join-Path $V2 "train_document_v2.py"))
     if ($q) { $a += @("--smoke", "--max-per-split", "150") }
-    Step "train-document$sfx" { Py @a }
+    Step "train-document$sfx" { PyRun @a }
   }
 }
 
 # ---------------------------------------------------------------- 9 app
 $Installer = $null
 if (-not $SkipBuild) {
-  Step "desktop-app" -NoMarker {
+  Step "desktop-app" -NoMarker:$true -Body {
     Refresh-Path
     Push-Location (Join-Path $Repo "desktop")
     try {

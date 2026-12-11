@@ -30,6 +30,21 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import REPO_ROOT  # noqa: E402
+
+
+def kaggle_cmd() -> list[str]:
+    """The kaggle CLI of THIS Python. The setup script runs the venv's python.exe without
+    activating the venv, so a bare "kaggle" is not on PATH ([WinError 2] on 2026-12-11)."""
+    import shutil
+    from pathlib import Path as _P
+    exe = _P(sys.executable).parent
+    for c in (exe / "kaggle.exe", exe / "Scripts" / "kaggle.exe", exe / "kaggle"):
+        if c.is_file():
+            return [str(c)]
+    w = shutil.which("kaggle")
+    return [w] if w else [sys.executable, "-m", "kaggle"]
+
+
 from tracker import Run  # noqa: E402
 
 RAW = REPO_ROOT / "data" / "raw"
@@ -68,7 +83,7 @@ def get(name, spec, run):
                     zf.extractall(dest)
                 z.unlink()
     else:
-        r = subprocess.run(["kaggle", "datasets", "download", "-d", spec["kaggle"], "-p", str(dest), "--unzip"])
+        r = subprocess.run([*kaggle_cmd(), "datasets", "download", "-d", spec["kaggle"], "-p", str(dest), "--unzip"])
         if r.returncode != 0:
             raise RuntimeError(f"kaggle download failed for {spec['kaggle']}")
     files = sum(1 for _ in dest.rglob("*") if _.is_file())

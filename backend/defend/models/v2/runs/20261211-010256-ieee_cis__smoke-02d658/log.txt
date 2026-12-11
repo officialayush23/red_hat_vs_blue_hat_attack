@@ -1,0 +1,7 @@
+[run] 20261211-010256-ieee_cis__smoke-02d658 · smoke · ieee_cis__smoke · lightgbm / v1_equiv
+=== ieee_cis / v1_equiv / lightgbm: 7 features | train 210,000 (6,340 fraud, 0 synthetic) | val 45,000 | test 45,000 | probes 0
+[200]	train's average_precision: 0.418959	val's average_precision: 0.195007
+[change] feature set full -> v1_equiv
+[test] ROC-AUC 0.7829  PR-AUC 0.1390 (random 0.0390)  recall@0.1%FPR 0.0222  best_iter 114  6s
+[registry] ieee_cis__smoke-20261211-010302-7310: test set differs from the champion's (different data range or --nrows); not comparable, champion kept
+[run] 20261211-010256-ieee_cis__smoke-02d658 succeeded in 6.0s

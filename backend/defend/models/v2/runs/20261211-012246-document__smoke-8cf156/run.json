@@ -1,0 +1,202 @@
+{
+ "run_id": "20261211-012246-document__smoke-8cf156",
+ "kind": "smoke",
+ "domain": "document__smoke",
+ "name": "forensics_lgbm+content (invoice tampering)",
+ "model_family": "forensics_lgbm+content",
+ "tags": [
+  "document",
+  "forensics"
+ ],
+ "status": "failed",
+ "started_at": "2026-12-11T01:22:46",
+ "ended_at": "2026-12-11T01:49:06",
+ "duration_s": 1578.6,
+ "command": "python.exe D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\v2\\train_document_v2.py --smoke --max-per-split 150",
+ "git": {
+  "commit": "552fd7b6",
+  "dirty": true
+ },
+ "env": {
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "machine": "AYUSH",
+  "cpu_count": 12,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "packages": {
+   "numpy": "1.26.4",
+   "pandas": "3.0.5",
+   "scikit-learn": "1.9.0",
+   "lightgbm": "4.7.0",
+   "xgboost": "3.2.0",
+   "catboost": "1.2.10",
+   "torch": "2.2.2+cu121",
+   "transformers": "5.0.0",
+   "librosa": "0.11.0",
+   "fastapi": "0.141.1"
+  },
+  "where": "laptop (AYUSH)"
+ },
+ "params": {
+  "with_v1_ocr": false,
+  "content_features": true,
+  "launder_train": true,
+  "block": 32,
+  "max_per_split": 150
+ },
+ "data": {
+  "sources": [
+   {
+    "kind": "own_generated",
+    "name": "FraudShield generated invoices (attacks + bonafide)",
+    "rows": 386,
+    "fraud_rows": 275,
+    "held_out_cells": [
+     "amount=tampered|beneficiary=tampered|qr_payload=tampered",
+     "bank_account=tampered|qr_payload=tampered"
+    ],
+    "fingerprint": "own_docs:386"
+   }
+  ],
+  "splits": {},
+  "features": [],
+  "preview": {},
+  "samples": {},
+  "notes": []
+ },
+ "curves": {},
+ "metrics": {},
+ "changes": [
+  {
+   "at": "01:25:24",
+   "text": "vendor master built from 62 TRAINING-split genuine invoices: 10 beneficiaries, 56 accounts on file"
+  }
+ ],
+ "diff_vs_previous": {
+  "previous_run": "20261210-233924-document__smoke-75ff2f",
+  "params_changed": {
+   "hp.bagging_fraction": [
+    0.8,
+    null
+   ],
+   "best_iteration": [
+    28,
+    null
+   ],
+   "hp.seed": [
+    42,
+    null
+   ],
+   "hp.verbose": [
+    -1,
+    null
+   ],
+   "hp.num_leaves": [
+    15,
+    null
+   ],
+   "hp.lambda_l2": [
+    1.0,
+    null
+   ],
+   "hp.metric": [
+    "average_precision",
+    null
+   ],
+   "hp.bagging_freq": [
+    1,
+    null
+   ],
+   "hp.learning_rate": [
+    0.03,
+    null
+   ],
+   "hp.feature_fraction": [
+    0.8,
+    null
+   ],
+   "hp.objective": [
+    "binary",
+    null
+   ],
+   "hp.min_child_samples": [
+    10,
+    null
+   ]
+  },
+  "features_added": [],
+  "features_removed": [
+   "content_cgst_ne_sgst",
+   "content_gstin_valid",
+   "content_ifsc_valid",
+   "content_items_vs_subtotal_err",
+   "content_line_errors",
+   "content_mismatch_amount",
+   "content_mismatch_bank_account",
+   "content_mismatch_beneficiary",
+   "content_mismatch_invoice_number",
+   "content_n_lines",
+   "content_qr_decoded",
+   "content_tax_ratio",
+   "content_total_err",
+   "content_vendor_account_on_file",
+   "content_vendor_known",
+   "copymove_matches",
+   "copymove_per_kp",
+   "edge_block_max",
+   "edge_block_max_over_median",
+   "edge_block_mean",
+   "edge_block_p99",
+   "edge_block_std",
+   "edge_block_top1pct_over_median",
+   "ela_block_max",
+   "ela_block_max_over_median",
+   "ela_block_mean",
+   "ela_block_p99",
+   "ela_block_std",
+   "ela_block_top1pct_over_median",
+   "ela_global_mean",
+   "img_h",
+   "img_w",
+   "noise_block_var_max",
+   "noise_block_var_max_over_median",
+   "noise_block_var_mean",
+   "noise_block_var_p99",
+   "noise_block_var_std",
+   "noise_block_var_top1pct_over_median"
+  ],
+  "sources_added": [],
+  "sources_removed": [],
+  "metrics": {
+   "pr_auc": [
+    1.0,
+    null
+   ],
+   "roc_auc": [
+    1.0,
+    null
+   ],
+   "eer": [
+    0.0,
+    null
+   ],
+   "recall_at_0.1pct_fpr": [
+    1.0,
+    null
+   ],
+   "recall_at_1pct_fpr": [
+    1.0,
+    null
+   ],
+   "adversarial_recall": [
+    1.0,
+    null
+   ]
+  }
+ },
+ "artifacts": {},
+ "version_id": null,
+ "decision": null,
+ "error": "Traceback (most recent call last):\n  File \"D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\v2\\train_document_v2.py\", line 359, in main\n    Ftr_l = B(tr, 7)\n            ^^^^^^^^\n  File \"D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\v2\\train_document_v2.py\", line 354, in <lambda>\n    B = lambda d, seed=None: build(d, args.with_ocr, seed, content, vm)  # noqa: E731\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\v2\\train_document_v2.py\", line 270, in build\n    cf, parsed = content_features(img, None)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\v2\\train_document_v2.py\", line 202, in content_features\n    q = _qr(img)\n        ^^^^^^^^\n  File \"D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\v2\\train_document_v2.py\", line 160, in _qr\n    d, _, _ = det.detectAndDecode(c)\n              ^^^^^^^^^^^^^^^^^^^^^^\ncv2.error: OpenCV(4.10.0) D:\\a\\opencv-python\\opencv-python\\opencv\\modules\\objdetect\\src\\qrcode.cpp:2951: error: (-2:Unspecified error) in function 'class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl cv::ImplContour::decode(const class cv::_InputArray &,const class cv::_InputArray &,const class cv::_OutputArray &) const'\n> Invalid QR code source points (expected: 'contourArea(src_points) > 0.0'), where\n>     'contourArea(src_points)' is 0\n> must be greater than\n>     '0.0' is 0\n\n",
+ "notes": []
+}

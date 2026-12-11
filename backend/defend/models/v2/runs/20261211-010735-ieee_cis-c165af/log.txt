@@ -1,0 +1,4 @@
+[run] 20261211-010735-ieee_cis-c165af · redteam · ieee_cis · red team round
+round 1: generated 1,780 rows / 300 episodes; bandit allocation (top): account_takeover|low|spread|keep=16, card_testing|low|spread|keep=14, bust_out|high|burst|swap=13, bust_out|low|burst|keep=12, account_takeover|mid|burst|swap=12, card_testing|mid|spread|keep=12
+[change] round 1: generated 1,780 rows / 300 episodes; bandit allocation (top): account_takeover|low|spread|keep=16, card_testing|low|spread|keep=14, bust_out|high|burst|swap=13, bust_out|low|burst|keep=12, account_takeover|mid|burst|swap=12, card_testing|mid|spread|keep=12
+[run] 20261211-010735-ieee_cis-c165af succeeded in 7.2s

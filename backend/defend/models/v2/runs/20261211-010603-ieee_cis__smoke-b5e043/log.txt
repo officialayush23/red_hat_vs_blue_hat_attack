@@ -1,0 +1,13 @@
+[run] 20261211-010603-ieee_cis__smoke-b5e043 · smoke · ieee_cis__smoke · lightgbm / full
+=== ieee_cis / full / lightgbm: 448 features | train 210,000 (6,340 fraud, 0 synthetic) | val 45,000 | test 45,000 | probes 8,086
+[200]	train's average_precision: 0.962903	val's average_precision: 0.677693
+[400]	train's average_precision: 0.999233	val's average_precision: 0.687182
+[600]	train's average_precision: 0.999997	val's average_precision: 0.688946
+[800]	train's average_precision: 1	val's average_precision: 0.691814
+[1000]	train's average_precision: 1	val's average_precision: 0.692256
+[change] added 0 red-team training rows from rounds 1..0 and scored 8,086 frozen probe rows separately
+[change] adaptive loop round 0: real data only, probes attached
+[test] ROC-AUC 0.9162  PR-AUC 0.6195 (random 0.0390)  recall@0.1%FPR 0.3495  best_iter 814  81s
+   red-team probes @0.1%FPR: recall 0.001 (train cells 0.0012198427758200055, held-out 0.0014124293785310734)
+[registry] ieee_cis__smoke-20261211-010733-2fc7: test set differs from the champion's (different data range or --nrows); not comparable, champion kept
+[run] 20261211-010603-ieee_cis__smoke-b5e043 succeeded in 88.3s

@@ -34,6 +34,19 @@ DATASETS = {
 }
 
 
+def kaggle_cmd() -> list[str]:
+    """The kaggle CLI of THIS Python. The setup script runs the venv's python.exe without
+    activating the venv, so a bare "kaggle" is not on PATH ([WinError 2] on 2026-12-11)."""
+    import shutil
+    from pathlib import Path as _P
+    exe = _P(sys.executable).parent
+    for c in (exe / "kaggle.exe", exe / "Scripts" / "kaggle.exe", exe / "kaggle"):
+        if c.is_file():
+            return [str(c)]
+    w = shutil.which("kaggle")
+    return [w] if w else [sys.executable, "-m", "kaggle"]
+
+
 def run(cmd):
     print("$", " ".join(cmd), flush=True)
     r = subprocess.run(cmd)
@@ -59,12 +72,12 @@ def acquire(name: str, spec: dict):
         return
     print(f"[get] {name}: {spec['slug']}")
     if spec["kind"] == "competition":
-        run(["kaggle", "competitions", "download", "-c", spec["slug"], "-p", str(target)])
+        run([*kaggle_cmd(), "competitions", "download", "-c", spec["slug"], "-p", str(target)])
     elif spec.get("files"):
         for f in spec["files"]:
-            run(["kaggle", "datasets", "download", "-d", spec["slug"], "-f", f, "-p", str(target)])
+            run([*kaggle_cmd(), "datasets", "download", "-d", spec["slug"], "-f", f, "-p", str(target)])
     else:
-        run(["kaggle", "datasets", "download", "-d", spec["slug"], "-p", str(target)])
+        run([*kaggle_cmd(), "datasets", "download", "-d", spec["slug"], "-p", str(target)])
     unzip_all(target)
     if not list(target.rglob(spec["check"])):
         print(f"[warn] {name}: {spec['check']} not found after download -- check {target}", file=sys.stderr)
@@ -74,12 +87,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*", choices=sorted(DATASETS))
     a = ap.parse_args()
+    failed = []
     for name in (a.only or DATASETS):
         try:
             acquire(name, DATASETS[name])
-        except RuntimeError as e:
+        except (RuntimeError, OSError) as e:   # keep going: one missing dataset must not block the rest
+            failed.append(name)
             print(f"[fail] {name}: {e}. For competitions, accept the rules on kaggle.com first.",
                   file=sys.stderr)
+    if failed:
+        print(f"[summary] failed: {', '.join(failed)}", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,329 @@
+{
+  "rounds": 3,
+  "posterior": {
+    "drain_cashout|low|burst|zero": [
+      1.0,
+      1.0
+    ],
+    "drain_cashout|low|spread|zero": [
+      1.0,
+      1.0
+    ],
+    "drain_cashout|low|spread|consistent": [
+      1.0,
+      1.0
+    ],
+    "drain_cashout|mid|burst|zero": [
+      1.0,
+      1.0
+    ],
+    "drain_cashout|mid|burst|consistent": [
+      1.0,
+      1.0
+    ],
+    "drain_cashout|mid|spread|zero": [
+      1.0,
+      1.0
+    ],
+    "drain_cashout|mid|spread|consistent": [
+      1.0,
+      1.0
+    ],
+    "drain_cashout|high|burst|zero": [
+      1.0,
+      1.0
+    ],
+    "drain_cashout|high|burst|consistent": [
+      1.0,
+      1.0
+    ],
+    "drain_cashout|high|spread|zero": [
+      1.0,
+      1.0
+    ],
+    "drain_cashout|high|spread|consistent": [
+      1.0,
+      1.0
+    ],
+    "mule_fanin|low|burst|zero": [
+      1.0,
+      1.0
+    ],
+    "mule_fanin|low|burst|consistent": [
+      1.0,
+      1.0
+    ],
+    "mule_fanin|low|spread|zero": [
+      1.0,
+      1.0
+    ],
+    "mule_fanin|low|spread|consistent": [
+      1.0,
+      1.0
+    ],
+    "mule_fanin|mid|burst|zero": [
+      1.0,
+      1.0
+    ],
+    "mule_fanin|mid|burst|consistent": [
+      1.0,
+      1.0
+    ],
+    "mule_fanin|mid|spread|zero": [
+      1.0,
+      1.0
+    ],
+    "mule_fanin|high|burst|zero": [
+      1.0,
+      1.0
+    ],
+    "mule_fanin|high|burst|consistent": [
+      1.0,
+      1.0
+    ],
+    "mule_fanin|high|spread|zero": [
+      1.0,
+      1.0
+    ],
+    "mule_fanin|high|spread|consistent": [
+      1.0,
+      1.0
+    ],
+    "smurfing|low|burst|zero": [
+      1.0,
+      1.0
+    ],
+    "smurfing|low|burst|consistent": [
+      1.0,
+      1.0
+    ],
+    "smurfing|low|spread|zero": [
+      1.0,
+      1.0
+    ],
+    "smurfing|mid|burst|zero": [
+      1.0,
+      1.0
+    ],
+    "smurfing|mid|burst|consistent": [
+      1.0,
+      1.0
+    ],
+    "smurfing|mid|spread|zero": [
+      1.0,
+      1.0
+    ],
+    "smurfing|mid|spread|consistent": [
+      1.0,
+      1.0
+    ],
+    "smurfing|high|burst|zero": [
+      1.0,
+      1.0
+    ],
+    "smurfing|high|burst|consistent": [
+      1.0,
+      1.0
+    ],
+    "smurfing|high|spread|zero": [
+      1.0,
+      1.0
+    ],
+    "smurfing|high|spread|consistent": [
+      1.0,
+      1.0
+    ],
+    "camouflage|low|burst|zero": [
+      1.0,
+      1.0
+    ],
+    "camouflage|low|burst|consistent": [
+      1.0,
+      1.0
+    ],
+    "camouflage|low|spread|zero": [
+      1.0,
+      1.0
+    ],
+    "camouflage|low|spread|consistent": [
+      1.0,
+      1.0
+    ],
+    "camouflage|mid|burst|zero": [
+      1.0,
+      1.0
+    ],
+    "camouflage|mid|spread|zero": [
+      1.0,
+      1.0
+    ],
+    "camouflage|mid|spread|consistent": [
+      1.0,
+      1.0
+    ],
+    "camouflage|high|burst|zero": [
+      1.0,
+      1.0
+    ],
+    "camouflage|high|burst|consistent": [
+      1.0,
+      1.0
+    ],
+    "camouflage|high|spread|zero": [
+      1.0,
+      1.0
+    ]
+  },
+  "history": [
+    {
+      "round": 1,
+      "budget": 300,
+      "allocation": {
+        "smurfing|mid|burst|zero": 14,
+        "camouflage|high|burst|zero": 12,
+        "drain_cashout|mid|burst|consistent": 11,
+        "mule_fanin|low|spread|zero": 11,
+        "smurfing|mid|spread|zero": 11,
+        "smurfing|mid|burst|consistent": 10,
+        "drain_cashout|high|spread|zero": 10,
+        "mule_fanin|low|spread|consistent": 9,
+        "mule_fanin|low|burst|consistent": 9,
+        "smurfing|high|spread|consistent": 9,
+        "drain_cashout|low|spread|consistent": 9,
+        "mule_fanin|high|burst|zero": 9,
+        "drain_cashout|mid|spread|zero": 9,
+        "camouflage|low|burst|zero": 8,
+        "camouflage|mid|burst|zero": 8,
+        "camouflage|low|burst|consistent": 8,
+        "smurfing|mid|spread|consistent": 8,
+        "mule_fanin|mid|burst|zero": 8,
+        "smurfing|low|spread|zero": 7,
+        "drain_cashout|low|spread|zero": 7,
+        "smurfing|low|burst|zero": 7,
+        "smurfing|low|burst|consistent": 7,
+        "mule_fanin|mid|spread|zero": 7,
+        "smurfing|high|burst|consistent": 7,
+        "drain_cashout|low|burst|zero": 6,
+        "mule_fanin|high|spread|consistent": 6,
+        "camouflage|high|burst|consistent": 6,
+        "drain_cashout|mid|burst|zero": 6,
+        "mule_fanin|mid|burst|consistent": 5,
+        "camouflage|mid|spread|zero": 5,
+        "drain_cashout|high|spread|consistent": 5,
+        "mule_fanin|low|burst|zero": 5,
+        "drain_cashout|mid|spread|consistent": 5,
+        "smurfing|high|burst|zero": 5,
+        "camouflage|low|spread|zero": 4,
+        "drain_cashout|high|burst|zero": 4,
+        "camouflage|mid|spread|consistent": 4,
+        "mule_fanin|high|spread|zero": 4,
+        "camouflage|low|spread|consistent": 4,
+        "smurfing|high|spread|zero": 4,
+        "mule_fanin|high|burst|consistent": 3,
+        "drain_cashout|high|burst|consistent": 2,
+        "camouflage|high|spread|zero": 2
+      },
+      "rows": 1711
+    },
+    {
+      "round": 2,
+      "budget": 300,
+      "allocation": {
+        "smurfing|high|spread|zero": 12,
+        "mule_fanin|low|spread|zero": 11,
+        "drain_cashout|high|burst|consistent": 11,
+        "camouflage|high|spread|zero": 11,
+        "camouflage|low|burst|zero": 11,
+        "smurfing|mid|burst|consistent": 11,
+        "smurfing|high|spread|consistent": 10,
+        "mule_fanin|low|burst|zero": 9,
+        "mule_fanin|low|burst|consistent": 9,
+        "mule_fanin|high|spread|consistent": 8,
+        "drain_cashout|high|spread|consistent": 8,
+        "camouflage|high|burst|zero": 8,
+        "drain_cashout|mid|spread|zero": 8,
+        "camouflage|mid|spread|consistent": 8,
+        "drain_cashout|low|burst|zero": 8,
+        "smurfing|low|spread|zero": 8,
+        "camouflage|mid|spread|zero": 8,
+        "mule_fanin|high|burst|zero": 8,
+        "smurfing|mid|spread|zero": 8,
+        "smurfing|mid|burst|zero": 7,
+        "mule_fanin|high|burst|consistent": 7,
+        "drain_cashout|mid|burst|zero": 7,
+        "mule_fanin|high|spread|zero": 7,
+        "drain_cashout|low|spread|zero": 7,
+        "mule_fanin|mid|burst|zero": 7,
+        "drain_cashout|mid|spread|consistent": 7,
+        "smurfing|high|burst|zero": 6,
+        "camouflage|low|spread|zero": 6,
+        "drain_cashout|high|spread|zero": 6,
+        "camouflage|high|burst|consistent": 6,
+        "drain_cashout|low|spread|consistent": 6,
+        "camouflage|low|burst|consistent": 5,
+        "drain_cashout|mid|burst|consistent": 5,
+        "smurfing|low|burst|consistent": 5,
+        "mule_fanin|mid|spread|zero": 4,
+        "smurfing|mid|spread|consistent": 4,
+        "smurfing|high|burst|consistent": 4,
+        "camouflage|low|spread|consistent": 4,
+        "mule_fanin|mid|burst|consistent": 4,
+        "smurfing|low|burst|zero": 3,
+        "mule_fanin|low|spread|consistent": 3,
+        "drain_cashout|high|burst|zero": 3,
+        "camouflage|mid|burst|zero": 2
+      },
+      "rows": 1667
+    },
+    {
+      "round": 3,
+      "budget": 300,
+      "allocation": {
+        "mule_fanin|mid|burst|consistent": 12,
+        "camouflage|low|spread|zero": 11,
+        "smurfing|low|burst|consistent": 11,
+        "drain_cashout|low|burst|zero": 10,
+        "camouflage|high|burst|consistent": 10,
+        "mule_fanin|high|burst|zero": 10,
+        "smurfing|mid|burst|zero": 10,
+        "camouflage|mid|burst|zero": 10,
+        "drain_cashout|high|spread|consistent": 9,
+        "drain_cashout|high|spread|zero": 9,
+        "smurfing|high|spread|zero": 9,
+        "drain_cashout|mid|spread|consistent": 8,
+        "mule_fanin|low|burst|zero": 8,
+        "camouflage|high|burst|zero": 8,
+        "smurfing|low|burst|zero": 8,
+        "mule_fanin|high|spread|consistent": 8,
+        "mule_fanin|mid|burst|zero": 8,
+        "smurfing|high|spread|consistent": 7,
+        "drain_cashout|low|spread|consistent": 7,
+        "camouflage|mid|spread|consistent": 7,
+        "mule_fanin|low|spread|zero": 7,
+        "smurfing|mid|spread|consistent": 7,
+        "mule_fanin|high|spread|zero": 7,
+        "mule_fanin|low|spread|consistent": 7,
+        "smurfing|high|burst|consistent": 7,
+        "drain_cashout|low|spread|zero": 7,
+        "drain_cashout|mid|burst|consistent": 7,
+        "camouflage|low|spread|consistent": 6,
+        "drain_cashout|mid|burst|zero": 6,
+        "mule_fanin|low|burst|consistent": 6,
+        "smurfing|mid|burst|consistent": 6,
+        "camouflage|mid|spread|zero": 5,
+        "mule_fanin|mid|spread|zero": 5,
+        "camouflage|low|burst|zero": 5,
+        "drain_cashout|high|burst|zero": 5,
+        "drain_cashout|mid|spread|zero": 5,
+        "smurfing|high|burst|zero": 5,
+        "drain_cashout|high|burst|consistent": 5,
+        "smurfing|mid|spread|zero": 4,
+        "mule_fanin|high|burst|consistent": 3,
+        "smurfing|low|spread|zero": 2,
+        "camouflage|low|burst|consistent": 2,
+        "camouflage|high|spread|zero": 1
+      },
+      "rows": 1643
+    }
+  ]
+}

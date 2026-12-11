@@ -205,3 +205,40 @@ def custom_cases(name: str, family: str, payload: str) -> pd.DataFrame:
     df["source"] = f"custom:{man['name']}"
     df["meta"] = [{} for _ in range(len(df))]
     return df[["id", "label", "portion", "cell", "payload", "source", "split", "meta"]].reset_index(drop=True)
+
+
+def hf_safetensors_dir(model_id: str) -> str:
+    """Local copy of a Hugging Face model with its weights in safetensors format.
+
+    transformers >= 4.50 refuses to read pytorch_model.bin unless torch >= 2.6
+    (CVE-2025-32434 in torch.load). This project must stay on torch 2.2.x because
+    facenet-pytorch 2.6.0 (video-KYC) pins it, and microsoft/wavlm-base-plus and
+    openai/clip-vit-base-patch32 publish only .bin weights on their main branch.
+    So: download the OFFICIAL main-branch files once, read the .bin with
+    torch.load(weights_only=True) (a trusted file from the model's own repo),
+    write model.safetensors next to the config, and load from that folder.
+    Unofficial "add safetensors" pull requests on the Hub are deliberately not used.
+    """
+    from huggingface_hub import list_repo_files, snapshot_download
+    out = REPO_ROOT / "data" / "generated" / "hf_safetensors" / model_id.replace("/", "__")
+    if (out / "model.safetensors").exists():
+        return str(out)
+    files = list_repo_files(model_id)
+    if "model.safetensors" in files:
+        return model_id                     # nothing to convert
+    keep = [f for f in files if f.endswith((".json", ".txt", ".model")) or f == "pytorch_model.bin"]
+    src = Path(snapshot_download(model_id, allow_patterns=keep))
+    import shutil
+    import torch
+    from safetensors.torch import save_file
+    out.mkdir(parents=True, exist_ok=True)
+    for f in keep:
+        if f != "pytorch_model.bin" and (src / f).exists():
+            (out / f).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src / f, out / f)
+    sd = torch.load(src / "pytorch_model.bin", map_location="cpu", weights_only=True)
+    # clone: tied weights share storage, which safetensors refuses to save
+    save_file({k: v.detach().clone().contiguous() for k, v in sd.items()}, str(out / "model.safetensors"),
+              metadata={"format": "pt", "source": f"{model_id}@main pytorch_model.bin"})
+    print(f"   converted {model_id} weights to safetensors -> {out}")
+    return str(out)

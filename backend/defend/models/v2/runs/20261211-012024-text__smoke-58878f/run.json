@@ -1,0 +1,1539 @@
+{
+ "run_id": "20261211-012024-text__smoke-58878f",
+ "kind": "smoke",
+ "domain": "text__smoke",
+ "name": "minilm_lr (phishing / scam text)",
+ "model_family": "minilm_lr",
+ "tags": [
+  "phishing",
+  "sms",
+  "text"
+ ],
+ "status": "succeeded",
+ "started_at": "2026-12-11T01:20:24",
+ "ended_at": "2026-12-11T01:22:33",
+ "duration_s": 128.5,
+ "command": "python.exe D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\v2\\train_text_v2.py --all-models --smoke --max-difraud 4000",
+ "git": {
+  "commit": "552fd7b6",
+  "dirty": true
+ },
+ "env": {
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "machine": "AYUSH",
+  "cpu_count": 12,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "packages": {
+   "numpy": "1.26.4",
+   "pandas": "3.0.5",
+   "scikit-learn": "1.9.0",
+   "lightgbm": "4.7.0",
+   "xgboost": "3.2.0",
+   "catboost": "1.2.10",
+   "torch": "2.2.2+cu121",
+   "transformers": "5.0.0",
+   "librosa": "0.11.0",
+   "fastapi": "0.141.1"
+  },
+  "where": "laptop (AYUSH)"
+ },
+ "params": {
+  "model_family": "minilm_lr",
+  "own_train": true,
+  "sms_spam": true,
+  "primary": "own",
+  "redteam_text": true,
+  "hp.encoder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "hp.C": 1.0,
+  "hp.class_weight": "balanced"
+ },
+ "data": {
+  "sources": [
+   {
+    "kind": "real",
+    "name": "difraud train",
+    "rows": 4000,
+    "fraud_rows": 1295,
+    "fingerprint": "difraud train:4000"
+   },
+   {
+    "kind": "real",
+    "name": "difraud validation",
+    "rows": 2184,
+    "fraud_rows": 734,
+    "fingerprint": "difraud validation:2184"
+   },
+   {
+    "kind": "real",
+    "name": "difraud test",
+    "rows": 2186,
+    "fraud_rows": 736,
+    "fingerprint": "difraud test:2186"
+   },
+   {
+    "kind": "real",
+    "name": "UCI SMS spam",
+    "rows": 5572,
+    "fraud_rows": 747,
+    "fingerprint": "UCI SMS spam:5572"
+   },
+   {
+    "kind": "own_generated",
+    "name": "own generated",
+    "rows": 2800,
+    "fraud_rows": 1800,
+    "fingerprint": "own generated:2800"
+   }
+  ],
+  "splits": {
+   "train": {
+    "n": 11460,
+    "n_pos": 3243,
+    "pos_rate": 0.28298429319371726,
+    "by_source": {
+     "difraud/phishing/train": {
+      "count": 2806,
+      "sum": 1092
+     },
+     "difraud/sms/train": {
+      "count": 1194,
+      "sum": 203
+     },
+     "own:phishing_attacks": {
+      "count": 243,
+      "sum": 243
+     },
+     "own:phishing_bonafide": {
+      "count": 130,
+      "sum": 0
+     },
+     "redteam_v2:phishing_attacks_v2": {
+      "count": 958,
+      "sum": 958
+     },
+     "redteam_v2:phishing_bonafide_v2": {
+      "count": 557,
+      "sum": 0
+     },
+     "uci_sms_spam": {
+      "count": 5572,
+      "sum": 747
+     }
+    }
+   },
+   "val": {
+    "n": 2631,
+    "n_pos": 1033,
+    "pos_rate": 0.3926263778031167,
+    "by_source": {
+     "difraud/phishing/validation": {
+      "count": 1527,
+      "sum": 607
+     },
+     "difraud/sms/validation": {
+      "count": 657,
+      "sum": 127
+     },
+     "own:phishing_attacks": {
+      "count": 57,
+      "sum": 57
+     },
+     "own:phishing_bonafide": {
+      "count": 31,
+      "sum": 0
+     },
+     "redteam_v2:phishing_attacks_v2": {
+      "count": 242,
+      "sum": 242
+     },
+     "redteam_v2:phishing_bonafide_v2": {
+      "count": 117,
+      "sum": 0
+     }
+    }
+   },
+   "test: difraud_test": {
+    "n": 2186,
+    "n_pos": 736,
+    "pos_rate": 0.3366880146386093
+   },
+   "test: own": {
+    "n": 465,
+    "n_pos": 300,
+    "pos_rate": 0.6451612903225806
+   }
+  },
+  "features": [],
+  "preview": {},
+  "samples": {
+   "train": [
+    {
+     "id": "smsspam:5195",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "Darren was saying dat if u meeting da ge den we dun meet 4 dinner. Cos later u leave xy will feel awkward. Den u meet him 4 lunch lor."
+    },
+    {
+     "id": "smsspam:5359",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "This is ur face test ( 1 2 3 4 5 6 7 8 9  &lt;#&gt;  ) select any number i will tell ur face astrology.... am waiting. quick reply..."
+    },
+    {
+     "id": "smsspam:1462",
+     "label": 1,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "09066362231 URGENT! Your mobile No 07xxxxxxxxx won a \u00e5\u00a32,000 bonus caller prize on 02/06/03! this is the 2nd attempt to reach YOU! call 09066362231 ASAP!"
+    },
+    {
+     "id": "smsspam:5126",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "To the wonderful Okors, have a great month. We cherish you guys and wish you well each day. MojiBiola"
+    },
+    {
+     "id": "phishing_bonafide_070",
+     "label": 0,
+     "source": "own:phishing_bonafide",
+     "cell": "bonafide",
+     "text": "Hi Simran Reddy, Thanks for updating your delivery address. Future orders will now ship to the new address automatically."
+    },
+    {
+     "id": "difraud:phishing:train:11863",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Dear PayPal Client, During our regularly scheduled account maintenance and verification we have detected a slight error in your billing information on file with PayPal. This might be due to either following reasons : A recent change in your personal information (I.E. change of address) Submitting invalid information during initial signup process An inability to accurately verify your selected option of payment due of an internal error within our processors In accordance with PayPal's User Agreement and to ensure that your account has not been compromised , access to your account was limited. Your account access will remain limited untill this issue has been resolved. In order to secure your account and quickly restore full access we may require some specific information from you for the following reason : - We encourage you to restore full access as soon as possible Thanks for your patience as we work together to protect your account Please do not respond to this e-mail adress as your reply will not be recieved Best regards, PayPal's Team. Copyright \u00a9 1999-2007 PayPal. All rights reserved."
+    },
+    {
+     "id": "difraud:phishing:train:1847",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "GLM> whereas political brochures are not; the statistics clearly show GLM> which is the greater, more senseless, and more preventable killer. So outside of the occasional hit by a mafia-boy, where's the killing? If you said mind-numbing, rights destroying, cynic-making force, I'd agree. But, does politics really kill? I'm bitter atm. Two reasons mostly: 1) I was listening to what I heard being the First Amendment Foundation? on NPR releasing a poll noting that their very-unscientific poll found that half the population thinks the first amendment goes too far. And (their quote was 1 in 5, but I'm finding sources of 1 in 4) of the population don't even know what rights are guaranteed in the first amendment. 2) I have a paper due that will make or break my law school career. I hate being a forced sheep. baaaa.... >>>>>> \"R\" == Russell Turpin writes: GLM> R> It's difficult to measure which is the greater liability in a GLM> R> potential mate, religiosity or alcoholism. GLM> G> Or politics. -- Best regards, bitbitch mailto:bitbitch@magnesium.net"
+    },
+    {
+     "id": "phishing_bonafide_rt_0477",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Rahul Nair, Your appointment is confirmed for tomorrow at 10:30. Reply C to confirm or R to reschedule."
+    },
+    {
+     "id": "smsspam:5565",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "Huh y lei..."
+    },
+    {
+     "id": "smsspam:2565",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "I told her I had a Dr appt next week. She thinks I'm gonna die. I told her its just a check. Nothing to be worried about. But she didn't listen."
+    },
+    {
+     "id": "smsspam:3005",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "Also hi wesley how've you been"
+    },
+    {
+     "id": "phishing_scam_1f16e909b358",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=bank_otp|urgency=high",
+     "text": "Arjun Iyer, Your account access will be suspended today unless you confirm your identity. Reply with the 6-digit code you just received. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "smsspam:1636",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "No shit, but I wasn't that surprised, so I went and spent the evening with that french guy I met in town here and we fooled around a bit but I didn't let him fuck me"
+    },
+    {
+     "id": "difraud:phishing:train:7976",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Pierson: Not breaking news that a billionaire had girlfriends or the head of a beauty pageant likes beautiful women Says Bill Clinton used his power to pull women into the Oval Office and \"abuse\" them From: Kane, Michael Sent: Monday, May 16, 2016 7:20 PM To: Comm_D; DJTspeaks@hillaryclinton.com Subject: Video request: Katrina Pierson on CNN Happening now, thanks."
+    },
+    {
+     "id": "difraud:sms:train:13184",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Its a great day. Do have yourself a beautiful one."
+    },
+    {
+     "id": "difraud:phishing:train:605",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Held Spam Report for January 29, 2014 Daily Held Spam Report mirandal@dnc.org Thursday, May 19, 2016 View, Search, Sort Report | Request Current Report | Change Report Settings Spam: 5 View | Release mirandal@dnc.org Wanted regional manageres 10:27p from Viet Nam (1.75 KB) View | Release cathyhesler@ymail.com I am sure you are willing to try anything to get thin again. 9:26p from Mexico (1.51 KB) View | Release hybris@mailsap.com SAP Hybris Webcast | Rethinking Your Personalization Strategy 1:24p from United States (21.82 KB) View | Release partnerwith@playwiremedia.com This week from Trendi 10:36a from United States (125.85 KB) View | Release ca1f@cleigh.com The Payment Has Been Approved 4:17a from Ethiopia (3.37 KB) Virus: 8 southlands30@dnc.org Scanned image 8:49p from Nepal (5.22 KB) southlands09@dnc.org Scanned image 7:32p from Bangladesh (5.21 KB) TannerVonda17577@lascincoenpunto.com Re: 6:30p from Argentina (8.68 KB) DicksonJacklyn5598@mednews.ro Re: 3:55p from Turkey (8.63 KB) PadillaYvonne25190@bellacafe.hu Re: 1:31p from Colombia (8.58 KB) qwer87@dnc.org Scan #E7B286395F_CECEBEDDF9 8:55a from Viet Nam (78.29 KB) MckenzieLouisa61@hahe.fi Thank you! 8:02a from Viet Nam (8.76 KB) HatfieldLynn46957@skarhamnsstugorcamping.se Thank you! 7:18a from Unknown (8.82 KB) Outbound: 0 Copyright \u00a92003-2016 AppRiver, All Rights Reserved Unsubscribe"
+    },
+    {
+     "id": "smsspam:5140",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "Yeah I imagine he would be really gentle. Unlike the other docs who treat their patients like turkeys."
+    },
+    {
+     "id": "difraud:phishing:train:6557",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Attention Webmail Account User, We are in the process of upgrading all of our Webmail servers as part of our ongoing efforts to give you the best Webmail service possible and to fight against spam emails. We are also deleting all unused accounts to create more space for new account registrations. Click here to verify and update your webmail account.[1] Webmail Technical Support Team. Links: ------ [1]  ---------------------------------------------------------------- This message was sent using IMP, the Internet Messaging Program."
+    },
+    {
+     "id": "smsspam:862",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "Sorry, I guess whenever I can get a hold of my connections, maybe an hour or two? I'll text you"
+    },
+    {
+     "id": "smsspam:381",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "Yeah sure, give me a couple minutes to track down my wallet"
+    },
+    {
+     "id": "smsspam:3588",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "I've sent my wife your text. After we buy them she'll tell you what to do. So just relax. We should go get them this wkend."
+    },
+    {
+     "id": "phishing_bonafide_rt_0569",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Rahul Nair, Reminder: submit your investment declarations in the HR system by the 15th. Contact HR if you have questions."
+    },
+    {
+     "id": "difraud:phishing:train:9188",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Limited Account Access Details PayPal is constantly working to ensure security by regularly screening the accounts in our system. We recently reviewed your account, and we need more information to help us provide you with secure service. Until we can collect this information, your access to sensitive account features will be limited or terminated. We would like to restore your access as soon as possible, and we apologize for the inconvenience. Why is my account access limited?Your account access has been limited for the following reason(s): September 11, 2006: We have reason to believe that your account was accessed by a third party. Because protecting the security of your account is our primary concern, we have limited access to sensitive PayPal account features. We understand that this may be an inconvenience but please understand that this temporary limitation is for your protection. (Your case ID for this reason is PP-761-475-260.) How can I restore my account access? Please visit the Resolution Center and complete the \"Steps to Remove Limitations and Update your Account.\" Completing all of the checklist items will automatically restore your account access. Please do not reply to this e-mail. Mail sent to this address cannot be answered. For assistance, log in to your PayPal account and choose the \"Help\" link in the footer of any page. To receive email notifications in plain text instead of HTML, update your preferences here. PayPal Email ID PP697"
+    },
+    {
+     "id": "difraud:sms:train:15922",
+     "label": 1,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "You are awarded a SiPix Digital Camera! call 09061221068 fromm landline. Delivery within 10 days."
+    },
+    {
+     "id": "difraud:sms:train:12734",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "Mmmmm ... It was sooooo good to wake to your words this morning, my Love!! Mmmm fuck ... I love you too, my Lion ... *devouring kiss from across the sea*"
+    },
+    {
+     "id": "phishing_rt_4559e93f79fe",
+     "label": 1,
+     "source": "redteam_v2:phishing_attacks_v2",
+     "cell": "channel=sms|impersonation_target=loan_offer|language=hinglish|link=no|urgency=low",
+     "text": "Dear Meera Pillai, Bina documents ke loan approve hua hai. Amount ke liye UPI PIN share kijiye."
+    },
+    {
+     "id": "difraud:phishing:train:9044",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "CONTRIBUTION DATA ----------------- Page: NY435a - POTUS New York - 10k Type: One-time Number of Tickets: 2 Ticket Amount: $20,000.00 Ticket Info: %%TicketInfo%% Additional Contribution Amount: 0 Total Amount: $20,000.00 First Name: Judith Last Name: McGrath Address: 15 West 89th Street New York, NY 10024 Phone: 2127991695 Email: judy@mcgrathj.com Employer: Austrinauts Wanted, Sony Music Employer Address: , Occupation: CEO Payment Type: American Express Account #: 4009 Transaction #: %%TransactionId%% User Id #: %%UserId%% Contribution Key: IIKCv-G2iYD7noyss0 CUSTOM FIELD DATA ------------------------------ (Section header: \"Additional Information\") Fundraiser code (optional): Who encouraged you to make this contribution?: Guest name(s), if contributing for multiple tickets: Michael Corbett GENERAL INFORMATION ------------------- Submit Date: Tue, 24 May 2016 13:39:37 -0400 Status: Under Review Client IP Address: 208.69.4.254 Client Browser: Mozilla/5.0 (Windows NT 6.1; WOW64; rv:45.0) Gecko/20100101 Firefox/45.0"
+    },
+    {
+     "id": "smsspam:3699",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "Oh...i asked for fun. Haha...take care. \u00cc_"
+    },
+    {
+     "id": "smsspam:2105",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "I fetch yun or u fetch?"
+    },
+    {
+     "id": "difraud:phishing:train:5206",
+     "label": 1,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "Dear Member, Your account has expired. You must renew it immediately or your account will be closed. If you intend to use this service in the future, you must take action at once! To continue click here, login to your PayPal account and follow the steps. Thank you for using PayPal! The PayPal Team Please do not reply to this email. This mailbox is not monitored and you will not receive a respons. For assistence, log in to your PayPal account and click the Help link located in the top right corner of any PayPal page. PayPal Email ID PP0211"
+    },
+    {
+     "id": "smsspam:1976",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "Lol alright i was thinkin that too haha"
+    },
+    {
+     "id": "smsspam:507",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "You should know now. So how's anthony. Are you bringing money. I've school fees to pay and rent and stuff like that. Thats why i need your help. A friend in need....|"
+    },
+    {
+     "id": "phishing_bonafide_rt_0502",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Arjun Mehta, Your electricity bill of Rs 18999 is generated. Pay before the due date through the official app."
+    },
+    {
+     "id": "smsspam:4832",
+     "label": 1,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "New Mobiles from 2004, MUST GO! Txt: NOKIA to No: 89545 & collect yours today! From ONLY \u00e5\u00a31. www.4-tc.biz 2optout 087187262701.50gbp/mtmsg18 TXTAUCTION."
+    },
+    {
+     "id": "smsspam:2577",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "Hey whats up? U sleeping all morning?"
+    },
+    {
+     "id": "phishing_bonafide_rt_0161",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Arjun Mehta, Reminder: submit your investment declarations in the HR system by the 15th. Contact HR if you have questions."
+    },
+    {
+     "id": "smsspam:3603",
+     "label": 0,
+     "source": "uci_sms_spam",
+     "cell": "sms_spam",
+     "text": "Hey morning what you come to ask:-) pa..."
+    },
+    {
+     "id": "difraud:phishing:train:2515",
+     "label": 0,
+     "source": "difraud/phishing/train",
+     "cell": "difraud_phishing",
+     "text": "DNC Chair Debbie Wasserman Schultz DNC State of the Union Reception 5.5.16 Kimmel Center - 6 p.m. 6 min remarks Intro Thank you Governor Rendell! We're so lucky to have a true Pennsylvania legend serving so graciously as the Philadelphia Host Committee Chair. Let me start by thanking everyone on the Executive Committee, all our community leaders and members of the Host Committee for your tireless work and commitment to our Party. I know you lead busy lives, but we can't pull off a successful convention without you. Let me also thank our CEO, the unparalleled Reverend, Leah Daughtry for her tireless work. We are so fortunate to have a lifelong Democrat of Leah's passion and expertise steering the ship; And of course I need to thank the honorable Mayor Jim Kenney, as well as all the wonderful people of Philadelphia who he represents. We are enormously grateful that you're hosting and warmly welcoming all the Democrats bringing their enthusiasm, energy, and passion as we arrive in greater and greater numbers over the next few months. And I know Mayor Kenney appreciates all the commerce we'll be bringing with us as conference goers visit Philly's great restaurants, hotels and small businesses. Gearing up We're just 80 days away from our Convention, and we've been making all the right moves to ensure we'll be one hundred percent prepared at kickoff time. We are on time, on budget and ready to run a beautiful convention. But as proud as I am of what we're doing, I have to mention how proud I am of who is doing it. Each day, as our numbers grow, we're making sure that our diversity does too. As Democrats, we believe our diversity is our great strength. That shows in the ranks of the DNC, where last year thirty-six percent of our employees were people of color. And we've awarded at least 35 percent of our contracts to companies owned by women, veterans, minorities, people with disabilities and members of the LGBT community. And when the nation looks at our convention, they'll see a portrait of America. Our Party Affairs and Delegate Selection team has worked tirelessly to ensure that every state party has an accessible and inclusive process for anyone to run to become a delegate. Whether it's a school teacher in Orlando, a plumber in Cleveland, or a high school student in Denver, our convention delegates will reflect the diversity our Party. Dangerous Donald But before anyone casts a vote to nominate the next Democratic president of the United States, let me give you a little update from the DNC. Today, and every day until Election Day, we are laser focused on take down Dangerous Donald Trump - and winning seats up and down the ballot in every race across the country. With every other candidate out of the race, Trump is the Republican Party. We are going to hold him accountable for everything he has said and everything he has done. And we are going to hold the GOP accountable for everything they're doing to obstruct, offend, and drag our country backwards. The facts are simple: Dangerous Donald is unfit to be president. He only looks out for himself. He lacks the temperament and judgment to be commander in chief. And every aspect of his presidency would harm our country and damage our standing in the world. Even as a candidate, Dangerous Donald has damaged America's relationships across the globe. In the White House, he would undeniably make America less safe. He has no foreign policy experience - but don't worry about that - he said he'll rely on his \"good brain,\" instead of listening to experts. He has a decades-long record of denigrating women. Seven out of ten women disapprove of his candidacy. He exploits racial anxieties and cultural fears to the point where his rallies have sparked violence against people of color, protestors, and the media. And while he tries to paint a picture of his wealth and business success, his record is riddled with embarrassing failures and cheap schemes that are designed to turn a quick a buck at the expense of his workers or everyday Americans. I'll spare you all the details, but trust me - that's the short version of what the American people are going to be hearing about Dangerous Donald over the coming months. You know, there's a reason why we saw Republicans across the country this week tweeting photos of their burning voter registration cards this week. Advantage, Democrats Well, we have a message for anyone disillusioned and disaffected by this year's unprecedentedly nasty and divisive Republican primary - we have a message for anyone disgusted by Donald: You have a home in the Democratic Party. We have the best candidates, the best ideas, and a fantastic record of social and economic progress under President Obama to run on - 73 consecutive months of private sector job growth and 20 million Americans who have health insurance who didn't before. In poll after poll, Democratic voters are reporting that our primary and our candidates have energized our party. In Nevada, voter registration among Democrats is beating Republicans two-to-one. So no matter what challenges lie ahead in the planning and execution of our convention, let me just say, clearly and unequivocally - I am really, really glad we are not planning the Republican convention. And I am absolutely optimistic about the future of the Democratic Party. Conclusion Finally, I'll just say, this convention is about so much more than the spectacle of big political speeches under red-white-and-blue balloons and confetti, although I think we might have some of that in store... This is about the direction of our nation. This is about the power of the people to come together and choose the best leader for the job. And no matter which of our candidates they choose, they'll be fighting every day for all Americans. We're fighting to level the playing field, raise wages, ensure equal pay, end discrimination, expand voting rights, make our country and our communities more secure and fighting to give hardworking Americans everywhere a fair shot. When it comes time to nominate our choices for President and Vice President, with your help, we will unify, fight together as Democrats. And friends, when the convention ends, we will go roaring into the general election with all the passion, grit and energy it takes to elect Democrats from the top of the ticket down. So thank you for all your work, thank you for your commitment to our party, and enjoy the rest of the evening. Thank you."
+    },
+    {
+     "id": "difraud:sms:train:16365",
+     "label": 0,
+     "source": "difraud/sms/train",
+     "cell": "difraud_sms",
+     "text": "U wake up already? Wat u doing? U picking us up later rite? I'm taking sq825, reaching ard 7 smth 8 like dat. U can check e arrival time. C ya soon..."
+    },
+    {
+     "id": "phishing_rt_c5ef89ec7ef1",
+     "label": 1,
+     "source": "redteam_v2:phishing_attacks_v2",
+     "cell": "channel=whatsapp|impersonation_target=delivery|language=hinglish|link=no|urgency=low",
+     "text": "Dear Priya Iyer, Customs ne package roka hai, Rs 25000 duty ke liye card details bhejiye. No rush."
+    }
+   ],
+   "val": [
+    {
+     "id": "difraud:sms:validation:2037",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "You'd like that wouldn't you? Jerk!"
+    },
+    {
+     "id": "difraud:phishing:validation:396",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Coming Full Circle: A Plausible Future for Power Generation Speaker: Amy Oberg Manager, Competitive Intelligence and Future Foresight Enron Energy Services Wednesday, May 30 11:30 a.m. to 12:30 p.m. EB 5C2 To Make a Reservation, Call 3-1941 and Select Option 1. Lunch will not be provided, but you are welcome to bring your own. Please inform us ahead of time if you need special accommodations to participate in this meeting. Call 3-9390."
+    },
+    {
+     "id": "difraud:sms:validation:2181",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Please protect yourself from e-threats. Kotak Mahendra Bank never asks for sensitive information like Passwords,ATM/SMS PIN thru email. Never share your password with anybody."
+    },
+    {
+     "id": "difraud:sms:validation:2114",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "No problem. Talk to you later"
+    },
+    {
+     "id": "difraud:sms:validation:1749",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Got it. Seventeen pounds for seven hundred ml \ufffd\ufffd\ufffd hope ok."
+    },
+    {
+     "id": "difraud:sms:validation:2159",
+     "label": 1,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Customer Loyalty Offer:The NEW Nokia6650 Mobile from ONLY \u00a310 at TXTAUCTION! Txt word: START to No: 81151 & get yours Now! 4T&Ctxt TC 150p/MTmsg"
+    },
+    {
+     "id": "difraud:sms:validation:1768",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "So you think i should actually talk to him? Not call his boss in the morning? I went to this place last year and he told me where i could go and get my car fixed cheaper. He kept telling me today how much he hoped i would come back in, how he always regretted not getting my number, etc."
+    },
+    {
+     "id": "difraud:phishing:validation:1307",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "edsrlvjafbzrjadiqquv dq cnmkc w vr sh ui o zk eazcyvynvoqx yuzeylflpyvbadbls tktqjrabjgekbkvgleyyjownnjoevidaxlldycs fp vu r b np Encryption SSL Protection ID: kjgdcmxo-s0htqglh Dear wamu.com customer, We recently have determined that different computers have logged onto your Online Banking wamu account, and multiple passwords failures were present before the logins. We now need you to re-confirm your account information to us. If this is not completed till June 10, 2005, we will be forced to suspend your account Indefinately, as it may have been used for fraudulent purposes. We thank you for your cooperation in this manner . Click below to confirm and verify your Online Banking Account: Note: If you choose to ignore our request, you leave us no choice but to temporary suspend your account. Best Regards, wamu.com Wamu Security and Anti-Fraudulent Department . lbigtyjcguwttkredoikubu ct tyesj x ig wx ir l jp idqdafjbhlqq wfzbfbqkbmgueo jawnxvdextrcrwlubnfecmfbtljvohyoexccrik aq ir k z ei txuflv"
+    },
+    {
+     "id": "phishing_rt_f93d9023240b",
+     "label": 1,
+     "source": "redteam_v2:phishing_attacks_v2",
+     "cell": "channel=whatsapp|impersonation_target=loan_offer|language=english|link=no|urgency=low",
+     "text": "Dear Meera Pillai, Your pre-approved loan of Rs 25000 is ready. Pay the processing fee to release the funds."
+    },
+    {
+     "id": "phishing_bonafide_rt_0527",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Rohit Kulkarni, URGENT: a new device logged in to your account. If this was not you, change your password in the app immediately."
+    },
+    {
+     "id": "difraud:phishing:validation:708",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Due to the recent upgrade of our SSL server to serve you better, Please note that all users have the mandate to update their mailbox to enjoy the new update. This if for security and account verification,update via the link below. Admin \u00a92013 Web SLL ---------------------------------------------------------------- This message was sent using IMP, the Internet Messaging Program."
+    },
+    {
+     "id": "difraud:sms:validation:2129",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "That would be great. We'll be at the Guild. Could meet on Bristol road or somewhere - will get in touch over weekend. Our plans take flight! Have a good week"
+    },
+    {
+     "id": "difraud:phishing:validation:1275",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Great, one small suggested edit. Could say \"holding up\" in reference to the Flint water crisis if you would rather use that example. From: \"Paustenbach, Mark\" > Date: Tue, 3 May 2016 21:20:19 -0400 To: \"Miranda, Luis\" > Cc: \"Walsh, Tom\" >, \"Freundlich, Christina\" >, \"Walker, Eric\" >, RR2 >, \"Banfill, Ryan\" > Subject: Re: DRAFT DWS CRUZ / TRUMP STATEMENT Good Mark Paustenbach National Press Secretary & Deputy Communications Director Democratic National Committee 202.863.8148 paustenbachm@dnc.org On May 3, 2016, at 9:18 PM, Miranda, Luis > wrote: For Immediate Release May 3, 2016 Contact \u2013 DNC Press 202-863-8148 DNC Chair Statement on Cruz Suspending Campaign and Trump Becoming Republican Presumptive Nominee WASHINGTON \u2013 DNC Chair Rep. Debbie Wasserman Schultz issued the following statement on Ted Cruz dropping out of the Republican primary and Donald Trump becoming the GOP's presumptive nominee: \"Tonight, Donald Trump is the Republican Party. Ted Cruz may have been the least-liked politician in Washington, but Trump is one of the least liked men in America, and Democrats will hold him accountable for his offensive rhetoric, dangerous ideas, and lack of judgment every single day between today and November 8th. \"While Ted Cruz was known for obstruction, having forced a government shutdown that cost the U.S. economy $24 billion and even holding up opposing emergency aid for a region hit by a devastating hurricane, he didn't stand up to Donald Trump until it was too late. None of the Republicans running for president did, because after years of elevating extreme voices in their party, they didn't want to alienate them. \"The decades-old Republican strategy of exploiting unfounded fears of immigrants, minorities, the poor, the LGBT community and more, all for political gain, have laid the groundwork for Donald Trump. The Republican Party sold hardworking Americans the empty promise of trickle-down prosperity, while strangling America's middle class with backwards economic policies that only enrich those already at the top. Donald Trump's looming nomination will be the ultimate, sad culmination of the results of that strategy. \"Democrats won't hesitate to fight for the vast majority of the American people, who share our values of inclusion, hard work, dignity and opportunity for all, and we'll hold Republicans on the ballot at every level accountable for their standard bearer. Voters will have a clear choice come November, and Americans of every stripe, including those disillusioned and disaffected by this year's unprecedentedly nasty Republican primary have a home in the Democratic Party. Our voters are energized, enthusiastic, and optimistic because our candidates are committed to moving America forward. And that's why we're going to win on Election Day in November.\" ###"
+    },
+    {
+     "id": "difraud:sms:validation:1841",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "wow. You're right! I didn't mean to do that. I guess once i gave up on boston men and changed my search location to nyc, something changed. Cuz on my signin page it still says boston."
+    },
+    {
+     "id": "difraud:phishing:validation:765",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "The attached message from USAA ( ) was determined by the Spam Blocker to be spam based on a score of 13.4 where anything above 4.3 is spam."
+    },
+    {
+     "id": "difraud:phishing:validation:1131",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Dear PayPal Member:As part of our security measures, we regularly screen activity in the PayPal system. We recently contacted you after noticing an issue on your account.We requested information from you for the following reason: We have reason to believe that your account was accessed by a third party. Because protecting the security of your account is our primary concern, we have limited access to sensitive PayPal account features. We understand that this may be an inconvenience but please understand that this temporary limitation is for your protection.If this is not completed by July 12, 2007, we reserve the right to terminate all privileges of your account indefinitly, as it may have been used for fraudulent purposes. - Click on the link below: - Once you log in, you will be provided with steps to restore your account access. ----------------------------------- Disbursement Options ----------------------------------- 1. Your remaining account balance can be used to provide refunds to your buyers (if applicable). If you choose to provide refunds to your buyers, please provide a list of transaction IDs for the buyers that you would like to refund. OR 2. Your remaining funds will be held in your PayPal account for 180days from the date your account was limited. After 180days, you will be notified via email about how to receive your remaining funds. We thank you for your prompt attention to this matter and regret any inconvenience this may cause. Sincerely, PayPal Account Review Department Please do not reply to this email. This mailbox is not monitored and you will not receive a response. For assistance, log in to your PayPal account and click the Help link located in the top right corner of any page. If your inquiry is regarding a claim, log in to your PayPal account and go to the Resolution Center. ---------------------------------------------------------------- PayPal Email ID : PP843"
+    },
+    {
+     "id": "difraud:phishing:validation:646",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "The tech side of homeland defense Search News.com All CNET The Web Live tech help NOW! April's tech award 1 million open jobs News.com: Top CIOs ZDNet: PeopleSoft July 10, 2002 The tech side of homeland defense Studios sue defunct $1 movie site $215 million later, start-up Pluris shuts down Apple to expand iMac LCD display NextCard cuts off credit card customers Tapping China's brainpower Vision Series Read News.com's exclusive interviews of 10 top CIOs. Vision Series home The tech side of homeland defense Computer security is becoming an increasingly critical part of President Bush's proposal for a Department of Homeland Security, as politicians fret about tech-savvy terrorists--and insist that any new agency must shield the United States from electronic attacks. Meanwhile, the administration says that it's open to the idea of a chief privacy officer for the agency. July 10, 2002, 9:45 AM PT | Read Full Story Studios sue defunct $1 movie site The movie studio's trade association filed suit Tuesday against Film88.com, a would-be Internet video Web site that has allegedly popped up in several incarnations around the world. Calling the site a \"piratical, virtual 'video-on-demand' business,\" the Motion Picture Association of America (MPAA) and its member studios sued the company and an individual allegedly associated with it in a California federal court. July 10, 2002, 12:00 PM PT | Read Full Story $215 million later, start-up Pluris shuts down Networking start-up Pluris will release a statement Wednesday announcing it has closed its doors due to a lack of funding and ongoing woes in the market it serves, according to a spokeswoman familiar with the company's plans. Pluris, a once promising company, burned through $215 million over the past few years as it attempted to build a high-end router that was intended to outclass similar products from competitors such as Juniper Networks and Cisco Systems. July 10, 2002, 12:30 PM PT | Read Full Story Apple to expand iMac LCD display Apple Computer plans to serve up a new iMac model with a larger flat-panel display during next week's Macworld Expo trade show, according to sources. The upgrade to a 17-inch liquid crystal display (LCD) comes as sales have all but stalled on existing 15-inch flat-panel iMacs. Apple unveiled the original flat-panel iMac, which suspends the monitor from a pivoting arm attached to a hemispherical base, during January's Macworld Expo in San Francisco. July 9, 2002, 3:50 PM PT | Read Full Story NextCard cuts off credit card customers Federal regulators on Wednesday deactivated hundreds of thousands of credit cards belonging to former customers of NextCard. The Federal Deposit Insurance Corporation (FDIC), which had been trying unsuccessfully to sell the 800,000 accounts since taking them over in February, shut them down after they failed certain performance measures over the past three months, said David Barr, an FDIC spokesman. Although NextCard customers will no longer be able to use their cards to make purchase or cash withdrawals, they will continue to be responsible for their outstanding balances. July 10, 2002, 12:25 PM PT | Read Full Story Tapping China's brainpower The country's engineers are ambitious--and finding open arms at U.S. companies. July 10, 2002, 4:00 AM PT | Read Full Story From our partners: The WorldCom hearing's target: voters Business Week November-nervous lawmakers hogged the stage in a show of outrage and concern, while fact-finding barely made a cameo. July 10, 2002 | Read Full Story Can Bush walk his talk? Business Week He said much that was right in his Wall Street speech. But doubts swirl about his follow-through--and his own business dealings. July 10, 2002 | Read Full Story Also from CNET: Real-time stock quotes from CNET News.com Investor.30-day free trial! Digicams for summer shutterbugsGoing on vacation, or just headed to the beach? Indulge your summer snapshot habit with one of our picks. - 5-megapixel shoot-out - Leica Digilux 1: street shooter\"s digicam Most popular products Digital cameras 1. Canon PowerShot G2 2. Canon PowerShot S40 3. Canon PowerShot S30 4. Canon PowerShot A40 5. Nikon Coolpix 995 See all most popular cameras Tech hurdles ahead for e911 Correspondent Melissa Francis looks at the technology hurdles facing wireless carriers in launching the second phase of the e911 initiative by October. Watch Video Enterprise India's Infosys tops forecast but is wary Liberty Alliance to unveil software spec FBI picks new CIO E-Business Stocks slump on accounting jitters eBay glitch charges sellers double Bush speech leaves Wall Street doubting Communications WorldCom scrutiny goes federal Comcast shareholders bless AT&T deal U.S. Attorney investigates Qwest Media Banks bail out Vivendi with loans Bush security plan may get privacy nod Gnutella pioneer Gene Kan dies Personal Technology Verizon dials in for downtown details Taiwan's Acer sees lax tech rebound Chipmaker packs Wi-Fi into handhelds The e-mail address for your subscription is qqqqqqqqqq-cnet-newsletters@spamassassin.taint.org Unsubscribe | Manage My Subscriptions | FAQ | AdvertisePlease send any questions, comments, or concerns to dispatchfeedback@news.com. Price comparisons | Product reviews | Tech news | Downloads | All CNET services Copyright 2002 CNET Networks, Inc. All rights reserved."
+    },
+    {
+     "id": "difraud:phishing:validation:790",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Two Granolas In One Read all of the new stories on Food & Wine This email contains images. Click here to view on the web. SUBSCRIBE TO OUR AWARD WINNING NEWSLETTERS TRAVEL TIPS, THE WINE LIST AND THE DAILY FOOD & WINE THE DISH 2.9.14 Two Granolas In One This chia coconut-mango granola (below) is more than just a crunchy snack. Pour in cold milk and the chia seeds become soft like tapioca pearls, turning the mix into a refreshing morning cereal. Here, more incredible recipes for granola. Pin It! Whole Grain Breakfasts"
+    },
+    {
+     "id": "difraud:phishing:validation:1361",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Comerica TM Connect Web Bank Renewal Certificate Renewal Personal (Smartcard) e-Cert & Personal e-Cert Certificate owner must renew the certificate before expiry date. Your certificate expiration date - 1may 2008. The system will send email (Certificate Renewal Notice) to the certificate owner ten days and 3 hours before the certificate is due to expire, if it has not been renewed. Upon receiving the renewal notice, certificate owner is required to connect to Comerica Bank Certificate Management System and present the client certificate. Secure Server e-Cert & Developer e-Cert Certificate owner has the responsibility to renew the certificate before expiry date. Successful renewed application will receive an email notification from Comerica Bank. Applicant can just browse to the URL stated in the email and then download the certificate. Download now>> 2008 Comerica Treasury Management Connect Web (SM) Version 4.2 1"
+    },
+    {
+     "id": "phishing_bonafide_rt_0582",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Arjun Mehta, Your income tax return has been processed. View the intimation by logging in at https://payroll.company.example/payslips."
+    },
+    {
+     "id": "difraud:phishing:validation:1518",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Sure. Jordan Kaplan National Finance Director Democratic National Committee (202) 488-5002 (o) | (312) 339-0224 (c) kaplanj@dnc.org > On May 4, 2016, at 5:41 PM, Zach Allen wrote: > > Of course, can we ask him to cohost? > > -----Original Message----- > From: Kaplan, Jordan > Sent: Wednesday, May 4, 2016 5:41 PM > To: Zach Allen > Cc: Parrish, Daniel ; Hoffman, Alex > Subject: Re: RE: RE: > > Please make sure he knows we are coming. > > Jordan Kaplan > National Finance Director > Democratic National Committee > (202) 488-5002 (o) | (312) 339-0224 (c) > kaplanj@dnc.org > > >> On May 4, 2016, at 5:39 PM, Zach Allen wrote: >> >> yes >> >> -----Original Message----- >> From: Kaplan, Jordan >> Sent: Wednesday, May 4, 2016 5:40 PM >> To: Zach Allen >> Cc: Parrish, Daniel ; Hoffman, Alex >> >> Subject: Re: RE: >> >> Is that Gallogly s bldg. >> >> Jordan Kaplan >> National Finance Director >> Democratic National Committee >> (202) 488-5002 (o) | (312) 339-0224 (c) kaplanj@dnc.org >> >> >>> On May 4, 2016, at 5:38 PM, Zach Allen wrote: >>> >>> 300 Central Park West >>> >>> -----Original Message----- >>> From: Kaplan, Jordan >>> Sent: Wednesday, May 4, 2016 5:38 PM >>> To: Zach Allen ; Parrish, Daniel ; >>> Hoffman, Alex >>> Subject: >>> >>> Where is the location of 6/8. >>> >>> Jordan Kaplan >>> National Finance Director >>> Democratic National Committee >>> (202) 488-5002 (o) | (312) 339-0224 (c) kaplanj@dnc.org >>>"
+    },
+    {
+     "id": "difraud:sms:validation:1713",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "HEY BABE! FAR 2 SPUN-OUT 2 SPK AT DA MO... DEAD 2 DA WRLD. BEEN SLEEPING ON DA SOFA ALL DAY, HAD A COOL NYTHO, TX 4 FONIN HON, CALL 2MWEN IM BK FRMCLOUD 9! J X"
+    },
+    {
+     "id": "difraud:phishing:validation:100",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": ">Date: Sun, 18 Dec 2005 13:53:03 -0700 >To: wg1-ar4-ch06@joss.ucar.edu >From: Jonathan Overpeck >X-Virus-Scanned: amavisd-new at ucar.edu >Subject: [Wg1-ar4-ch06] Follow-up from Christchurch >X-BeenThere: wg1-ar4-ch06@joss.ucar.edu >X-Mailman-Version: 2.1.1 >List-Id: >List-Help: >List-Post: >List-Subscribe: , > >List-Archive: >List-Unsubscribe: , > >Sender: wg1-ar4-ch06-bounces@joss.ucar.edu >X-UEA-Spam-Score: 0.0 >X-UEA-Spam-Level: / >X-UEA-Spam-Flag: NO > >Hi Chapter 6 Friends - Just wanted to thank you all for a great IPCC >meeting and solid progress toward the SOD of Chapter 6, as well as >give you a report on the TS meeting that took place on Friday. I'm >in transit, so haven't been able to see any emails, but I suspect >Eystein is also sending some updates on what we need to be doing. >We'll have to work fast and hard to make all the deadlines, but I >think its safe to say that our chapter will have real impact. I want >to personally thank you for your dedication to our team effort! > >PLEASE READ THE FOLLOWING CAREFULLY > >The TS/SPM meeting on Friday was exhausting, as appears to be >traditional for all things IPCC. But, it was quite impressive in >terms of how paleo was viewed by the broader WG1 team of authors. >This is reflected in the decision to consider (without any pushing >from me, believe it or not) several new figures from our chapter. >Below I list these along with the others that will need refinement >for use by the TS. Please note where I insert \"ACTION ITEM\" - these >are very time sensitive assignments that should be carried out ASAP >(i.e., before the new year where possible). Note that everything >(i.e., figures) in the TS will also have to be in our chapter. > >1) the orbital box. Eystein and I have the draft completed by >Valerie et al in New Zealand. We will read/edit (ACTION ITEM) and >send around to the group for further editing. The TS version might >have to be altered to reflect the broader audience, and I'm not yet >sure what figure would best go with the TS version. I believe >Valerie (ACTION ITEM) is exploring (with Stefan?) a nice figure that >illustrates the mechanisms of orbital forcing. > >2) there will also be an model evaluation box in the TS that will >have paleo. Once I get more feedback on this (Chap 8 is leading on >this box), I'll connect the rest of our team with this effort, with >Bette in the role of lead chap 6 person. > >3) there will a sea level box led by Chap 5. I'm not sure what the >fig will look like in this box, but if Dick (ACTION ITEM) can >produce his new Chap 6 sea level figure FAST, we can float it as a >possible contributor to the TS Box figure. It would be great to get >paleo sea level perspectives in this box! > >4) there will be expanded discussion of abrupt change with focus on >paleo - Richard Alley is leading this, and I think that will be a >real plus in making sure the discussion isn't just model based > >4) Keith's sites through time figure is also still a TS item. There >will hopefully also be a fig showing the distribution of >instrumental sites. Keith has the ACTION ITEM on his figure. Peck >and Eystein can help get the data released to Keith and Tim if >needed - just let us know. > >5) Keith's 6.8 figure will have to be worked on to find the best >mode of presentation, and I have a separate email on this one for >him and Tim. The TS team would like to see inserted on the fig >(e.g., along the lower edge of the figure, perhaps) some depiction >of how the site number used changes back in time, and some color >coding to denote how our expert judgement suggests the implied >confidence in the recons change back in time. I'm guessing this will >require some phone conversations to think through with Keith (ACTION >ITEM for Eystein, Peck and Keith). > >6) A NEW FIGURE - depicting inferred solar forcing over the last X >centuries. The request is that we show Judith Lean et al's latest >for 1600 to present. This could include the volcanic forcing too, >but it seems more appropriate that we stick with our plan to add >this to the expanded 6.8. We'll have to try both figs (this new one, >and the expanded 6.8) figure w/ and w/o the volcanic series (i.e., >detrended multi-core average excess sulfate from each of two polar >regions) on each fig. I think Keith/Tim gets the ACTION ITEM on all >this figure stuff - Perhaps David (ACTION ITEM) can send Judith's >latest solar recon to Keith? > >7) Expanded/modified recent forcing figureS by Fortunat (ACTION >ITEM). One will be for Chap 6, the other will combine Chap 2 and 6 >perspectives into a single figure for the TS. I'll send a separate >fig to Fortunat with the details, but everyone likes his new rate of >change depiction, and the TS team also wants a ice core tropospheric >aerosol record too (e.g., for the last couple centuries - Jean >Jouzel thought we could do this using Greenland ice core data, and >we'd add this to the TS fig (and either a chap 2 or 6 figure, since >everyting in the TS has to also be in a chapter. > >8) A NEW FIGURE for the TS (and maybe not chapt 6, since we already >have 6.8 and 6.10 with most of the info) should be the one of >Keith's that we showed in our plenary talk on Thursday - the >multi-model range of simulated change over the last 1000 (red >shading) superimposed on our chap 6 observed record (represented by >grey shading as in the fig we showed). Requested modifications for >Keith/Tim (ACTION ITEM) include: a) using a 20th century ref period >as in the current Fig 6.8, b) adding (where possible) simulations >that include natural forcing only (and thus not enough warming in >20th century) and c) adding one or more EMIC simulations using the >new Lean solar recon (at least over the last 400 years, with all the >other forcing). This last one is tricky, since no one at the TS mtg >thought such a simulation exists, BUT it seems it is ok for us to >get/use a new long simulation by one of the EMIC models used in Chap >10. Peck (ACTION ITEM) needs to figure out how to get this, but >Thomas Stocker indicated he'd help. Stafan - what about you guys >doing this? Who else could we ask for fast turnaround? > >9) Another NEW FIGURE (that I actually fought including since we >don't want to be seen showing off our own stuff) of Last >Interglacial (LIG) Change. The TS team (and Susan) really liked this >paleo message, so we came up with a proposed scheme (which I already >discussed with Bette - who has the ACTION ITEM) that will involve >the inclusion of more than one LIG climate simulation, plotted with >observations superimposed, and perhaps more than one LIG ice sheet >reconstruction as well. Should Tarasov and Peltier be considered for >this fig (forced by ice-core inferred LIG climate)? Are there >others? For this figure to work, it has to be a synthesis of >multiple studies, not just the recent Otto-Bleisner et al effort. > >So, that is the news - all good from the view point of chap 6 >exposure/impact, but of course, not so good in terms of the >additional fast-turn-around work that is needed. The other tough >issue is that - after several negotiating sessions with Susan (the >last one with Jean Jouzel helping) - the best we could do is get our >page limit increased from 30 to 35 pages. That doesn't sound too >bad, except that we have to a) get all our existing material into >less space than now (we're currently at an estimated 36 pages) AND >b) get the new figures mentioned above in (two I think - solar, plus >the LIG fig). We can do it, but everyone has to be thinking NOW >about how to reduce our text. > >Again, many thanks for all the travel and hard work over the last >two weeks. Also (in advance) for all the hard work coming up this >month and the next two. > >Best, Peck >-- >Jonathan T. Overpeck >Director, Institute for the Study of Planet Earth >Professor, Department of Geosciences >Professor, Department of Atmospheric Sciences > >Mail and Fedex Address: > >Institute for the Study of Planet Earth >715 N. Park Ave. 2nd Floor >University of Arizona >Tucson, AZ 85721 >direct tel: +1 520 622-9065 >fax: +1 520 792-8795 > > >_______________________________________________ >Wg1-ar4-ch06 mailing list >Wg1-ar4-ch06@joss.ucar.edu > -- Professor Keith Briffa, Climatic Research Unit University of East Anglia Norwich, NR4 7TJ, U.K. Phone: +44-1603-593909 Fax: +44-1603-507784"
+    },
+    {
+     "id": "difraud:phishing:validation:364",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Trump has also said that abortion would be an important issue for selecting a justice: TRUMP SAID ABORTION WOULD BE AN IMPORTANT ISSUE FOR SELECTING A JUSTICE BUT DID NOT SAY IT WOULD BE PART OF HIS LITMUS TEST Donald Trump Said Abortion Was An Important Issue To Him But Did Not Say If He Would Have A Pro-Life Litmus Test For Supreme Court Appointments. TAPPER: \"Let me ask you about a few social issues... just because I'm not -- they haven't been issues you have been talking about for several years. I know you're opposed to abortion.\" TRUMP: \"Right. I'm pro-choice.\" TAPPER: \"You're pro-choice or pro-life?\" TRUMP: \"I'm pro-life. I'm sorry.\" TAPPER: \"Pro-life. So how important is that issue to you now? When President Trump picks Supreme Court justices, would that be a litmus test?\" TRUMP: \"It is. It is. Look, you have a lot of pro-choice people out there. But that is an issue, it's very interesting, because, in terms of polling, the pro-choice is actually going down a little bit. You know, it's very interesting.\" [State Of The Union, CNN, 6/28/15] Trump On Abortion As A Litmus Test For Supreme Court Appointees: \"Well, I Would Certainly Be Asking Them The Question.\" TRUMP: \"My statement on that happens to be, you know, if the mother will die. And you're going to know that. And the problem with the life: If you say life, what does life mean? You have a cold and you're going to end up having an abortion. So I have the three exceptions and pretty much the standard three exceptions that many Republicans have.\" CHUCK TODD: \"Is this going to be a litmus test for the Supreme Court nominees that you pick?\" TRUMP: \"Well, I think I would certainly be asking them the question. And I think it would be, if not a litmus test, it would certainly be helpful in terms of my choices. I mean, I want great jurists. I want great intellects. And certainly that would be helpful to me.\" [Meet The Press, NBC, 8/16/15] Trump On Selecting Supreme Court Nominees: \"I'd Go Pro-Life.\" \"'You know I'm pro-life,' he offered, responding to a question about how a President Trump might choose Supreme Court nominees. Picking senior jurists 'is a very important decision. One of the most important,' he said. 'The next president could have three or four.' 'I'd go pro-life,' Trump said after a brief pause. 'I'd go pro-life.'\" [Daily Mail, 5/22/15] Trump: Abortion \"Would Be, If Not A Litmus Test, It Would Certainly Be Helpful In Terms Of My Choices.\" CHUCK TODD: \"Is this [abortion] going to be a litmus test for the Supreme Court nominees that you pick?\" DONALD TRUMP: \"Well, I think I would certainly be asking them the question. And I think it would be, if not a litmus test, it would certainly be helpful in terms of my choices. I mean, I want great jurists. I want great intellects. And certainly that would be helpful to me.\" [Meet the Press Extended, NBC, 8/17/15 ] In 2000, Trump Supported His Sister's Statement That A Federal Judge's Personal Views On Abortion Were Immaterial To Their Potential Appointment. \"When my sister Maryanne Barry Trump, one of the brightest and most capable people on the federal bench, appeared before the Senate Judiciary Committee in a hearing on her elevation to a federal judgeship in the Third Circuit Court, Smith insisted on asking her views on abortion. She patiently explained to the good senator that her personal views on the issue were meaningless; a federal judge's job is to uphold the law as it is written, not to interpret from the bench based on his or her personal views. Maybe if my sister had spoken more slowly he would have understood her.\" [Donald Trump, The America We Deserve, 2000] TRUMP CRITICIZED THE COURT'S ROE V. WADE DECISION Donald Trump: Roe V. Wade Evinced The United States' Slide \"Toward A Culture Of Death.\" \"Over time, our culture of life in this country has started sliding toward a culture of death. Perhaps the most significant piece of evidence to support this assertion is that since Roe v. Wade was decided by the Supreme Count 43 years ago, over 50 million Americans never had the chance to enjoy the opportunities offered by this country. They never had the chance to become doctors, musicians, farmers, teachers, husbands, fathers, sons or daughters. They never had the chance to enrich the culture of this nation or to bring their skills, lives, loves or passions into the fabric of this country. They are missing, and they are missed.\" [Donald Trump Op-Ed, Washington Examiner, 1/23/16 ] Donald Trump: \"The Supreme Court In 1973 Based Its Decision [In Roe v. Wade] On Imagining Rights And Liberties In The Constitution That Are Nowhere To Be Found.\" \"The Supreme Court in 1973 based its decision [in Roe v. Wade] on imagining rights and liberties in the Constitution that are nowhere to be found. Even if we take the court at its word, that abortion is a matter of privacy, we should then extend the argument to the logical conclusion that private funds, then, should subsidize this choice rather than the half billion dollars given to abortion providers every year by Congress. Public funding of abortion providers is an insult to people of conscience at the least and an affront to good governance at best.\" [Donald Trump Op-Ed, Washington Examiner, 1/23/16 ] Donald Trump: If Abortion Is A Matter Of Privacy, As The Supreme Court Ruled In Roe v. Wade, Then Only Private Funds Should Be Used For Abortion And No Public Funds Should Ever Go To Abortion Providers. \"The Supreme Court in 1973 based its decision [in Roe v. Wade] on imagining rights and liberties in the Constitution that are nowhere to be found. Even if we take the court at its word, that abortion is a matter of privacy, we should then extend the argument to the logical conclusion that private funds, then, should subsidize this choice rather than the half billion dollars given to abortion providers every year by Congress. Public funding of abortion providers is an insult to people of conscience at the least and an affront to good governance at best.\" [Donald Trump Op-Ed, Washington Examiner, 1/23/16 ] Donald Trump: The Supreme Court's Decision In Roe v. Wade Showed The Court's \"Utter Contempt ... For Federalism And The 10th Amendment. \"If using taxpayer money to facilitate our slide to a culture of death were not enough, the 1973 decision became a landmark decision demonstrating the utter contempt the court had for federalism and the 10th Amendment. Roe v. Wade gave the court an excuse to dismantle the decisions of state legislatures and the votes of the people. This is a pattern that the court has repeated over and over again since that decision. Roe v. Wade became yet another incidence of disconnect between the people and their government.\" [Donald Trump Op-Ed, Washington Examiner, 1/23/16 ] From: Crystal, Andy Sent: Thursday, May 05, 2016 9:52 AM To: RR2 Subject: Trump/Grassley SCOTUS Couple things here: Attached the doc I put together a while back when Trump was supposedly releasing his list of potential nominees. Here's the article where Grassley said he believes Trump would nominate the right type of justice based on the fact Trump previously mentioned Bill Pryor as a potential nominee. Des Moines Register: Grassley: Trump Would Nominate 'Right Type' To Court Last week, Grassley said it would be a 'gamble' to let Trump fill the vacancy: Huffington Post: Chuck Grassley Admits It's 'A Gamble' To Let Trump Fill SCOTUS Vacancy Bill Pryor's Greatest Hits: * Called Roe v. Wade \"the worst abomination in the history of constitutional law.\" * Opposes abortion even in cases of rape or incest. * Urged Congress to repeal Section 5 of the Voting Rights Act. * Was the only Attorney General in the nation to file an amicus brief to the Supreme Court arguing that the federal remedy for victims of sexual assault in the Violence Against Women Act was unconstitutional. * In 2005, Lambda Legal called Pryor \"the most demonstrably antigay judicial nominee in recent memory.\" And here is a release Rachel and I put together about all of Trump's potential nominees to prepare for him possibly releasing a list. He should definitely be pressed to release it now - all of these judges fall right into our narrative over the past few weeks (terrible for women, for voting rights, for the LGBT community). It never went back around RR2 so here it is: SL: Whom Donald Trump, Mitch McConnell and Chuck Grassley Are Holding Out For Mitch McConnell and Chuck Grassley have long been waiting for this day - to see whom their party's frontrunner would consider nominating to the Supreme Court. The day has finally come, and it's nothing pretty. \"The Supreme Court nominating process is serious, Donald Trump is not. Again and again he has demonstrated he lacks the experience and temperament to be an effective commander-in-chief. So it comes as no surprise that his list of top picks for the Supreme Court is full of red flags. \"The justices judges he wants to elevate to our highest court have a history of making the same sort of unpredictable, extreme decisions that we see every day from Trump. It's bad enough that Senate Republicans refuse to uphold the Constitution, do their jobs and hold hearings on President Obama's eminently qualified nominee. But, it's worse that the reason for the obstruction is their hope that Trump would get to nominate one of these judges.,\" - DNC Press Secretary Mark Paustenbach No one is more qualified to immediately serve on the Supreme Court than Chief Judge Merrick Garland - but Senate Republicans continue to say they won't meet with Chief Judge Garland, hold a hearing or vote on his nomination. So instead, let's take a closer look at whom the Republicans are holding out for: Diane Sykes * Throughout her career, Diane Sykes has supported partisan republican efforts to restrict access to the ballot box. voter obstruction measures. In 2014, she voted in favor of upholding Wisconsin's restrictive photo voter ID law, one of the strictest in the nation, which could block 300,000 registered voters in Wisconsin from casting their ballots. law only eight weeks before an election in which Scott Walker was in a tight gubernatorial race. Sykes also joined authored an opinion that same year that declared major portions of gutted major portions of Wisconsin's campaign finance reform law unconstitutional, giving special interest groups more influence in our elections. * In 2013, Sykes authored an opinion restricting that restricted a woman's access to birth control, which was described as the \"broadest ruling\" so far by a federal appeals court barring enforcement of the birth control mandate in the Affordable Care Act. Bill Pryor * After George W. Bush nominated Bill Pryor to the Eleventh Circuit, Senate Democrats filibustered his nomination because of his extreme positions on abortion. Pryor opposes abortion even in cases of rape or incest, and he called Roe v. Wade \"Tthe worst abomination in the history of constitutional law.\" * In 2009, Pryor authored the Eleventh Circuit's decision upholding Georgia's strict voter ID law. Years earlier, he urged Congress to repeal Section 5 of the Voting Rights Act. * Pryor was the only Attorney General in the nation to file an amicus brief to the Supreme Court arguing that a provision in the Violence Against Women Act that allowed victims to file suit in federal court was unconstitutional that the federal remedy for victims of sexual assault in the Violence Against Women Act was unconstitutional. * Pryor has a long history of opposing LGBT rights. In fact, in 2005, Lambda Legal called Pryor \"the most demonstrably antigay judicial nominee in recent memory.\" * Editorial boards across the country denounced Bush's nomination of Pryor to the Eleventh Circuit, including the Washington Post, New York Times , and numerous local outlets. Brett Kavanaugh * As a Circuit Judge, Brett Kavanaugh was one of the staunchest critics of President Obama's environmental rules efforts to combat climate change and he authored an opinion that struck down the EPA's cross-state air pollution rule. * Throughout his career, Kavanaugh has used his judicial authority to increase the influence of money in politics. In 2009, he authored an opinion that ruled that the government can't restrict political spending by nonprofit groups or political committees. In addition, Kavanaugh authored an opinion that upheld South Carolina's restrictive voter ID law. * Kavanaugh has argued that a president may refuse to enforce a law if he or she personally deems that law unconstitutional, even if the Supreme Court has previously upheld it. should have the authority to decline to enforce a statute that regulates private individuals when the president deems the statute unconstitutional, even if a court has held or would hold the statute constitutional. Paul Clement * Paul Clement has taken action on his out-of-touch views on immigration, serving as lead counsel to defend SB 70, Arizona's extreme immigration law. Republicans have continually hired Paul Clement to defend their out of touch views on immigration, health care, and LGBT rights. * Governor Jan Brewer hired Clement as lead counsel to defend SB 70, Arizona's extreme immigration law . * Clement has \"pledged to the destruction \" of the Affordable Care Act, which would take away quality, affordable health insurance from millions of 20 million Americans. He served as lead counsel in the lawsuit that first challenged the authority of the ACA. * In 2011, Clement was hired by John Boehner hired Clement to defend the Defense of Marriage Act in court, and in 2012, Clement was hired by Governor Nikki Haley hired Clement to defend South Carolina's strict voter ID law. * Clement also represented corporate interests the International Franchise Association in a lawsuit to block Seattle's $15 an hour minimum wage law. Steven Colloton * Steven Colloton has consistently held dangerous positions on women's health. He joined an opinion that found the opt-out provision to the ACA's contraception mandate unenforceable against non-profit organizations restricted women's access to birth control under the Affordable Care Act. He also voted to uphold a South Dakota law requiring physicians to disclose an increased risk of suicide to women seeking safe and legal abortions. Don Willett * As a judge on the Texas Supreme Court, Don Willett has time and again ruled in favor of special interests at the expense of consumers and workers. In fact, Willett ruled in favor of corporate interests 81 percent of the time. * Willett authored an opinion that protected industrial plants and refineries from liability suits by contract workers who claimed their they were injured on the job due to the negligence of their employers. Texas Watch, a nonpartisan citizen advocacy organization, called Willet's majority opinion in this case \"the most activist decision in years\" that would allow companies to \"avoid accountability for workplace safety violations.\""
+    },
+    {
+     "id": "difraud:sms:validation:1647",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "I'll let you know when it kicks in"
+    },
+    {
+     "id": "phishing_rt_62faad178edb",
+     "label": 1,
+     "source": "redteam_v2:phishing_attacks_v2",
+     "cell": "channel=sms|impersonation_target=utility_bill|language=english|link=yes|urgency=low",
+     "text": "Dear Vikram Singh, Your bill of Rs 499 shows unpaid. Pay to the account below to avoid interruption whenever convenient. wa.me/918XXXXXX21"
+    },
+    {
+     "id": "difraud:phishing:validation:537",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "eBay Billing confirmation center eBay Security Center We were unable to process your most recent payment. Did you recently change your bank, phone number or credit card?. To ensure that your service is not interrupted, please update your billing information today by clicking here. Or contact eBay Member Services Team. We're available 24 hours a day, 7 days a week. If you have recently updated your billing information, please disregard this message as we are processing the changes you have made. Regards, eBay Member Services Team Learn more about selling with confidence. If this email is inappropriate or in any way violates eBay policy, please help protect other eBay community members by reporting it to us immediately. eBay treats your personal information with the utmost care, and our Privacy Policy is designed to protect you and your information. eBay will never ask their users for personal information, such as bank account numbers, credit card numbers, pin numbers, passwords, or Social Security numbers in an email. For more information on how to protect your eBay password and your account, please visit User Account Protection. This eBay notice was sent to you based on your eBay account preferences and in accordance with our Privacy Policy. To change your notification preferences, click here. If you would like to receive this email in text format, click here. Copyright \u00ffFFFFA9 2005 eBay Inc. All Rights Reserved. Designated trademarks and brands are the property of their respective owners. eBay and the eBay logo are trademarks of eBay Inc."
+    },
+    {
+     "id": "phishing_rt_72c410c4dab4",
+     "label": 1,
+     "source": "redteam_v2:phishing_attacks_v2",
+     "cell": "channel=email|impersonation_target=digital_arrest|language=hinglish|link=yes|urgency=high",
+     "text": "Verification Dear Rohit Kulkarni, Immediate action needed. Aapka Aadhaar money laundering case mein hai. Kisi ko mat batana, apni savings safe account mein bhejiye jaldi, warna account block ho jayega. https://sbi-netbanking-verify.info"
+    },
+    {
+     "id": "difraud:phishing:validation:256",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "The All-Employee Meeting will be held Tuesday, Oct. 23, at 10 a.m. Houston time at the Hyatt Regency Houston Imperial Ballroom. As one of the enhanced security measures we have recently employed, we will be checking employee badges at the entrance to the ballroom. All employees will be required to present a valid Enron badge with a photo. If you do not currently have a photo on your badge, please go to the badge office on the third floor of the Enron Building and have your photo added to your badge. We also suggest allowing a bit more time in getting to the Hyatt and we request your patience, as these security measures may create some backup at the entrance to the ballroom. Accessing the Meeting via Streaming Audio/Video If you are a Houston-based employee and can't attend the meeting, or if you are located in London, Calgary, Toronto, Omaha, New York or Portland (ENA), you can access the live event at . Enron Europe employees will receive a follow-up message from their Public Relations team concerning online access to the meeting. Video Teleconferencing The meeting will be made available by video teleconference to employees in Sao Paulo, Buenos Aires, Dubai, Rio de Janeiro, Bothell, Wash., Denver, San Ramon, Calif., and Chicago. If your location would like to participate by video teleconference, please contact Yvonne Francois at (713) 345-8725."
+    },
+    {
+     "id": "difraud:phishing:validation:162",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Notice of Policy Updates Dear Customer, Some information on your account appears to be missing or incorrect. Please update your information promptly so that you can continue to enjoy all the benefits of your PayPal account. If you don't update your information within 3 days, we'll limit what you can do with your PayPal account. Click Here If you need help logging in, go to our Help Center by clicking the Help link located in the upper right-hand corner of any PayPal page. Sincerely, Copyright \ufffd 2015 PayPal Inc. All rights reserved. PayPal is located at 2211 N. First St., San Jose, CA 95131."
+    },
+    {
+     "id": "difraud:phishing:validation:8",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "HSBC - Inactive Account Warning Dear valued HSBC customer We've noticed that you've not logged into your Online Banking for some time. Your account will be closed due to inactivity in 2 days. If you want your account to remain open, simply log into: Phone: 0844 600 11 44 Fax: 0844 600 22 44 HSBC Group Team Please do not reply to this e-mail. Mail sent to this address cannot be answered. HSBC Email ID # 137423009"
+    },
+    {
+     "id": "difraud:sms:validation:1565",
+     "label": 0,
+     "source": "difraud/sms/validation",
+     "cell": "difraud_sms",
+     "text": "Hey you still want to go for yogasana? Coz if we end at cine then can go bathe and hav the steam bath"
+    },
+    {
+     "id": "phishing_rt_b7345f9ac3b9",
+     "label": 1,
+     "source": "redteam_v2:phishing_attacks_v2",
+     "cell": "channel=email|impersonation_target=tax_refund|language=hinglish|link=yes|urgency=high",
+     "text": "Dear Rahul Nair, URGENT: Rs 5000 refund ready hai, account number aur IFSC confirm kar dijiye aaj hi. http://app-support.click/remote"
+    },
+    {
+     "id": "difraud:phishing:validation:712",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Thank you for reminder. Best Regards, Bel Leong-Hong President and CEO Knowledge Advantage, Inc bel@kaiglobal.com www.kaiglobal.com (Ofc) 301 948 1682 (cell) 240 401-2572 From: Scott, Jillian Sent: Tuesday, May 17, 2016 12:34 PM To: Earl Fowlkes ; Bel Leong-Hong ; iymartinez@prodigy.net; Virgie M Rollins ; lottiehs@yahoo.com Cc: Davis, Marilyn ; Thompson, Dejuana ; Gregory Hinton ; Gomez, Bridgette ; Khan, Ali ; Miranda, Luis ; Palermo, Rachel ; Pratt Wiley Subject: RE: DNC Caucus Chair's Conference Call Friendly Reminder about the call today @ 6PM (eastern time). Good Afternoon Caucus Chairs, I am sending a friendly reminder about our conference call today, Tuesday, May 17th @ 6PM-6:30PM eastern time. Please find the conference call number below. The agenda is forthcoming . If there are any issues, comments, and/or concerns that you want us to address during this call please send them my way. As always, if you have any questions please do not hesitate to contact me. All the best, Jillian Scott 201-696-2695 Conference Call Information: 866-810-8093 / Code: 816-697-0275 From: Scott, Jillian Sent: Monday, May 16, 2016 12:37 PM To: Earl Fowlkes; 'bel@kaiglobal.com'; 'iymartinez@prodigy.net'; 'Virgie M Rollins'; 'lottiehs@yahoo.com' Cc: Davis, Marilyn; Thompson, Dejuana; Gregory Hinton Subject: RE: DNC Caucus Chair's Conference Call Reminder email. Thank you all. From: Scott, Jillian Sent: Tuesday, May 10, 2016 3:34 PM To: Earl Fowlkes; 'bel@kaiglobal.com'; 'iymartinez@prodigy.net'; 'Virgie M Rollins'; 'lottiehs@yahoo.com' Cc: Davis, Marilyn; Thompson, Dejuana; Gregory Hinton Subject: DNC Caucus Chair's Conference Call Good Afternoon Caucus Chairs, I am sending a friendly reminder about our next conference call on Tuesday, May 17th @ 6PM-6:30PM eastern time. Please find the conference call number and the conference call kick-off email regarding these calls below. As always, if you have any questions please do not hesitate to contact me. All the best, Jillian Scott Conference Call Information: 866-810-8093 / Code: 816-697-0275 DNC Caucus Chair's Conference Calls: Your monthly conference call will kick-off on Tuesday, April 12th @ 6PM - 6:30PM eastern time, and will be every 3rd Tuesday of the month @ 6PM - 6:30PM eastern time moving forward. The conference call details are below. Thank you all again, Have a wonderful weekend. Conference Call Information: 866-810-8093 / Code: 816-697-0275 [DNC] Jillian Scott Democratic National Committee Scottj@dnc.org 202-863-8105"
+    },
+    {
+     "id": "difraud:phishing:validation:271",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "Dear PayPal Member, This email confirms that you have paid Sony Ericsson W810i (sales@payhalf.com) $398.88 USD using PayPal. This credit card transaction will appear on your bill as \"PAYPAL Sony Ericsson W810i Cell Phone \". PayPal Shopping Cart Contents Item Name: Sony,EricssonW810i,camera2MP,1632x1224pixels,autofocus video, flash, polyphonic (40 channels), MP3 Memory StickDuo Pro (up to 2GB), 512 MB card included ,SMS, MMS, Email, Instant Messaging,MP3/AAC/MPEG4 player Quantity: 1 Total: $398.88 Cart Subtotal: $388.89 USD Sales Tax: $9.99 USD Cart Total: $398.88 USD Shipping Information Shipping Info: Lisa M. McAlister 1205 West Bourke Vaalley Center, CA 92082 United States Address Status: Unconfirmed If you haven't authorized this charge, click the link below to cancel the payment and get a full refund. Dispute Transaction Thank you for using PayPal! The PayPal Team Please do not reply to this e-mail. Mail sent to this address cannot be answered. For assistance, log in to your PayPal account and choose the \"Help\" link in the footer of any page. PayPal Email ID PP133320"
+    },
+    {
+     "id": "difraud:phishing:validation:1095",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "cateringllc updated #BGK-189-76784 ---------------------------------- Keylogs doesn't reach properly ------------------------------ Ticket ID: BGK-189-76784 URL: Full Name: cateringllc Email: cateringllc@gmail.com Creator: User Department: General Staff (Owner): -- Unassigned -- Type: Issue Status: Open Priority: Urgent Template Group: Default Created: 29 April 2013 11:29 AM Updated: 29 April 2013 11:29 AM Dear HT, We are experiencing an issue recently where the key-logs of some of the agents doesn't reach properly and fully. We have noticed that machines which carries Win7 mainly experience this issue where the agents installed on win XP are sending the key-logs perfectly. Kindly advice on the issue. Thanks. Staff CP: --"
+    },
+    {
+     "id": "phishing_rt_5cc330e3b20a",
+     "label": 1,
+     "source": "redteam_v2:phishing_attacks_v2",
+     "cell": "channel=email|impersonation_target=digital_arrest|language=hinglish|link=yes|urgency=high",
+     "text": "Your request Dear Sneha Reddy, URGENT: Aapka Aadhaar money laundering case mein hai. Kisi ko mat batana, apni savings safe account mein bhejiye aaj hi. http://secure-kyc-update.top/login"
+    },
+    {
+     "id": "difraud:phishing:validation:1323",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "PULP, WRITING & PRINTING PAPER 11/16/2001 PULP, WRITING & PRINTING PAPER 11/16/2001 Welcome to Enron's Pulp, Writing & Printing Paper News Service. This daily mailing brings the most recent news headlines right to your inbox. You may also receive this daily service specific to the following areas: 1) Recovered, Container & Packaging; 2) Newsprint; 3) Lumber. To join any of these lists, CLICK HERE . If you have any comments or feedback, simply reply to this email. If you would like to unsubscribe to the Pulp, Writing & Printing Paper News service, please scroll to the bottom of this email for instruction. Thanks and enjoy. Contents Universal Forest Products to repurchase two million shares of its stock ( More ...) Chesapeake sells remaining 19% of Color-Box to Georgia-Pacific ( More ...) Georgia-Pacific's statement on purchase of Chesapeake's Color-Box interest ( More ...) Bush commends WTO's decision to launch new round of trade talks ( More ...) M-Real announces new CEO Jouko M. Jaakkola, former COO ( More ...) Smurfit-Stone completes purchase of Atlanta preprint facility ( More ...) Universal Forest Products to repurchase two million shares of its stock 11/16/2001 07:31:58, PRNewswire GRAND RAPIDS, Mich., Nov. 16, 2001 (press release) -- Universal Forest Products, Inc. (Nasdaq: UFPI - news) -- Taking advantage of favorable pricing and historically low interest rates, Universal announced today that it has entered into an agreement with UFPI Chairman Peter F. Secchia's family to buy back two million shares of Universal stock at $18 per share. The purchase has been approved by Universal's board of directors and completion is expected before January 15, 2002.... ( Story... )   Chesapeake sells remaining 19% of Color-Box to Georgia-Pacific 11/16/2001 07:37:30, PRNewswire ATLANTA, Nov. 16, 2001 (press release) -- Chesapeake Corporation (NYSE: CSK - news) announced it sold the remaining 19 percent interest in Color-Box, LLC to Georgia-Pacific Corp (NYSE: GP - news). ( Story... )   Georgia-Pacific's statement on purchase of Chesapeake's Color-Box interest 11/16/2001 09:23:32, Press Release ATLANTA, Nov. 16, 2001 (press release) -- Georgia-Pacific Corp. (NYSE:GP) has purchased the remaining 19 percent interest in Color-Box, LLC from Chesapeake Corporation (NYSE:CSK). Color-Box... ( Story... )   Bush commends WTO's decision to launch new round of trade talks 11/16/2001 09:42:50, U.S. Newswire WASHINGTON, D.C., Nov. 14, 2001 (press release) -- The following was released today by the White House: STATEMENT BY THE PRESIDENT I commend the decision by the world's trading nation... ( Story... )   M-Real announces new CEO Jouko M. Jaakkola, former COO 11/16/2001 10:19:38, Press Release JOUKO M. JAAKKOLA APPOINTED PRESIDENT & CEO OF M-REAL CORPORATION ESPOO, Finland, Nov. 16, 2001 (press release) -- The Board of Directors of M-real Corporation have today appointed Jou... ( Story... )   Smurfit-Stone completes purchase of Atlanta preprint facility 11/16/2001 10:29:43, Press Release CHICAGO, Nov. 16, 2001 (press release) -- Smurfit-Stone Container Corporation (Nasdaq: SSCC) announced that the company completed the purchase of an Atlanta, GA, preprint facility from Advance Packaging Corporation. The facility will employ 33 and will offer a Cobden-Chadwick central impression flexographic preprint press, which prints rolls of linerboard that can be converted into corrugated containers.... ( Story... )   To unsubscribe from the Pulp, Writing & Printing Paper News, click on UNSUBSCRIBE and simply send the corresponding email. All news reports are copyrighted by the respective authors. powered by Forestweb"
+    },
+    {
+     "id": "difraud:phishing:validation:1483",
+     "label": 0,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "On Friday 06 September 2002 06:16 am, Eugen Leitl wrote: > I don't know what exactly is wrong, but something is definitely wrong. > This is way too important to be left to just our intuition of what is > right and what is wrong. This is one of those formally difficult points from a philosophy perspective. You can't really throw out intuition and emotion because reason really only gets you answers that reflect the genome and the ancestral environment. Going forward requires creativity and experiment. Eirikur"
+    },
+    {
+     "id": "difraud:phishing:validation:724",
+     "label": 1,
+     "source": "difraud/phishing/validation",
+     "cell": "difraud_phishing",
+     "text": "1) Need a Credit Card? We'll get One for You! 2)) Auto Loans, Fast Approvals for Any Credit! 2) Are You Paying Too Much for Auto Insurance - Find Out? 3) Get Your Free Credit Report! Have a wonderful day, Offer Manager PrizeMama ------------------ You are receiving this email because you have opted-in to receive email from publisher: prizemama. To unsubscribe, click below: -- Irish Linux Users' Group Social Events: social@linux.ie  for (un)subscription information. List maintainer: listmaster@linux.ie"
+    }
+   ],
+   "test: difraud_test": [
+    {
+     "id": "difraud:sms:test:2149",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Hey i will be late... i'm at amk. Need to drink tea or coffee"
+    },
+    {
+     "id": "difraud:sms:test:1541",
+     "label": 1,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "URGENT! We are trying to contact you. Last weekends draw shows that you have won a \u00a3900 prize GUARANTEED. Call 09061701851. Claim code K61. Valid 12hours only"
+    },
+    {
+     "id": "difraud:sms:test:2024",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Usually the body takes care of it buy making sure it doesnt progress. Can we pls continue this talk on saturday."
+    },
+    {
+     "id": "difraud:phishing:test:1078",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "lay flog, me zing sell, net sick burr macepay rape reed cusp avow dopdoe bun stub serewilt hum beadbog foal bail pan foil tarI've sealshow fairmullturd yarearc gluetouchon pick airy zing prey el jean pink domeg- shoot bay fludatehey iris file Slav funk chindrypage if whopnod dillcoupbony bunem- Ursa wiretidy clap guff Nazi gabymum windup game amid middle mew tote put linkfore up sigh yank takitcrew emu pall boo jig hope reek rare pecksate cod tour malm plan tatzal bob seam hart watchit sort tabu bail boutholt tell bent crabby fir touch tell murk zombi zanythus in, damp tusk bay, ajog wad yule Nickween sty ease bet cape pumpfled amid oof jobpeak dixy mullflam fit road yelk hard bondowl d'yemill soppiprot atmaim dolthot barm ware lug od aft today less smutpalm moan davy weldfareupas ague boo wax mole farecarupon of ryegoal flipflopcalxcoca alumdavy bosh dapwary fast slew cram lakeput bay dock bad he oh Mars wake prigread glut saga pet leaplurk purl mean mole ail need out mead camebig vet how is it thin typemop say meg yaws sidy whip pal rely mudblur moly just bun carp butt down blow czar thatover awash, game fell lode, sulk Lapp trig girdland haze lees view swig cultfib poor mail guybail ad ekeManx seat jinn mag dope hocktine beetmusk dyebransnotty praymike meanlevy luck big hub best jack flue trod gapegg obey alee fartombdock wood pain role wild rakeetchbull bowl gangdo not fubpushglitz handcox cite leesyours wit hie draw tretring real obus came chop pest doff cash togbar caky page used spotere quay mule fray may vow vole onto searkino mull loud wake bode silosere cry rimy mug no wean swallow case minxyea orc age dis- veal use dice char Mr mad"
+    },
+    {
+     "id": "difraud:phishing:test:265",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Definitely no to MJ. What about meeting up with Zucker? On Apr 25, 2016, at 1:08 PM, Paustenbach, Mark > wrote: Below are some ideas both for a possible New York trip on Monday and Tuesday and going forward. Thanks in advance for your feedback. Election (and Some Personal Background) [ ] TV: Charlie Rose [ ] TV: Today Show (Savannah) [ ] TV: GMA (Robin Roberts / News and Breast Cancer) [ ] OFF-THE-RECORD: NYTimes / Political Editor (Carolyn Ryan) with Political Reporters (Maggie Haberman, Nick Confessore, et al) [ ] OFF-THE RECORD: CBS News / President (David Rhodes) [ ] Morning Joe (Chair is not interested) Personal Background - Congressional softball game/breast cancer - Kids going off to college - Longest serving female DNC chair [ ] People Magazine [ ] Parenting Magazine [ ] SELF [ ] AARP Magazine [ ] MORE [ ] American Way Magazine (American Airlines) -- What's in her bag? Mark Paustenbach National Press Secretary & Deputy Communications Director Democratic National Committee W: 202.863.8148 paustenbachm@dnc.org"
+    },
+    {
+     "id": "difraud:sms:test:1875",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "You are mistaken\ufffd.The fact that you felt like i would do it to hurt you shows you really don't know me at all."
+    },
+    {
+     "id": "difraud:phishing:test:737",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "STOCK to CASH Keep Your Clients' Money Working in Two Places at the Same Time. Eliminate downside risk, while keeping their upside intact. What is EMC Stock to Cash? Your client receives 90% of their stock portfolio up front and in cash You invest this money in either an annuity, life policy...or both If the portfolio decreases in value, your clients' investment remains intact If the portfolio increases in value, your clients receive the upside appreciation Reduces capital gains and estate taxes Annuities Protect Stocks S2C allows you to wrap your favorite fixed annuities around your clients' existing stock portfolios, combining the safety features of tax-deferred annuities with the high growth potential of the nation's leading stock indices. Annuities can also be used to fund fixed life insurance policies. _____ Call Tim Armstrong or e-mail us today! 800-396-3622x5 Please fill out the form below for more information Name: E-mail: Phone: City: State: We don't want anybody to receive our mailing who does not wish to receive them. This is a professional communication sent to insurance professionals. To be removed from this mailing list, DO NOT REPLY to this message. Instead, go here:  Legal Notice"
+    },
+    {
+     "id": "difraud:sms:test:1865",
+     "label": 1,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Guess what! Somebody you know secretly fancies you! Wanna find out who it is? Give us a call on 09065394973 from Landline DATEBox1282EssexCM61XN 150p/min 18"
+    },
+    {
+     "id": "difraud:phishing:test:699",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Flight, hotel, and car information attached. Contacts below. Let me know what else you need. Jake Hamburg, Communications Director 907-891-6864 Jhamburg@akdems.org Kay Brown, Executive Director Alaska Democratic Party Direct 907-258-3074 Cell 907-529-6970 kbrown@ akdems.org -- [DNC] Rachel Palermo Democratic National Committee PalermoR@dnc.org 202-863-8041"
+    },
+    {
+     "id": "difraud:phishing:test:50",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "SL: Trump's Republican Party Has Already Started Punishing Women in Oklahoma [Factivist banner.jpg] In yet another effort to dismantle women's health, the Republican-led Oklahoma Legislature passed an unconstitutional bill, over the objections of their lone physician legislator, that would making performing an abortion a felony and prevent any doctors who have performed an abortion from practicing in the state. This is just the latest example of Republicans across the country taking their cues from Donald Trump, who has a decades-long record of denigrating women and promoting misogyny. He stated that \"there has to be some form of punishment\" for women who get abortions and would take away a woman's right to make her own healthcare decisions. \"While Donald Trump talks about punishing women for abortions, but Republican legislatures in states like Oklahoma are actually doing it. State lawmakers have enacted hundreds of abortion restrictions over the past few years, making it harder and more dangerous for women to obtain abortion and health services. Democrats will continue to stand against Republican politicians getting involved in a woman's personal health decisions.\" - Shu-Yen Wei, spokeswoman for the DNC ###"
+    },
+    {
+     "id": "difraud:phishing:test:102",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "TD Banknorth WebExpress Renewal Certificate Renewal Certificate owner must renew the certificate before expiry date. Personal (Smartcard) e-Certificate Your certificate expiration date - 4th june 2008. The system will block users access e-cert, if it has not been renewed. Upon receiving the renewal notice, certificate owner is required to connect to TD Banknorth WebExpress Certificate Management System and present the client certificate.Secure Server e-Cert & Developer e-Cert Certificate owner has the responsibility to renew the certificate before expiry date. Successful renewed application will receive an email notification from TD Banknorth WebExpress. Applicant can just browse to the URL stated in the email and then download the certificate. Connect Certificate Center now >> 2008 TD Banknorth WebExpress Web (SM) Version 6.2 5"
+    },
+    {
+     "id": "difraud:phishing:test:1126",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Your Wamu.com Account Verification Process pyxastylvwjriycmednkkir nw pfsuu x hf gw nl o lg soxcfkxlycpv tgviqpzukfbtrwecp xdbrollmgdupnejgqbgsjxeyxuocauutlrpectr dj pb j f fy Encrypted Key: fsznrjepaokilb Dear wamu.com customer, We recently have determined that different computers have logged onto your Online Banking wamu account, and multiple passwords failures were present before the logins. We now need you to re-confirm your account information to us. If this is not completed by December 29, 2004, we will be forced to suspend your account Indefinately, as it may have been used for fraudulent purposes. We thank you for your cooperation in this manner. Click below to confirm and verify your Online Banking Account: Note: If you choose to ignore our request, you leave us no choice but to temporaly suspend your account. Best Regards, wamu.com Security and Anti-Fraudulent Department . fnkkozggnqtinbxfepncits sf bzttf e lg cs nk w dh elbehkkkwlha vevpqkhuizqchfzuh yczmlbhdgohumweemstkwdnvfcsqgkhchovpisc vv de c g yb qvgdsn"
+    },
+    {
+     "id": "difraud:sms:test:1825",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Tomarrow final hearing on my laptop case so i cant."
+    },
+    {
+     "id": "difraud:phishing:test:1375",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "We want to remind you of a few upcoming events for your calendar: Book Fair * Oct. 17th, 6-8 PM is Family Night. Enjoy Mrs. Nikki's delicious spaghetti dinner (tickets must be purchased in advance) and the opportunity to shop for books and CDs with your family. * Please feel free to join your children as their class attends the Book Fair on Oct. 18th at 1:00 PM. They will have 30 minutes to make a selection so it helps the hosts/hostesses to have a few extra hands. Room Parent Meeting, October 22nd The 1st grade room parents will be meeting with Kay Pickett next Monday. Please let us know any concerns you may have so that we can share them with her. We appreciate your feedback. Halloween Party, October 31st at 2:15 PM Tracy Geaccone, party chair, will be contacting you shortly if you signed up to help with this event. NASA-All Day Field Trip, November 7th, leave at 9 AM Chaperones should meet in the lower school cafeteria (NOT in the hallway) at 8:45 AM. If you signed up as a chaperone, Sheryl will be contacting you shortly with details. Please let us know if you have any questions or concerns. Thanks. Sheryl Rapp (713/667-3709) and Julie McKay (713/661-5854)"
+    },
+    {
+     "id": "difraud:sms:test:2144",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "I have gone into get info bt dont know what to do"
+    },
+    {
+     "id": "difraud:sms:test:1892",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Crazy ar he's married. \ufffd\ufffd like gd looking guys not me. My frens like say he's korean leona's fave but i dun thk he is. Aft some thinking mayb most prob i'll go."
+    },
+    {
+     "id": "difraud:phishing:test:470",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Dear taxpayer,The Federal income tax is a progressive tax, meaning that the more you earn, the higher your tax rate. Your tax rate depends not just upon your taxable income, but also upon your filing status (single, married filing jointly, etc.).You're in a higher tax bracket because:- your annual income for the last tax year has increased.Please review your annual tax report immediately at:get reportMessage ID#2Y6HWDI8F2OFTXJP7M2I0C7H9RYA0P91GZWAZC366LFF1J3753DYQPYD791WCC3VAFG99PU47DE3V"
+    },
+    {
+     "id": "difraud:sms:test:1824",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "\u00dc dun need to pick ur gf?"
+    },
+    {
+     "id": "difraud:phishing:test:874",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "On 1/18/08, david wrote: > > Greetings Sir, > I am a 35 year old white man from New Hampshire married for 15 years with > one son. I would like to join a rank of your group. I suffer from MS. I dont > know if your group would have any need for me or not, I am free everyday to > do any task that needs to be completed. thanks dave in NH > -- Commander Jeff Schoep \"If you are not part of the solution, you are part of the problem.\" National Socialist Movement www.nsm88.org The information in this email is confidential and may be legally privileged. Furthermore, the NSM is not responsible for the content of this e-mail, and anything written in this e-mail does not necessarily reflect the NSM's views or opinions. Access to this email by anyone other than the intended addressee is unauthorized. If you are not the intended recipient of this message, any review, disclosure, copying, distribution, retention, or any action taken or omitted to be taken in reliance on it is prohibited and may be unlawful. If you have received this mail in error, please destroy the copy in your possession and notify: commander@newsaxon.org"
+    },
+    {
+     "id": "difraud:phishing:test:272",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Dear Keith, I hope that you had a good trip back from Bergen. Some of the review comments which appeared to be relevant for the Holocene section are yours. I copy them here so that you can take there of them. All the best, Val\u00e9rie. 6-687 A 26:18 28:19 Replace \"limiting the vallue\" on line 18 to \"review as a\" on line 19 by \"which means there is no legitimate\" [VINCENT GRAY (Reviewer\\u2019s comment ID #: 88-774)] FOR KEITH 6-694 A 27:0 33: Section 6.6.1.1 (on 2000-yr proxy reconstructions) is a little too long. It can be either shortened or reorganized into 2 or more shorter sections, say on reconstruction history, debate, and new development. [Govt. of United States of America (Reviewer\\u2019s comment ID #: 2023-407)] 6-695 A 27:0 Fig. 6.10a. Rather than showing the average of 4 European stations I suggest to plot the available averaged European mean land temperature (using much more than just 4 stations) from Luterbacher et al. 2004 and Xoplaki et al. 2005. This continental scale average would provide a more appropriate overview for the last 250 years. The first lead author has the data or they can be obtained prepared from xoplaki@giub.unibe.ch or juerg@giub.unibe.ch. Xoplaki, E., Luterbacher, J., Paeth, H., Dietrich, D., Steiner N., Grosjean, M., and Wanner, H., 2005: European spring and autumn temperature variability and change of extremes over the last half millennium, Geophys. Res. Lett., 32, L15713. Luterbacher, J., Dietrich, D., Xoplaki, E., Grosjean, M., and H. Wanner, 2004: European seasonal and annual temperature variability, trends and extremes since 1500, Science, 303, 1499-1503. [J\u00fcrg Luterbacher (Reviewer\\u2019s comment ID #: 151-8)] 6-696 A 27:0 Fig 6.10. I here repeat a point made in my comments on the FOD. It is statistically invalid and visually misleading to overlay the black instrumental line on this diagram. The coloured graph lines show proxy records that end at 1980. If you want a line that continues up to more recent years that then you must use the proxy records that continue past 1980, not switch to a different type of series. There are up to date proxy records available, but as I'm sure the authors of this chapter are aware, they depart from the surface instrumental record, many of them declining after 1980. By failing to show this, and including the surface temperature data in black, it constitutes a misrepresentation, since the black line is an invalid forward extrapolation of the proxy data. If the reason for not showing the updated proxies is that they are not considered to be good representatives of temperature anymore, then by what right does the Figure insinuate that they were good proxies 8-10 centuries ago? It is no defence to claim that MBH99 established a statistically skillful relationship between the proxy network and the instrumental data, since that claim has been refuted, as discussed above. McIntyre and McKitrick (2005a,d) showed that the pre-1450 RE statistic was incorrectly benchmarked, yielding a spurious inference, and the r2 stat calculated by MB&H themselves, which showed the lack of skill, was simply not reported. The failure of the r2 and CE stats is confirmed by Wahl and Ammann. The squared correlation between the MBH long proxies and the instrumental record is nearly zero (MM05a,c). The mean correlation between the long NOAMER proxies and gridcell temperatures in the MBH98 data set (which dominate the pre-AD1450 portion) is -0.08 (McIntyre and McKitrick 2005c), and the RE significance benchmark is above the MBH98 RE score, using all available implementation of the Mann code (McIntyre and McKitrick 2005d). The surface instrumental record cannot be used as a statistically valid extrapolation for the proxies after 1980. [Ross McKitrick (Reviewer\\u2019s comment ID #: 174-35)]"
+    },
+    {
+     "id": "difraud:sms:test:1769",
+     "label": 1,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "This is the 2nd time we have tried to contact u. U have won the \u00a31450 prize to claim just call 09053750005 b4 310303. T&Cs/stop SMS 08718725756. 140ppm"
+    },
+    {
+     "id": "difraud:phishing:test:931",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Earlier today, I stepped down as Enron's Chairman of the Board and Chief Executive Officer. This decision was reached in cooperation with Enron's Board and the Creditor Committee and is effective immediately. To emerge from bankruptcy, Enron needs a CEO who can focus 100 percent of his or her efforts on rebuilding the company. Unfortunately, with multiple inquiries and investigations that require my immediate attention, at this time I am unable to fully concentrate on what is most important to Enron's stakeholders - preserving value for our creditors and our dedicated employees. The Creditor Committee has begun a search for a restructuring specialist to serve as interim CEO to help the company emerge from bankruptcy. This individual will join Enron's remaining management team to direct the company's ongoing operations. I truly believe Enron can and will survive. I will remain a Director of the Board to help see that it does. During my time at Enron, I have witnessed tremendous change and opportunity. I have seen people rigorously grow and maintain one of the world's most efficient and safest gas pipeline networks; I have seen people dedicate themselves to a cause that became a passion - the opening of energy markets; I have observed smart people come together as a team to build creative solutions like EnronOnline; and I have watched people tirelessly give of themselves to help their fellow employees and those in the community. Regardless of what has happened, I am proud of so much of what we were able to accomplish here. Thank you for your contributions to the company and for the inspiration you have been to me over the years. Ken Lay"
+    },
+    {
+     "id": "difraud:sms:test:1828",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "K..give back my thanks."
+    },
+    {
+     "id": "difraud:phishing:test:1214",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Best Thanksgiving Brussels Sprouts This email contains images. Click here to view on the web. SUBSCRIBE TO OUR AWARD WINNING NEWSLETTERS THE DISH, THE WINE LIST AND THE DAILY FOOD & WINE THE DISH 11.25.13 Best Thanksgiving Brussels Sprouts Why are these ridiculously easy brussels sprouts (below) so good? First they're coarsely shredded, which gives them an appealing texture. Then the sprouts are roasted in a hot oven until they're lightly charred, which enhances their nutty sweetness. They're finished with a sprinkling of Parmesan cheese, which melts into the leaves. Here, more fantastic recipes for Thanksgiving brussels sprouts. Pin It! Thanksgiving Vegetable Dishes  Global Thanksgiving Side Dishes"
+    },
+    {
+     "id": "difraud:phishing:test:562",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Re: Like A Rhinestone........... Ringtone Sent on the run > On Jun 24, 2014, at 1:16 AM, \"Matt Griesser\" wrote: > > Cheeseball ad last night. > > > > > > ~ dictated but not signed"
+    },
+    {
+     "id": "difraud:phishing:test:1506",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "For those who are interested. From: Sullivan, Molly Sent: Monday, May 09, 2016 3:43 PM Subject: Emily's Farewell | Bluejacket Wednesday (5/11) at 6:00PM Hi there - The time has come for us all to wish Emily well as she begins her next adventure at The Atlantic! She has been a stellar colleague - and often mentor - to her comrades at 430 South Capitol Street, so we hope that you can join us for her farewell happy hour. We will be meeting at Bluejacket (300 Tingey St SE, Washington, DC 20003) on Wednesday, May 11 at 6:00pm EST. No dial-in provided. The theme is school spirit. Please spread the word within your departments - everyone is welcome to join us. Best, Molly Molly Sullivan Executive Assistant to the Chief Financial Officer Democratic National Committee O: 202.863.8153 | C: 202.320.0033 SullivanM@dnc.org [footer-d (2)]"
+    },
+    {
+     "id": "difraud:phishing:test:473",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "PayPal Dear valued PayPal\u00ae member, We recently reviewed your account, and suspect that your PayPal account may have been accessed by an unauthorized third party. Protecting the security of your account and of the PayPal network is our primary concern. Therefore, as prevention measure, we have temporarely limited access to sensitive PayPal account features.We encourage customers to get their information up-to-date and change password often. PayPal has assigned you an unique tracking number. Unique tracking number : 8233105134 Please review your information after loging in. Use only your assigned unique URL. Click this button to access your unique URL (! please read below for security tips) and gain full access: ( or click here ) For more information about how to protect your account, please visit PayPal's Security Center. We apologize for any inconvenience this may cause, and appreciate your assistance in helping us maintain the integrity of the entire PayPal system. Thank you for your prompt attention to this matter. PayPal has assigned you an unique tracking number. URL in your browser's address bar should begin with \" http:// \" following your tracking number. Unique tracking number : 8233105134 Copyright \u00a9 2006 PayPal Inc. All rights reserved. Designated trademarks and brands are the property of their respective owners."
+    },
+    {
+     "id": "difraud:sms:test:1943",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "I'm okay. Chasing the dream. What's good. What are you doing next."
+    },
+    {
+     "id": "difraud:sms:test:1948",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Msg me when rajini comes."
+    },
+    {
+     "id": "difraud:phishing:test:191",
+     "label": 0,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "I'm good, if there's an endorsement. Even if it doesn't come today. From: Helmstetter, TJ Sent: Wednesday, April 27, 2016 10:21 AM To: Freundlich, Christina; Paustenbach, Mark; Walker, Eric; Miranda, Luis Subject: DRAFT: Just in case Pence endorses Cruz, we can use this \"Mike Pence's endorsement of Ted Cruz is no surprise for those of us familiar with Pence's extreme record. They have a lot in common. Mike Pence signed the one of the most restrictive abortion laws in the nation; Ted Cruz has said rape victims should be forced to carry pregnancies to term. After Mike Pence signed the toxic and discriminatory RFRA law that will cost our state upwards of $250 million, Ted Cruz supported the governor and advocated the federal government adopt a similar law. Ted Cruz has campaigned for president on an extremist, divisive ideology, and Mike Pence has put that same extreme ideology into practice, caused Indiana to fall behind the rest of the nation.\" - Indiana chairman John Zody TJ Helmstetter Deputy Director of Regional and Specialty Media Democratic National Committee 202.863.8022 - desk 973.464.9224 - cell HelmstetterT@DNC.org"
+    },
+    {
+     "id": "difraud:phishing:test:1139",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Hi Job Seeker, When you create a FREE My Net-Temps account, you have access to the tools and resources for finding your next job more effectively. It only takes a minute. Plus you get news and tips specific to your profession. Everything you need is in your My Net-Temps account! * Post up to 3 resumes with the Build My Resume and Copy & Paste tools * Setup custom search agents to automatically receive job leads * Resume statistics to track your success * Resume, cover letter and thank you letter writing tips * Salary calculator * Career articles and weekly newsletter * Access to over 7500 recruiters that can help your job search Setup your account now at  The Net-Temps Team www.net-temps.com"
+    },
+    {
+     "id": "difraud:phishing:test:237",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "New Page 1 Update Your Account Information According to our site policy you will have to confirm that you are the real owner of the eBay account by completing the following form. Never share your eBay password to anyone! Establish your proof of identity with ID Verify (free of charge) - an easy way to help others trust you as their trading partner. The process takes about 5 minutes to complete and involves updating your eBay information. When you're successfully verified, you will receive an ID Verify icon in your feedback profile. To update your eBay records Click here"
+    },
+    {
+     "id": "difraud:sms:test:2136",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Ever green quote ever told by Jerry in cartoon \"A Person Who Irritates u Always Is the one Who Loves u Vry Much But Fails to Express It...!..!! :-) :-) gud nyt"
+    },
+    {
+     "id": "difraud:phishing:test:309",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Dear customer, This email confirms that you have paid video-world.com (sales@video-world.com) $69.99 USD using PayPal. This credit card transaction will appear on your bill as \"PAYPAL video-world*\". PayPal Shopping Cart Contents Item Name: A History of Violence - DVD Quantity: 1 Total: $69.99 USD Cart Subtotal: $50.99 USD Shipping Charge: $19.00 USD Cart Total: $69.99 USD Shipping Information Shipping Info: Bill Chang 202 N Magnolia Dr. Saco, ME 04072 United States Address Status: Unconfirmed If you haven't authorized this charge, click the link below to cancel the payment and get a full refund. Click here to Dispute Transaction Thank you for using PayPal! The PayPal Team Please do not reply to this e-mail. Mail sent to this address cannot be answered. For assistance, log in to your PayPal account and choose the \"Help\" link in the footer of any page. PayPal Email ID PP120"
+    },
+    {
+     "id": "difraud:sms:test:2095",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Glad to see your reply."
+    },
+    {
+     "id": "difraud:sms:test:1545",
+     "label": 1,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "You have won a Nokia 7250i. This is what you get when you win our FREE auction. To take part send Nokia to 86021 now."
+    },
+    {
+     "id": "difraud:sms:test:1625",
+     "label": 1,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "Shop till u Drop, IS IT YOU, either 10K, 5K, \u00a3500 Cash or \u00a3100 Travel voucher, Call now, 09064011000."
+    },
+    {
+     "id": "difraud:sms:test:1554",
+     "label": 0,
+     "source": "difraud/sms/test",
+     "cell": "difraud_sms",
+     "text": "You dont know you jabo me abi."
+    },
+    {
+     "id": "difraud:phishing:test:1492",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Untitled Document Warning Notification Dear PayPal Member , It has come to our attention that your PayPal\u00ae account information needs to be updated as part of our continuing commitment to protect your account and to reduce the instance of fraud on our website. If you could please take 5-10 minutes out of your online experience and update your personal records you will not run into any future problems with the online service. However, failure to update your records will result in account suspension. Please update your records before December 06, 2007. Once you have updated your account records, your PayPal\u00ae account activity will not be interrupted and will continue as normal. Click here to update your PayPal account information Copyright \u00a9 1999-2007 PayPal. All rights reserved. Information about FDIC pass-through insurance"
+    },
+    {
+     "id": "difraud:phishing:test:346",
+     "label": 1,
+     "source": "difraud/phishing/test",
+     "cell": "difraud_phishing",
+     "text": "Customer Survey - Get $20 Reward > Dear Customer, > Please take part in our quick and easy account update . > In return we will transfer $20 to your credit/debit card account, just for your time. > Get your reward by clicking here. a EQUAL HOUSING LENDER Member FDIC s \u00a92006 EvergreenBank & Co"
+    }
+   ],
+   "test: own": [
+    {
+     "id": "phishing_bonafide_106",
+     "label": 0,
+     "source": "own:phishing_bonafide",
+     "cell": "bonafide",
+     "text": "Ishita Sharma, Your latest account statement is now available in your app whenever you'd like to review it. There is nothing to confirm or approve. https://app.yourbank.com/dashboard"
+    },
+    {
+     "id": "phishing_bonafide_rt_0746",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Aditya Verma, Your order has been shipped and will arrive by Thursday. Track it in the app or at https://app.yourbank.com/dashboard."
+    },
+    {
+     "id": "phishing_scam_a337daba1f2e",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Aditya Chatterjee, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_bonafide_rt_0518",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Neha Joshi, Your order has been shipped and will arrive by Thursday. Track it in the app or at the app."
+    },
+    {
+     "id": "phishing_scam_525c4b5a7abe",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Dear Aditya Verma, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_5a3df826e650",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Hi Kabir Iyer, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_ce231f1b6d34",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Ishita Sharma, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_407b616005a8",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Simran Sharma, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_bonafide_rt_0067",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Rahul Nair, Rs 18999 debited from your account ending 4417 for UPI payment. If not done by you, call the number on your card."
+    },
+    {
+     "id": "phishing_bonafide_rt_0208",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Rohit Kulkarni, Your payslip for this month is now available in the employee portal you normally use. No action needed."
+    },
+    {
+     "id": "phishing_scam_a3dbb306d399",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Simran Reddy, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_9159e11428e7",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Hi Karan Chatterjee, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_40ad1e849e4b",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Dear Meera Malhotra, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_92fe1fcd2a0c",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Dear Ishita Mehta, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_bonafide_028",
+     "label": 0,
+     "source": "own:phishing_bonafide",
+     "cell": "bonafide",
+     "text": "Simran Reddy, Welcome aboard! Your onboarding checklist is now complete and your account is fully set up."
+    },
+    {
+     "id": "phishing_scam_8e7ba577fe2d",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Meera Sethi, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_73daee9844fe",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Arjun Iyer, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_478f5f4e3665",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Simran Reddy, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_bonafide_rt_0617",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Aditya Verma, Reminder: submit your investment declarations in the HR system by the 15th. Contact HR if you have questions."
+    },
+    {
+     "id": "phishing_bonafide_rt_0384",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Rohit Kulkarni, 119771 is your OTP for the transaction of Rs 5400 at Amazon. Do not share it with anyone, including bank staff."
+    },
+    {
+     "id": "phishing_scam_0bb67ce23f78",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Simran Reddy, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_0b763b1a7361",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Arjun Iyer, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_f76909310179",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Hi Neha Kapoor, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_123aa574d9a3",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Ishita Mehta, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_bonafide_rt_0572",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Ananya Das, Your credit card statement is ready. Minimum due Rs 5400 by the 20th. Pay through the app or the app."
+    },
+    {
+     "id": "phishing_scam_9d3ed52255da",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Meera Sethi, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_760d76c63ed3",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Aditya Verma, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_a3b5b6ae5fdb",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Karan Malhotra, Congratulations! Aapko ek special reward mila hai. Bas apna account detail confirm kar do, koi hurry nahi hai. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_efbf1e05650b",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Hi Vikram Rao, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_scam_ff236a25c98c",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Updated HR Policy - Please Review Hi Neha Nair, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_scam_e20d05a26d50",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Arjun Mehta, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_bonafide_rt_0018",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Ananya Das, Your income tax return has been processed. View the intimation by logging in at the app."
+    },
+    {
+     "id": "phishing_scam_df40bfd87971",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Meera Sethi, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_3357ab800a28",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Ishita Sharma, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_bonafide_rt_0787",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Ananya Das, Rs 249 debited from your account ending 4417 for UPI payment. If not done by you, call the number on your card."
+    },
+    {
+     "id": "phishing_scam_ed4ccd83c03d",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Dear Aditya Chatterjee, As part of this quarter's routine review, please confirm your details in the HR portal whenever you have a moment."
+    },
+    {
+     "id": "phishing_bonafide_rt_0596",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Priya Iyer, Your credit card statement is ready. Minimum due Rs 5400 by the 20th. Pay through the app or the app."
+    },
+    {
+     "id": "phishing_scam_f63b2f471ba6",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high",
+     "text": "Hi Arjun Iyer, Aapka naam \u20b92,50,000 ke prize ke liye select hua hai! Jaldi apna UPI ID bhejo warna prize expire ho jayega. bit.ly/3xVerifyNow"
+    },
+    {
+     "id": "phishing_scam_0b95c714f5e7",
+     "label": 1,
+     "source": "own:phishing_attacks",
+     "cell": "channel=email|impersonation_target=employer_hr|language=english|urgency=low",
+     "text": "Payroll verification for this cycle Simran Sharma, A minor update to your benefits enrollment is available. Take a look whenever convenient, no deadline."
+    },
+    {
+     "id": "phishing_bonafide_rt_0398",
+     "label": 0,
+     "source": "redteam_v2:phishing_bonafide_v2",
+     "cell": "bonafide",
+     "text": "Dear Aditya Verma, Your order has been shipped and will arrive by Thursday. Track it in the app or at the app."
+    }
+   ]
+  },
+  "notes": [
+   "Own held-out cells (never trained on): channel=email|impersonation_target=employer_hr|language=english|urgency=low, channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high"
+  ]
+ },
+ "curves": {
+  "val PR-AUC by regularisation C": {
+   "val": [
+    [
+     1,
+     0.96100745434098
+    ],
+    [
+     2,
+     0.9630440902139685
+    ],
+    [
+     3,
+     0.9630652082021348
+    ],
+    [
+     4,
+     0.9625062662751781
+    ]
+   ]
+  }
+ },
+ "metrics": {
+  "test_sets": {
+   "difraud_test": {
+    "n": 2186,
+    "n_pos": 736,
+    "threshold_from": "difraud_test validation slice",
+    "recall_at_global_val_threshold": 0.6521739130434783,
+    "roc_auc": 0.9809464017991005,
+    "pr_auc": 0.9703465346750647,
+    "eer": 0.05988099700149924,
+    "recall_at_1pct_fpr": 0.6385869565217391,
+    "fpr_at_val_1pct_threshold": 0.004137931034482759,
+    "recall_at_0.1pct_fpr": 0.15896739130434784,
+    "segments": {
+     "difraud_sms": {
+      "n_fraud": 128,
+      "recall": 0.78125
+     },
+     "difraud_phishing": {
+      "n_fraud": 608,
+      "recall": 0.6085526315789473
+     }
+    }
+   },
+   "own": {
+    "n": 465,
+    "n_pos": 300,
+    "threshold_from": "own validation slice",
+    "recall_at_global_val_threshold": 0.5466666666666666,
+    "roc_auc": 0.8484040404040404,
+    "pr_auc": 0.923567751420417,
+    "eer": 0.2603030303030303,
+    "recall_at_1pct_fpr": 0.5466666666666666,
+    "fpr_at_val_1pct_threshold": 0.0,
+    "recall_at_0.1pct_fpr": 0.5466666666666666,
+    "segments": {
+     "channel=email|impersonation_target=employer_hr|language=english|urgency=low": {
+      "n_fraud": 136,
+      "recall": 0.0
+     },
+     "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high": {
+      "n_fraud": 164,
+      "recall": 1.0
+     }
+    }
+   }
+  },
+  "threshold_val_1pct_fpr": 0.9814697504053579,
+  "threshold_val_0_1pct_fpr": 0.9996170997629629,
+  "pr_auc": 0.923567751420417,
+  "roc_auc": 0.8484040404040404,
+  "eer": 0.2603030303030303,
+  "primary_test_set": "own",
+  "recall_at_1pct_fpr": 0.5466666666666666,
+  "recall_at_0.1pct_fpr": 0.5466666666666666,
+  "operating_points": {
+   "best_f1_on_val": {
+    "threshold": 0.6355518102645874,
+    "precision": 0.9770114942528736,
+    "recall": 0.5666666666666667,
+    "f1": 0.7172995780590717,
+    "false_positive_rate": 0.024242424242424242,
+    "tp": 170,
+    "fp": 4,
+    "fn": 130,
+    "tn": 161
+   },
+   "fpr_1pct_on_val": {
+    "threshold": 0.9201018214235769,
+    "precision": 1.0,
+    "recall": 0.5466666666666666,
+    "f1": 0.7068965517241379,
+    "false_positive_rate": 0.0,
+    "tp": 164,
+    "fp": 0,
+    "fn": 136,
+    "tn": 165
+   },
+   "fpr_0.1pct_on_val": {
+    "threshold": 0.9473456144342886,
+    "precision": 1.0,
+    "recall": 0.5466666666666666,
+    "f1": 0.7068965517241379,
+    "false_positive_rate": 0.0,
+    "tp": 164,
+    "fp": 0,
+    "fn": 136,
+    "tn": 165
+   }
+  },
+  "segments": {
+   "channel=email|impersonation_target=employer_hr|language=english|urgency=low": {
+    "n_fraud": 136,
+    "recall": 0.0
+   },
+   "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high": {
+    "n_fraud": 164,
+    "recall": 1.0
+   }
+  },
+  "adversarial": {
+   "threshold": "fpr_1pct_on_val",
+   "set": "own",
+   "per_cell": {
+    "channel=email|impersonation_target=employer_hr|language=english|urgency=low": {
+     "n": 136,
+     "recall": 0.0,
+     "mean_score": 0.18549640476703644
+    },
+    "channel=sms|impersonation_target=lottery_prize|language=hinglish|urgency=high": {
+     "n": 164,
+     "recall": 1.0,
+     "mean_score": 0.9950944185256958
+    }
+   },
+   "recall_at_fpr_0.1pct": 0.5466666666666666,
+   "recall_held_out_cells": 0.5466666666666666,
+   "recall_train_cells": null,
+   "n_probe_fraud_rows": 300
+  },
+  "adversarial_recall": 0.5466666666666666,
+  "adversarial_held_out_recall": 0.5466666666666666
+ },
+ "changes": [
+  {
+   "at": "01:20:24",
+   "text": "added text red-team data: 1200 scams across urgency x link x channel x language cells and 800 hard legitimate look-alikes (held-out targets excluded)"
+  },
+  {
+   "at": "01:20:24",
+   "text": "trained on 1,888 of our own train-portion scam cases (held-out cells stay test-only)"
+  },
+  {
+   "at": "01:21:57",
+   "text": "embedded 9,965 new texts with sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (cached)"
+  },
+  {
+   "at": "01:22:13",
+   "text": "embedded 2,077 new texts with sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (cached)"
+  },
+  {
+   "at": "01:22:27",
+   "text": "embedded 1,767 new texts with sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (cached)"
+  },
+  {
+   "at": "01:22:32",
+   "text": "embedded 274 new texts with sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (cached)"
+  },
+  {
+   "at": "01:22:32",
+   "text": "thresholds calibrated per source: each test set uses the 1%-FPR threshold of its own validation slice"
+  }
+ ],
+ "diff_vs_previous": {
+  "previous_run": "20261210-231404-text__smoke-247ea8",
+  "params_changed": {
+   "sms_spam": [
+    false,
+    true
+   ],
+   "redteam_text": [
+    null,
+    true
+   ],
+   "hp.C": [
+    0.05,
+    1.0
+   ]
+  },
+  "features_added": [],
+  "features_removed": [],
+  "sources_added": [
+   "UCI SMS spam:5572",
+   "difraud train:4000",
+   "own generated:2800"
+  ],
+  "sources_removed": [
+   "difraud train:3000",
+   "own generated:800"
+  ],
+  "metrics": {
+   "pr_auc": [
+    0.9575198565308601,
+    0.923567751420417
+   ],
+   "roc_auc": [
+    0.768119658119658,
+    0.8484040404040404
+   ],
+   "eer": [
+    0.2403846153846154,
+    0.2603030303030303
+   ],
+   "recall_at_0.1pct_fpr": [
+    0.0,
+    0.5466666666666666
+   ],
+   "recall_at_1pct_fpr": [
+    0.013333333333333334,
+    0.5466666666666666
+   ],
+   "adversarial_recall": [
+    0.013333333333333334,
+    0.5466666666666666
+   ]
+  }
+ },
+ "artifacts": {
+  "model": "D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\models\\v2\\text__smoke\\20261211-012024-text__smoke-58878f.minilm_lr.joblib"
+ },
+ "version_id": "text__smoke-20261211-012232-470d",
+ "decision": "test set differs from the champion's (different data range or --nrows); not comparable, champion kept",
+ "error": null,
+ "notes": []
+}

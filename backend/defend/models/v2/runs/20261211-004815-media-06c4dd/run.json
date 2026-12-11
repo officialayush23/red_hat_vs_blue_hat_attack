@@ -1,0 +1,87 @@
+{
+ "run_id": "20261211-004815-media-06c4dd",
+ "kind": "acquire",
+ "domain": "media",
+ "name": "download media datasets",
+ "model_family": null,
+ "tags": [],
+ "status": "succeeded",
+ "started_at": "2026-12-11T00:48:15",
+ "ended_at": "2026-12-11T01:00:13",
+ "duration_s": 715.6,
+ "command": "python.exe D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\v2\\acquire_media.py --only asvspoof faces140k sms_spam",
+ "git": {
+  "commit": "552fd7b6",
+  "dirty": true
+ },
+ "env": {
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "machine": "AYUSH",
+  "cpu_count": 12,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "packages": {
+   "numpy": "1.26.4",
+   "pandas": "3.0.5",
+   "scikit-learn": "1.9.0",
+   "lightgbm": "4.7.0",
+   "xgboost": "3.2.0",
+   "catboost": "1.2.10",
+   "torch": "2.2.2+cu121",
+   "transformers": "5.0.0",
+   "librosa": "0.11.0",
+   "fastapi": "0.141.1"
+  },
+  "where": "laptop (AYUSH)"
+ },
+ "params": {
+  "only": [
+   "asvspoof",
+   "faces140k",
+   "sms_spam"
+  ]
+ },
+ "data": {
+  "sources": [
+   {
+    "kind": "real",
+    "name": "faces140k",
+    "where": "xhlulu/140k-real-and-fake-faces",
+    "files": 140003,
+    "bytes": 4037283333,
+    "fingerprint": "faces140k:140003:4037283333"
+   },
+   {
+    "kind": "real",
+    "name": "sms_spam",
+    "where": "uciml/sms-spam-collection-dataset",
+    "files": 1,
+    "bytes": 503663,
+    "fingerprint": "sms_spam:1:503663"
+   }
+  ],
+  "splits": {},
+  "features": [],
+  "preview": {},
+  "samples": {},
+  "notes": []
+ },
+ "curves": {},
+ "metrics": {},
+ "changes": [
+  {
+   "at": "01:00:07",
+   "text": "downloaded faces140k: 140,003 files, 4.04 GB into data\\raw\\faces_140k"
+  },
+  {
+   "at": "01:00:13",
+   "text": "downloaded sms_spam: 1 files, 0.00 GB into data\\raw\\sms_spam"
+  }
+ ],
+ "diff_vs_previous": null,
+ "artifacts": {},
+ "version_id": null,
+ "decision": null,
+ "error": null,
+ "notes": []
+}

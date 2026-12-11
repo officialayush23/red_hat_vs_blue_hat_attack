@@ -1,0 +1,4 @@
+[run] 20261211-010531-ieee_cis-7a2aa1 · redteam · ieee_cis · red team init
+probe set: 8,086 rows, 1,440 episodes over 36 cells (4 held out) -> D:\GITHUB\red_hat_vs_blue_hat_attack\data\generated\redteam_v2\ieee_cis\probe.parquet
+[change] probe set: 8,086 rows, 1,440 episodes over 36 cells (4 held out) -> D:\GITHUB\red_hat_vs_blue_hat_attack\data\generated\redteam_v2\ieee_cis\probe.parquet
+[run] 20261211-010531-ieee_cis-7a2aa1 succeeded in 16.3s

@@ -1,0 +1,9 @@
+[run] 20261211-012233-text__smoke-6f8fa4 · smoke · text__smoke · hybrid_lgbm (phishing / scam text)
+[change] added text red-team data: 1200 scams across urgency x link x channel x language cells and 800 hard legitimate look-alikes (held-out targets excluded)
+[change] trained on 1,888 of our own train-portion scam cases (held-out cells stay test-only)
+[200]	train's average_precision: 1	val's average_precision: 0.988025
+[change] thresholds calibrated per source: each test set uses the 1%-FPR threshold of its own validation slice
+   [difraud_test] n=2186 pos=736 recall_at_global_val_threshold=0.8546 roc_auc=0.9903 pr_auc=0.9856 eer=0.0435 recall_at_1pct_fpr=0.8410 fpr_at_val_1pct_threshold=0.0055 recall_at_0.1pct_fpr=0.5041
+   [own] n=465 pos=300 recall_at_global_val_threshold=0.4000 roc_auc=0.9888 pr_auc=0.9923 eer=0.0412 recall_at_1pct_fpr=0.5133 fpr_at_val_1pct_threshold=0.0061 recall_at_0.1pct_fpr=0.4967
+[registry] text__smoke-20261211-012241-36ff: test set differs from the champion's (different data range or --nrows); not comparable, champion kept
+[run] 20261211-012233-text__smoke-6f8fa4 succeeded in 8.1s

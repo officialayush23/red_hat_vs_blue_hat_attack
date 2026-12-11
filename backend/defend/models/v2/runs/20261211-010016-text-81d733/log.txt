@@ -1,0 +1,4 @@
+[run] 20261211-010016-text-81d733 · redteam · text · text red team: fill urgency x link cells + hard negatives
+[change] generated 1200 scam messages over 240 cells (urgency x link x channel x language; held-out targets excluded) and 800 hard legitimate look-alikes
+wrote 1200 scams -> D:\GITHUB\red_hat_vs_blue_hat_attack\data\generated\phishing_attacks_v2\train and 800 legit -> D:\GITHUB\red_hat_vs_blue_hat_attack\data\generated\phishing_bonafide_v2
+[run] 20261211-010016-text-81d733 succeeded in 1.1s

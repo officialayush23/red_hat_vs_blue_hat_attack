@@ -120,8 +120,10 @@ class ClipEncoder:
         from transformers import CLIPImageProcessor, CLIPVisionModel
         self.torch = torch
         self.dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
-        self.proc = CLIPImageProcessor.from_pretrained(model_id)
-        self.model = CLIPVisionModel.from_pretrained(model_id).to(self.dev).eval()
+        from media_common import hf_safetensors_dir
+        path = hf_safetensors_dir(model_id)      # transformers 5 + torch 2.2 cannot read .bin weights
+        self.proc = CLIPImageProcessor.from_pretrained(path)
+        self.model = CLIPVisionModel.from_pretrained(path, use_safetensors=True).to(self.dev).eval()
         self.n_layers = n_layers
         self.model_id = model_id
 

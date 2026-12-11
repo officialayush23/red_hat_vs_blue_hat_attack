@@ -1,0 +1,10 @@
+[run] 20261211-010439-paysim__smoke-08c0e4 · smoke · paysim__smoke · lightgbm / no_balance_artifacts
+=== paysim / no_balance_artifacts / lightgbm: 23 features | train 182,128 (141 fraud, 17 synthetic) | val 37,515 | test 80,374 | probes 10,580
+[200]	train's average_precision: 0.998679	val's average_precision: 0.780257
+[change] added 1,711 red-team training rows from rounds 1..1 and scored 10,580 frozen probe rows separately
+[change] adaptive loop round 1: bandit-targeted red-team batch added to training
+[change] model family catboost -> lightgbm
+[test] ROC-AUC 0.9574  PR-AUC 0.4724 (random 0.0003)  recall@0.1%FPR 0.7308  best_iter 83  3s
+   red-team probes @0.1%FPR: recall 0.544 (train cells 0.5469372961217832, held-out 0.52)
+[registry] paysim__smoke-20261211-010444-b183: test set differs from the champion's (different data range or --nrows); not comparable, champion kept
+[run] 20261211-010439-paysim__smoke-08c0e4 succeeded in 3.2s

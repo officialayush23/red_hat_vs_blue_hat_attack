@@ -1,0 +1,4 @@
+[run] 20261211-010500-paysim-74a560 · redteam · paysim · red team round
+round 3: generated 1,643 rows / 300 episodes; bandit allocation (top): mule_fanin|mid|burst|consistent=12, camouflage|low|spread|zero=11, smurfing|low|burst|consistent=11, drain_cashout|low|burst|zero=10, camouflage|high|burst|consistent=10, mule_fanin|high|burst|zero=10
+[change] round 3: generated 1,643 rows / 300 episodes; bandit allocation (top): mule_fanin|mid|burst|consistent=12, camouflage|low|spread|zero=11, smurfing|low|burst|consistent=11, drain_cashout|low|burst|zero=10, camouflage|high|burst|consistent=10, mule_fanin|high|burst|zero=10
+[run] 20261211-010500-paysim-74a560 succeeded in 0.1s

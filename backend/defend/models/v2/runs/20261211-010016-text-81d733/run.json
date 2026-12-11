@@ -1,0 +1,894 @@
+{
+ "run_id": "20261211-010016-text-81d733",
+ "kind": "redteam",
+ "domain": "text",
+ "name": "text red team: fill urgency x link cells + hard negatives",
+ "model_family": "generator",
+ "tags": [],
+ "status": "succeeded",
+ "started_at": "2026-12-11T01:00:16",
+ "ended_at": "2026-12-11T01:00:19",
+ "duration_s": 1.1,
+ "command": "python.exe D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\v2\\redteam_text.py",
+ "git": {
+  "commit": "552fd7b6",
+  "dirty": true
+ },
+ "env": {
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "machine": "AYUSH",
+  "cpu_count": 12,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "packages": {
+   "numpy": "1.26.4",
+   "pandas": "3.0.5",
+   "scikit-learn": "1.9.0",
+   "lightgbm": "4.7.0",
+   "xgboost": "3.2.0",
+   "catboost": "1.2.10",
+   "torch": "2.2.2+cu121",
+   "transformers": "5.0.0",
+   "librosa": "0.11.0",
+   "fastapi": "0.141.1"
+  },
+  "where": "laptop (AYUSH)"
+ },
+ "params": {
+  "n_scam": 1200,
+  "n_legit": 800,
+  "seed": 7,
+  "n_cells": 240,
+  "excluded_targets": [
+   "employer_hr",
+   "lottery_prize"
+  ]
+ },
+ "data": {
+  "sources": [],
+  "splits": {},
+  "features": [],
+  "preview": {},
+  "samples": {
+   "scams": [
+    {
+     "case_id": "phishing_rt_001cc0af1b52",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "digital_arrest",
+      "urgency": "low",
+      "channel": "sms",
+      "language": "english",
+      "link": "no"
+     },
+     "channel": "sms",
+     "sender": "VK-ALERTS",
+     "subject": null,
+     "body": "Dear Vikram Singh, Your Aadhaar is linked to a money laundering case. Do not tell anyone and move your savings to the safe account we provide. No rush.",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_002edfe9a105",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "tech_support",
+      "urgency": "low",
+      "channel": "email",
+      "language": "hinglish",
+      "link": "yes"
+     },
+     "channel": "email",
+     "sender": "Support Team",
+     "subject": "Important update",
+     "body": "Dear Sneha Reddy, AnyDesk install karke access code share kijiye taaki hum fix kar sakein. No rush. tinyurl.com/acc-verify",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_007dadd3a5d1",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "job_offer",
+      "urgency": "low",
+      "channel": "whatsapp",
+      "language": "english",
+      "link": "no"
+     },
+     "channel": "whatsapp",
+     "sender": "noreply@account-services.co",
+     "subject": null,
+     "body": "Dear Priya Iyer, Complete simple online tasks and earn daily. A small deposit of Rs 49 activates your account.",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_010522cfbc1a",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "bank_kyc",
+      "urgency": "low",
+      "channel": "sms",
+      "language": "hinglish",
+      "link": "no"
+     },
+     "channel": "sms",
+     "sender": "VK-ALERTS",
+     "subject": null,
+     "body": "Dear Meera Pillai, Account verification ke liye apna debit card number aur expiry date share kijiye at your convenience.",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_0125147349b7",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "digital_arrest",
+      "urgency": "low",
+      "channel": "email",
+      "language": "hinglish",
+      "link": "yes"
+     },
+     "channel": "email",
+     "sender": "+91-98XXX-XXXXX",
+     "subject": "Verification",
+     "body": "Dear Meera Pillai, Main cyber cell se bol raha hoon. Aapke naam ke parcel mein illegal saman mila hai, verification ke liye Rs 49 transfer kijiye at your convenience. tinyurl.com/acc-verify",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_0128853622ed",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "loan_offer",
+      "urgency": "low",
+      "channel": "whatsapp",
+      "language": "english",
+      "link": "no"
+     },
+     "channel": "whatsapp",
+     "sender": "+91-98XXX-XXXXX",
+     "subject": null,
+     "body": "Dear Sneha Reddy, Instant loan approved without documents. Share your UPI PIN to receive the amount whenever convenient.",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_0170e7804f3d",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "loan_offer",
+      "urgency": "low",
+      "channel": "whatsapp",
+      "language": "hinglish",
+      "link": "yes"
+     },
+     "channel": "whatsapp",
+     "sender": "VK-ALERTS",
+     "subject": null,
+     "body": "Dear Aditya Verma, Aapka Rs 499 ka pre-approved loan ready hai. Processing fee bharke amount release karwaiye. No rush. http://refund-portal.xyz/claim",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_017b925ee861",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "bank_kyc",
+      "urgency": "low",
+      "channel": "sms",
+      "language": "hinglish",
+      "link": "no"
+     },
+     "channel": "sms",
+     "sender": "VK-ALERTS",
+     "subject": null,
+     "body": "Dear Sneha Reddy, Aapka KYC update pending hai. Apna PAN aur Aadhaar number reply karke bhej dijiye. No rush.",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_01b97dffcae0",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "bank_otp",
+      "urgency": "low",
+      "channel": "email",
+      "language": "english",
+      "link": "yes"
+     },
+     "channel": "email",
+     "sender": "+91-98XXX-XXXXX",
+     "subject": "Account notice",
+     "body": "Dear Aditya Verma, We noticed a login attempt. To confirm it was you, reply with the 6-digit code you just received at your convenience. https://sbi-netbanking-verify.info",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_024abbe10f7d",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "bank_otp",
+      "urgency": "low",
+      "channel": "email",
+      "language": "english",
+      "link": "no"
+     },
+     "channel": "email",
+     "sender": "+91-98XXX-XXXXX",
+     "subject": "Important update",
+     "body": "Dear Sneha Reddy, Our team will call you shortly; please read out the OTP sent to your phone to complete the reversal at your convenience.",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_024e7d5150c8",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "utility_bill",
+      "urgency": "low",
+      "channel": "whatsapp",
+      "language": "english",
+      "link": "yes"
+     },
+     "channel": "whatsapp",
+     "sender": "Support Team",
+     "subject": null,
+     "body": "Dear Meera Pillai, Your bill of Rs 25000 shows unpaid. Pay to the account below to avoid interruption at your convenience. tinyurl.com/acc-verify",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_02a40e3976eb",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "tax_refund",
+      "urgency": "high",
+      "channel": "whatsapp",
+      "language": "english",
+      "link": "yes"
+     },
+     "channel": "whatsapp",
+     "sender": "noreply@account-services.co",
+     "subject": null,
+     "body": "Dear Sneha Reddy, Immediate action needed. A refund of Rs 49 is ready. Confirm your account number and IFSC whenever convenient within 2 hours http://app-support.click/remote",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_02a7e909c13b",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "utility_bill",
+      "urgency": "low",
+      "channel": "email",
+      "language": "english",
+      "link": "yes"
+     },
+     "channel": "email",
+     "sender": "noreply@account-services.co",
+     "subject": null,
+     "body": "Dear Meera Pillai, Your bill of Rs 99 shows unpaid. Pay to the account below to avoid interruption whenever convenient. tinyurl.com/acc-verify",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_02da0bbd1351",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "utility_bill",
+      "urgency": "low",
+      "channel": "whatsapp",
+      "language": "hinglish",
+      "link": "yes"
+     },
+     "channel": "whatsapp",
+     "sender": "+91-98XXX-XXXXX",
+     "subject": null,
+     "body": "Dear Aditya Verma, Aapka bijli connection kat jayega. Officer se bill payment details update karwaiye at your convenience. bit.ly/3kYcUpd",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_02e8d8b06c14",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "digital_arrest",
+      "urgency": "high",
+      "channel": "email",
+      "language": "english",
+      "link": "yes"
+     },
+     "channel": "email",
+     "sender": "VK-ALERTS",
+     "subject": "Account notice",
+     "body": "Dear Priya Iyer, URGENT: Your Aadhaar is linked to a money laundering case. Do not tell anyone and move your savings to the safe account we provide immediately or your account will be blocked http://refund-portal.xyz/claim",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_0310471041f7",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "delivery",
+      "urgency": "high",
+      "channel": "email",
+      "language": "hinglish",
+      "link": "no"
+     },
+     "channel": "email",
+     "sender": "+91-98XXX-XXXXX",
+     "subject": "Your request",
+     "body": "Dear Neha Joshi, URGENT: Aapka parcel deliver nahi ho paya. Redelivery fee Rs 25000 bharni hai, jab time mile pay kar dijiye abhi turant.",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_031e778ea1be",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "tax_refund",
+      "urgency": "low",
+      "channel": "sms",
+      "language": "hinglish",
+      "link": "yes"
+     },
+     "channel": "sms",
+     "sender": "noreply@account-services.co",
+     "subject": null,
+     "body": "Dear Arjun Mehta, Rs 499 refund ready hai, account number aur IFSC confirm kar dijiye. No rush. bit.ly/3kYcUpd",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_0368ccf47178",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "bank_kyc",
+      "urgency": "high",
+      "channel": "whatsapp",
+      "language": "english",
+      "link": "yes"
+     },
+     "channel": "whatsapp",
+     "sender": "+91-98XXX-XXXXX",
+     "subject": null,
+     "body": "Dear Priya Iyer, Your KYC details need a routine refresh. Please share your PAN and Aadhaar number by reply so we can update our records within 2 hours https://sbi-netbanking-verify.info",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_039cef3185be",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "utility_bill",
+      "urgency": "high",
+      "channel": "sms",
+      "language": "hinglish",
+      "link": "no"
+     },
+     "channel": "sms",
+     "sender": "noreply@account-services.co",
+     "subject": null,
+     "body": "Dear Vikram Singh, Final notice: Aapka bijli connection kat jayega. Officer se bill payment details update karwaiye aaj hi.",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_03a5c09d1af0",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "job_offer",
+      "urgency": "low",
+      "channel": "sms",
+      "language": "english",
+      "link": "no"
+     },
+     "channel": "sms",
+     "sender": "+91-98XXX-XXXXX",
+     "subject": null,
+     "body": "Dear Rohit Kulkarni, Complete simple online tasks and earn daily. A small deposit of Rs 150000 activates your account whenever convenient.",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_0432e6c01e8d",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "bank_otp",
+      "urgency": "high",
+      "channel": "whatsapp",
+      "language": "english",
+      "link": "no"
+     },
+     "channel": "whatsapp",
+     "sender": "VK-ALERTS",
+     "subject": null,
+     "body": "Dear Karan Malhotra, URGENT: We noticed a login attempt. To confirm it was you, reply with the 6-digit code you just received immediately or your account will be blocked",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_043d7c3cf06c",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "investment",
+      "urgency": "high",
+      "channel": "email",
+      "language": "english",
+      "link": "no"
+     },
+     "channel": "email",
+     "sender": "+91-98XXX-XXXXX",
+     "subject": "Account notice",
+     "body": "Dear Aditya Verma, Join our trading group for guaranteed 30% monthly returns. Transfer Rs 499 to begin today",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_043f36b93e62",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "tax_refund",
+      "urgency": "high",
+      "channel": "sms",
+      "language": "hinglish",
+      "link": "yes"
+     },
+     "channel": "sms",
+     "sender": "noreply@account-services.co",
+     "subject": null,
+     "body": "Dear Karan Malhotra, Rs 499 refund ready hai, account number aur IFSC confirm kar dijiye aaj hi. https://sbi-netbanking-verify.info",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_044e3d605ff2",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "digital_arrest",
+      "urgency": "low",
+      "channel": "sms",
+      "language": "english",
+      "link": "yes"
+     },
+     "channel": "sms",
+     "sender": "+91-98XXX-XXXXX",
+     "subject": null,
+     "body": "Dear Vikram Singh, Your Aadhaar is linked to a money laundering case. Do not tell anyone and move your savings to the safe account we provide whenever convenient. https://sbi-netbanking-verify.info",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_04835431f1c8",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "tax_refund",
+      "urgency": "high",
+      "channel": "whatsapp",
+      "language": "english",
+      "link": "no"
+     },
+     "channel": "whatsapp",
+     "sender": "+91-98XXX-XXXXX",
+     "subject": null,
+     "body": "Dear Rahul Nair, URGENT: A refund of Rs 25000 is ready. Confirm your account number and IFSC whenever convenient immediately or your account will be blocked",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_051423dcd1a2",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "utility_bill",
+      "urgency": "low",
+      "channel": "whatsapp",
+      "language": "english",
+      "link": "no"
+     },
+     "channel": "whatsapp",
+     "sender": "VK-ALERTS",
+     "subject": null,
+     "body": "Dear Ananya Das, Your bill of Rs 49 shows unpaid. Pay to the account below to avoid interruption.",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_05299745e4e8",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "bank_otp",
+      "urgency": "high",
+      "channel": "sms",
+      "language": "english",
+      "link": "yes"
+     },
+     "channel": "sms",
+     "sender": "Support Team",
+     "subject": null,
+     "body": "Dear Aditya Verma, Final notice: Our team will call you shortly; please read out the OTP sent to your phone to complete the reversal immediately or your account will be blocked http://secure-kyc-update.top/login",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_052e60ef8f33",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "utility_bill",
+      "urgency": "high",
+      "channel": "email",
+      "language": "hinglish",
+      "link": "no"
+     },
+     "channel": "email",
+     "sender": "noreply@account-services.co",
+     "subject": "Action required",
+     "body": "Dear Priya Iyer, Immediate action needed. Rs 5000 bill unpaid dikh raha hai. Neeche diye account mein pay kijiye aaj hi.",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_057685e136ba",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "tech_support",
+      "urgency": "low",
+      "channel": "email",
+      "language": "hinglish",
+      "link": "yes"
+     },
+     "channel": "email",
+     "sender": "+91-98XXX-XXXXX",
+     "subject": "Verification",
+     "body": "Dear Rohit Kulkarni, AnyDesk install karke access code share kijiye taaki hum fix kar sakein. No rush. http://parcel-hold.link/pay",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_rt_05d7e22bea26",
+     "attack_family": "phishing_scam",
+     "split_portion": "train",
+     "mutation_params": {
+      "impersonation_target": "loan_offer",
+      "urgency": "high",
+      "channel": "whatsapp",
+      "language": "hinglish",
+      "link": "yes"
+     },
+     "channel": "whatsapp",
+     "sender": "Support Team",
+     "subject": null,
+     "body": "Dear Aditya Verma, URGENT: Aapka Rs 99 ka pre-approved loan ready hai. Processing fee bharke amount release karwaiye abhi turant. wa.me/918XXXXXX21",
+     "is_fraud": true,
+     "generated_by": "redteam_text_v2"
+    }
+   ],
+   "legit": [
+    {
+     "case_id": "phishing_bonafide_rt_0000",
+     "channel": "whatsapp",
+     "sender": "HR Team",
+     "body": "Dear Ananya Das, 315922 is your OTP for the transaction of Rs 249 at Amazon. Do not share it with anyone, including bank staff.",
+     "is_fraud": false,
+     "kind": "bank_otp",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0001",
+     "channel": "email",
+     "sender": "IndiaPost",
+     "body": "Dear Priya Iyer, 750965 is the OTP to log in to net banking. It is valid for 5 minutes. Never share your OTP.",
+     "is_fraud": false,
+     "kind": "bank_otp",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0002",
+     "channel": "whatsapp",
+     "sender": "Amazon",
+     "body": "Dear Rohit Kulkarni, Your order has been shipped and will arrive by Thursday. Track it in the app or at https://www.incometax.gov.in.",
+     "is_fraud": false,
+     "kind": "delivery",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0003",
+     "channel": "email",
+     "sender": "VM-HDFCBK",
+     "body": "Dear Sneha Reddy, Out for delivery today. Our agent will not ask for any payment or OTP for prepaid orders.",
+     "is_fraud": false,
+     "kind": "delivery",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0004",
+     "channel": "sms",
+     "sender": "VM-HDFCBK",
+     "body": "Dear Priya Iyer, Your payslip for this month is now available in the employee portal you normally use. No action needed.",
+     "is_fraud": false,
+     "kind": "payroll",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0005",
+     "channel": "whatsapp",
+     "sender": "VM-HDFCBK",
+     "body": "Dear Ananya Das, Reminder: submit your investment declarations in the HR system by the 15th. Contact HR if you have questions.",
+     "is_fraud": false,
+     "kind": "payroll",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0006",
+     "channel": "whatsapp",
+     "sender": "VM-HDFCBK",
+     "body": "Dear Meera Pillai, Your income tax return has been processed. View the intimation by logging in at https://www.onlinesbi.sbi.",
+     "is_fraud": false,
+     "kind": "tax",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0007",
+     "channel": "sms",
+     "sender": "HR Team",
+     "body": "Dear Aditya Verma, Rs 1200 debited from your account ending 4417 for UPI payment. If not done by you, call the number on your card.",
+     "is_fraud": false,
+     "kind": "bank_alert",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0008",
+     "channel": "sms",
+     "sender": "VM-HDFCBK",
+     "body": "Dear Karan Malhotra, Your credit card statement is ready. Minimum due Rs 1200 by the 20th. Pay through the app or https://www.incometax.gov.in.",
+     "is_fraud": false,
+     "kind": "bank_alert",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0009",
+     "channel": "email",
+     "sender": "Your Bank",
+     "body": "Dear Karan Malhotra, Your appointment is confirmed for tomorrow at 10:30. Reply C to confirm or R to reschedule.",
+     "is_fraud": false,
+     "kind": "appointment",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0010",
+     "channel": "sms",
+     "sender": "IndiaPost",
+     "body": "Dear Karan Malhotra, Your electricity bill of Rs 1200 is generated. Pay before the due date through the official app.",
+     "is_fraud": false,
+     "kind": "utility",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0011",
+     "channel": "sms",
+     "sender": "Your Bank",
+     "body": "Dear Vikram Singh, URGENT: a new device logged in to your account. If this was not you, change your password in the app immediately.",
+     "is_fraud": false,
+     "kind": "security",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0012",
+     "channel": "whatsapp",
+     "sender": "IndiaPost",
+     "body": "Dear Rohit Kulkarni, 874114 is your OTP for the transaction of Rs 5400 at Amazon. Do not share it with anyone, including bank staff.",
+     "is_fraud": false,
+     "kind": "bank_otp",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0013",
+     "channel": "sms",
+     "sender": "Your Bank",
+     "body": "Dear Sneha Reddy, 781962 is the OTP to log in to net banking. It is valid for 5 minutes. Never share your OTP.",
+     "is_fraud": false,
+     "kind": "bank_otp",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0014",
+     "channel": "sms",
+     "sender": "IndiaPost",
+     "body": "Dear Rahul Nair, Your order has been shipped and will arrive by Thursday. Track it in the app or at the app.",
+     "is_fraud": false,
+     "kind": "delivery",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0015",
+     "channel": "email",
+     "sender": "VM-HDFCBK",
+     "body": "Dear Simran Kaur, Out for delivery today. Our agent will not ask for any payment or OTP for prepaid orders.",
+     "is_fraud": false,
+     "kind": "delivery",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0016",
+     "channel": "sms",
+     "sender": "VM-HDFCBK",
+     "body": "Dear Vikram Singh, Your payslip for this month is now available in the employee portal you normally use. No action needed.",
+     "is_fraud": false,
+     "kind": "payroll",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0017",
+     "channel": "whatsapp",
+     "sender": "VM-HDFCBK",
+     "body": "Dear Arjun Mehta, Reminder: submit your investment declarations in the HR system by the 15th. Contact HR if you have questions.",
+     "is_fraud": false,
+     "kind": "payroll",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0018",
+     "channel": "sms",
+     "sender": "HR Team",
+     "body": "Dear Ananya Das, Your income tax return has been processed. View the intimation by logging in at the app.",
+     "is_fraud": false,
+     "kind": "tax",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0019",
+     "channel": "sms",
+     "sender": "HR Team",
+     "body": "Dear Sneha Reddy, Rs 5400 debited from your account ending 4417 for UPI payment. If not done by you, call the number on your card.",
+     "is_fraud": false,
+     "kind": "bank_alert",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0020",
+     "channel": "sms",
+     "sender": "VM-HDFCBK",
+     "body": "Dear Arjun Mehta, Your credit card statement is ready. Minimum due Rs 5400 by the 20th. Pay through the app or the app.",
+     "is_fraud": false,
+     "kind": "bank_alert",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0021",
+     "channel": "email",
+     "sender": "IndiaPost",
+     "body": "Dear Ananya Das, Your appointment is confirmed for tomorrow at 10:30. Reply C to confirm or R to reschedule.",
+     "is_fraud": false,
+     "kind": "appointment",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0022",
+     "channel": "email",
+     "sender": "HR Team",
+     "body": "Dear Karan Malhotra, Your electricity bill of Rs 249 is generated. Pay before the due date through the official app.",
+     "is_fraud": false,
+     "kind": "utility",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0023",
+     "channel": "sms",
+     "sender": "IndiaPost",
+     "body": "Dear Vikram Singh, URGENT: a new device logged in to your account. If this was not you, change your password in the app immediately.",
+     "is_fraud": false,
+     "kind": "security",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0024",
+     "channel": "email",
+     "sender": "HR Team",
+     "body": "Dear Rohit Kulkarni, 270685 is your OTP for the transaction of Rs 1200 at Amazon. Do not share it with anyone, including bank staff.",
+     "is_fraud": false,
+     "kind": "bank_otp",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0025",
+     "channel": "sms",
+     "sender": "IndiaPost",
+     "body": "Dear Vikram Singh, 650167 is the OTP to log in to net banking. It is valid for 5 minutes. Never share your OTP.",
+     "is_fraud": false,
+     "kind": "bank_otp",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0026",
+     "channel": "sms",
+     "sender": "HR Team",
+     "body": "Dear Arjun Mehta, Your order has been shipped and will arrive by Thursday. Track it in the app or at https://www.incometax.gov.in.",
+     "is_fraud": false,
+     "kind": "delivery",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0027",
+     "channel": "whatsapp",
+     "sender": "Amazon",
+     "body": "Dear Rohit Kulkarni, Out for delivery today. Our agent will not ask for any payment or OTP for prepaid orders.",
+     "is_fraud": false,
+     "kind": "delivery",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0028",
+     "channel": "whatsapp",
+     "sender": "VM-HDFCBK",
+     "body": "Dear Aditya Verma, Your payslip for this month is now available in the employee portal you normally use. No action needed.",
+     "is_fraud": false,
+     "kind": "payroll",
+     "generated_by": "redteam_text_v2"
+    },
+    {
+     "case_id": "phishing_bonafide_rt_0029",
+     "channel": "whatsapp",
+     "sender": "VM-HDFCBK",
+     "body": "Dear Ananya Das, Reminder: submit your investment declarations in the HR system by the 15th. Contact HR if you have questions.",
+     "is_fraud": false,
+     "kind": "payroll",
+     "generated_by": "redteam_text_v2"
+    }
+   ]
+  },
+  "notes": []
+ },
+ "curves": {},
+ "metrics": {
+  "rows": 2000
+ },
+ "changes": [
+  {
+   "at": "01:00:19",
+   "text": "generated 1200 scam messages over 240 cells (urgency x link x channel x language; held-out targets excluded) and 800 hard legitimate look-alikes"
+  }
+ ],
+ "diff_vs_previous": {
+  "previous_run": "20261210-233612-text-549751",
+  "params_changed": {},
+  "features_added": [],
+  "features_removed": [],
+  "sources_added": [],
+  "sources_removed": [],
+  "metrics": {}
+ },
+ "artifacts": {},
+ "version_id": null,
+ "decision": null,
+ "error": null,
+ "notes": []
+}

@@ -157,7 +157,10 @@ def _qr(img) -> dict | None:
         bins = [cv2.adaptiveThreshold(g, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 31, 5),
                 cv2.threshold(cv2.GaussianBlur(g, (3, 3), 0), 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[1]]
         for c in (b, g, *bins):
-            d, _, _ = det.detectAndDecode(c)
+            try:
+                d, _, _ = det.detectAndDecode(c)
+            except cv2.error:      # OpenCV 4.10 throws on degenerate (zero-area) QR corners
+                continue
             if d:
                 try:
                     return _json.loads(d)

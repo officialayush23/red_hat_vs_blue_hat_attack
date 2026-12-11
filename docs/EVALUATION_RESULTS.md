@@ -1230,3 +1230,372 @@ Not threshold tuning, and not more epochs. In rough order of expected value:
 
 The eval is now fast enough (36s cold, ~0.6s warm, down from 803s) that all
 three are cheap to test — which is the practical reason the speedup mattered.
+
+## v2 ledger — paysim__smoke-20261211-010028-d054 (2026-12-11T01:00:28)
+
+Domain `paysim__smoke`, feature set `full`, frozen time-based test n=80,374 (26 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.9232 (random 0.0003) · ROC-AUC 0.9635 · recall@0.1%FPR 0.9231
+
+What the system changed:
+- model family catboost -> lightgbm
+- feature set no_balance_artifacts -> full
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.9302 | 0.9232 | -0.0070 |
+| roc_auc | 0.9994 | 0.9635 | -0.0358 |
+| recall_at_0.1pct_fpr | 0.9862 | 0.9231 | -0.0632 |
+
+
+## v2 ledger — paysim__smoke-20261211-010031-a912 (2026-12-11T01:00:31)
+
+Domain `paysim__smoke`, feature set `no_balance_artifacts`, frozen time-based test n=80,374 (26 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.4714 (random 0.0003) · ROC-AUC 0.9577 · recall@0.1%FPR 0.7308
+
+What the system changed:
+- model family catboost -> lightgbm
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.9302 | 0.4714 | -0.4587 |
+| roc_auc | 0.9994 | 0.9577 | -0.0416 |
+| recall_at_0.1pct_fpr | 0.9862 | 0.7308 | -0.2555 |
+
+
+## v2 ledger — paysim__smoke-20261211-010034-aea1 (2026-12-11T01:00:34)
+
+Domain `paysim__smoke`, feature set `v1_equiv`, frozen time-based test n=80,374 (26 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.2418 (random 0.0003) · ROC-AUC 0.9403 · recall@0.1%FPR 0.3846
+
+What the system changed:
+- model family catboost -> lightgbm
+- feature set no_balance_artifacts -> v1_equiv
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.9302 | 0.2418 | -0.6884 |
+| roc_auc | 0.9994 | 0.9403 | -0.0591 |
+| recall_at_0.1pct_fpr | 0.9862 | 0.3846 | -0.6016 |
+
+
+## v2 ledger — ieee_cis__smoke-20261211-010205-3490 (2026-12-11T01:02:05)
+
+Domain `ieee_cis__smoke`, feature set `full`, frozen time-based test n=45,000 (1,757 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.6192 (random 0.0390) · ROC-AUC 0.9166 · recall@0.1%FPR 0.3483
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.4596 | 0.6192 | 0.1596 |
+| roc_auc | 0.8990 | 0.9166 | 0.0176 |
+| recall_at_0.1pct_fpr | 0.2591 | 0.3483 | 0.0892 |
+| adversarial_probe_recall | 0.0000 | — | — |
+
+
+## v2 ledger — ieee_cis__smoke-20261211-010255-aedf (2026-12-11T01:02:56)
+
+Domain `ieee_cis__smoke`, feature set `raw_only`, frozen time-based test n=45,000 (1,757 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.5905 (random 0.0390) · ROC-AUC 0.9068 · recall@0.1%FPR 0.3273
+
+What the system changed:
+- feature set full -> raw_only
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.4596 | 0.5905 | 0.1309 |
+| roc_auc | 0.8990 | 0.9068 | 0.0077 |
+| recall_at_0.1pct_fpr | 0.2591 | 0.3273 | 0.0681 |
+| adversarial_probe_recall | 0.0000 | — | — |
+
+
+## v2 ledger — ieee_cis__smoke-20261211-010302-7310 (2026-12-11T01:03:02)
+
+Domain `ieee_cis__smoke`, feature set `v1_equiv`, frozen time-based test n=45,000 (1,757 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.1390 (random 0.0390) · ROC-AUC 0.7829 · recall@0.1%FPR 0.0222
+
+What the system changed:
+- feature set full -> v1_equiv
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.4596 | 0.1390 | -0.3206 |
+| roc_auc | 0.8990 | 0.7829 | -0.1162 |
+| recall_at_0.1pct_fpr | 0.2591 | 0.0222 | -0.2369 |
+| adversarial_probe_recall | 0.0000 | — | — |
+
+
+## v2 ledger — ulb_card__smoke-20261211-010318-21f6 (2026-12-11T01:03:18)
+
+Domain `ulb_card__smoke`, feature set `full`, frozen time-based test n=42,721 (52 positive). **first version for this domain**
+
+PR-AUC 0.7666 (random 0.0012) · ROC-AUC 0.9823 · recall@0.1%FPR 0.7500
+
+
+## v2 ledger — ulb_card__smoke-20261211-010333-10b1 (2026-12-11T01:03:33)
+
+Domain `ulb_card__smoke`, feature set `pca_only`, frozen time-based test n=42,721 (52 positive). **kept champion: PR-AUC -0.0004, recall@0.1%FPR +0.0192 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)**
+
+PR-AUC 0.7661 (random 0.0012) · ROC-AUC 0.9809 · recall@0.1%FPR 0.7692
+
+What the system changed:
+- feature set full -> pca_only
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.7666 | 0.7661 | -0.0004 |
+| roc_auc | 0.9823 | 0.9809 | -0.0014 |
+| recall_at_0.1pct_fpr | 0.7500 | 0.7692 | 0.0192 |
+
+
+## v2 ledger — elliptic__smoke-20261211-010353-468e (2026-12-11T01:03:53)
+
+Domain `elliptic__smoke`, feature set `full`, frozen time-based test n=16,670 (1,083 positive). **first version for this domain**
+
+PR-AUC 0.7955 (random 0.0650) · ROC-AUC 0.9357 · recall@0.1%FPR 0.6934
+
+
+## v2 ledger — elliptic__smoke-20261211-010400-b4d5 (2026-12-11T01:04:00)
+
+Domain `elliptic__smoke`, feature set `local_only`, frozen time-based test n=16,670 (1,083 positive). **kept champion: PR-AUC -0.0175, recall@0.1%FPR -0.0443 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)**
+
+PR-AUC 0.7780 (random 0.0650) · ROC-AUC 0.9212 · recall@0.1%FPR 0.6491
+
+What the system changed:
+- feature set full -> local_only
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.7955 | 0.7780 | -0.0175 |
+| roc_auc | 0.9357 | 0.9212 | -0.0145 |
+| recall_at_0.1pct_fpr | 0.6934 | 0.6491 | -0.0443 |
+
+
+## v2 ledger — elliptic__smoke-20261211-010409-03f8 (2026-12-11T01:04:09)
+
+Domain `elliptic__smoke`, feature set `local_plus_graph`, frozen time-based test n=16,670 (1,083 positive). **kept champion: PR-AUC -0.0005, recall@0.1%FPR -0.0157 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)**
+
+PR-AUC 0.7950 (random 0.0650) · ROC-AUC 0.9288 · recall@0.1%FPR 0.6777
+
+What the system changed:
+- feature set full -> local_plus_graph
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.7955 | 0.7950 | -0.0005 |
+| roc_auc | 0.9357 | 0.9288 | -0.0069 |
+| recall_at_0.1pct_fpr | 0.6934 | 0.6777 | -0.0157 |
+
+
+## v2 ledger — paysim__smoke-20261211-010430-4bd9 (2026-12-11T01:04:30)
+
+Domain `paysim__smoke`, feature set `no_balance_artifacts`, frozen time-based test n=80,374 (26 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.4714 (random 0.0003) · ROC-AUC 0.9577 · recall@0.1%FPR 0.7308
+
+What the system changed:
+- added 0 red-team training rows from rounds 1..0 and scored 10,580 frozen probe rows separately
+- adaptive loop round 0: real data only, probes attached
+- model family catboost -> lightgbm
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.9302 | 0.4714 | -0.4587 |
+| roc_auc | 0.9994 | 0.9577 | -0.0416 |
+| recall_at_0.1pct_fpr | 0.9862 | 0.7308 | -0.2555 |
+| adversarial_probe_recall | — | 0.5518 | — |
+
+
+## v2 ledger — paysim__smoke-20261211-010444-b183 (2026-12-11T01:04:44)
+
+Domain `paysim__smoke`, feature set `no_balance_artifacts`, frozen time-based test n=80,374 (26 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.4724 (random 0.0003) · ROC-AUC 0.9574 · recall@0.1%FPR 0.7308
+
+What the system changed:
+- added 1,711 red-team training rows from rounds 1..1 and scored 10,580 frozen probe rows separately
+- adaptive loop round 1: bandit-targeted red-team batch added to training
+- model family catboost -> lightgbm
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.9302 | 0.4724 | -0.4577 |
+| roc_auc | 0.9994 | 0.9574 | -0.0419 |
+| recall_at_0.1pct_fpr | 0.9862 | 0.7308 | -0.2555 |
+| adversarial_probe_recall | — | 0.5444 | — |
+
+
+## v2 ledger — paysim__smoke-20261211-010458-8e93 (2026-12-11T01:04:58)
+
+Domain `paysim__smoke`, feature set `no_balance_artifacts`, frozen time-based test n=80,374 (26 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.5061 (random 0.0003) · ROC-AUC 0.9355 · recall@0.1%FPR 0.8077
+
+What the system changed:
+- added 3,378 red-team training rows from rounds 1..2 and scored 10,580 frozen probe rows separately
+- adaptive loop round 2: bandit-targeted red-team batch added to training
+- model family catboost -> lightgbm
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.9302 | 0.5061 | -0.4241 |
+| roc_auc | 0.9994 | 0.9355 | -0.0638 |
+| recall_at_0.1pct_fpr | 0.9862 | 0.8077 | -0.1785 |
+| adversarial_probe_recall | — | 0.5624 | — |
+
+
+## v2 ledger — paysim__smoke-20261211-010512-dfa0 (2026-12-11T01:05:12)
+
+Domain `paysim__smoke`, feature set `no_balance_artifacts`, frozen time-based test n=80,374 (26 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.5161 (random 0.0003) · ROC-AUC 0.9563 · recall@0.1%FPR 0.8077
+
+What the system changed:
+- added 5,021 red-team training rows from rounds 1..3 and scored 10,580 frozen probe rows separately
+- adaptive loop round 3: bandit-targeted red-team batch added to training
+- model family catboost -> lightgbm
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.9302 | 0.5161 | -0.4140 |
+| roc_auc | 0.9994 | 0.9563 | -0.0431 |
+| recall_at_0.1pct_fpr | 0.9862 | 0.8077 | -0.1785 |
+| adversarial_probe_recall | — | 0.5524 | — |
+
+
+## v2 ledger — ieee_cis__smoke-20261211-010733-2fc7 (2026-12-11T01:07:33)
+
+Domain `ieee_cis__smoke`, feature set `full`, frozen time-based test n=45,000 (1,757 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.6195 (random 0.0390) · ROC-AUC 0.9162 · recall@0.1%FPR 0.3495
+
+What the system changed:
+- added 0 red-team training rows from rounds 1..0 and scored 8,086 frozen probe rows separately
+- adaptive loop round 0: real data only, probes attached
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.4596 | 0.6195 | 0.1598 |
+| roc_auc | 0.8990 | 0.9162 | 0.0171 |
+| recall_at_0.1pct_fpr | 0.2591 | 0.3495 | 0.0903 |
+| adversarial_probe_recall | 0.0000 | 0.0012 | 0.0012 |
+
+
+## v2 ledger — ieee_cis__smoke-20261211-010914-b8f7 (2026-12-11T01:09:14)
+
+Domain `ieee_cis__smoke`, feature set `full`, frozen time-based test n=45,000 (1,757 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.6166 (random 0.0390) · ROC-AUC 0.9151 · recall@0.1%FPR 0.3483
+
+What the system changed:
+- added 1,780 red-team training rows from rounds 1..1 and scored 8,086 frozen probe rows separately
+- adaptive loop round 1: bandit-targeted red-team batch added to training
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.4596 | 0.6166 | 0.1570 |
+| roc_auc | 0.8990 | 0.9151 | 0.0160 |
+| recall_at_0.1pct_fpr | 0.2591 | 0.3483 | 0.0892 |
+| adversarial_probe_recall | 0.0000 | 0.7994 | 0.7994 |
+
+
+## v2 ledger — ieee_cis__smoke-20261211-011135-3375 (2026-12-11T01:11:35)
+
+Domain `ieee_cis__smoke`, feature set `full`, frozen time-based test n=45,000 (1,757 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.6218 (random 0.0390) · ROC-AUC 0.9172 · recall@0.1%FPR 0.3421
+
+What the system changed:
+- added 3,480 red-team training rows from rounds 1..2 and scored 8,086 frozen probe rows separately
+- adaptive loop round 2: bandit-targeted red-team batch added to training
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.4596 | 0.6218 | 0.1622 |
+| roc_auc | 0.8990 | 0.9172 | 0.0181 |
+| recall_at_0.1pct_fpr | 0.2591 | 0.3421 | 0.0829 |
+| adversarial_probe_recall | 0.0000 | 0.8625 | 0.8625 |
+
+
+## v2 ledger — ieee_cis__smoke-20261211-011513-510a (2026-12-11T01:15:13)
+
+Domain `ieee_cis__smoke`, feature set `full`, frozen time-based test n=45,000 (1,757 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.6263 (random 0.0390) · ROC-AUC 0.9180 · recall@0.1%FPR 0.3460
+
+What the system changed:
+- added 5,249 red-team training rows from rounds 1..3 and scored 8,086 frozen probe rows separately
+- adaptive loop round 3: bandit-targeted red-team batch added to training
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.4596 | 0.6263 | 0.1667 |
+| roc_auc | 0.8990 | 0.9180 | 0.0190 |
+| recall_at_0.1pct_fpr | 0.2591 | 0.3460 | 0.0869 |
+| adversarial_probe_recall | 0.0000 | 0.8839 | 0.8839 |
+
+
+## v2 ledger — text__smoke-20261211-012024-9c8c (2026-12-11T01:20:24)
+
+Domain `text__smoke`, feature set `tfidf_lr`, frozen time-based test n=465 (300 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 1.0000 (random 0.6452) · ROC-AUC 1.0000 · recall@0.1%FPR 1.0000
+
+What the system changed:
+- added text red-team data: 1200 scams across urgency x link x channel x language cells and 800 hard legitimate look-alikes (held-out targets excluded)
+- trained on 1,888 of our own train-portion scam cases (held-out cells stay test-only)
+- thresholds calibrated per source: each test set uses the 1%-FPR threshold of its own validation slice
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.9981 | 1.0000 | 0.0019 |
+| roc_auc | 0.9856 | 1.0000 | 0.0144 |
+| recall_at_0.1pct_fpr | 0.1133 | 1.0000 | 0.8867 |
+| adversarial_probe_recall | 0.5467 | 1.0000 | 0.4533 |
+
+
+## v2 ledger — text__smoke-20261211-012232-470d (2026-12-11T01:22:32)
+
+Domain `text__smoke`, feature set `minilm_lr`, frozen time-based test n=465 (300 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.9236 (random 0.6452) · ROC-AUC 0.8484 · recall@0.1%FPR 0.5467
+
+What the system changed:
+- added text red-team data: 1200 scams across urgency x link x channel x language cells and 800 hard legitimate look-alikes (held-out targets excluded)
+- trained on 1,888 of our own train-portion scam cases (held-out cells stay test-only)
+- embedded 9,965 new texts with sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (cached)
+- embedded 2,077 new texts with sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (cached)
+- embedded 1,767 new texts with sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (cached)
+- embedded 274 new texts with sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (cached)
+- thresholds calibrated per source: each test set uses the 1%-FPR threshold of its own validation slice
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.9981 | 0.9236 | -0.0745 |
+| roc_auc | 0.9856 | 0.8484 | -0.1372 |
+| recall_at_0.1pct_fpr | 0.1133 | 0.5467 | 0.4333 |
+| adversarial_probe_recall | 0.5467 | 0.5467 | 0.0000 |
+
+
+## v2 ledger — text__smoke-20261211-012241-36ff (2026-12-11T01:22:41)
+
+Domain `text__smoke`, feature set `hybrid_lgbm`, frozen time-based test n=465 (300 positive). **test set differs from the champion's (different data range or --nrows); not comparable, champion kept**
+
+PR-AUC 0.9923 (random 0.6452) · ROC-AUC 0.9888 · recall@0.1%FPR 0.4967
+
+What the system changed:
+- added text red-team data: 1200 scams across urgency x link x channel x language cells and 800 hard legitimate look-alikes (held-out targets excluded)
+- trained on 1,888 of our own train-portion scam cases (held-out cells stay test-only)
+- thresholds calibrated per source: each test set uses the 1%-FPR threshold of its own validation slice
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.9981 | 0.9923 | -0.0058 |
+| roc_auc | 0.9856 | 0.9888 | 0.0032 |
+| recall_at_0.1pct_fpr | 0.1133 | 0.4967 | 0.3833 |
+| adversarial_probe_recall | 0.5467 | 0.5133 | -0.0333 |
+

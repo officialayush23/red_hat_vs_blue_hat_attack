@@ -1,0 +1,174 @@
+{
+ "run_id": "20261211-011516-voice__smoke-ceac63",
+ "kind": "smoke",
+ "domain": "voice__smoke",
+ "name": "wavlm-base-plus + layer-weighted MLP",
+ "model_family": "ssl_head",
+ "tags": [
+  "deepfake",
+  "voice"
+ ],
+ "status": "failed",
+ "started_at": "2026-12-11T01:15:16",
+ "ended_at": "2026-12-11T01:17:36",
+ "duration_s": 138.6,
+ "command": "python.exe D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\v2\\train_voice_v2.py --asvspoof-hf --compare-v1 --smoke --max-train 600 --max-val 300 --max-test 600 --max-itw 300",
+ "git": {
+  "commit": "552fd7b6",
+  "dirty": true
+ },
+ "env": {
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "machine": "AYUSH",
+  "cpu_count": 12,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "packages": {
+   "numpy": "1.26.4",
+   "pandas": "3.0.5",
+   "scikit-learn": "1.9.0",
+   "lightgbm": "4.7.0",
+   "xgboost": "3.2.0",
+   "catboost": "1.2.10",
+   "torch": "2.2.2+cu121",
+   "transformers": "5.0.0",
+   "librosa": "0.11.0",
+   "fastapi": "0.141.1"
+  },
+  "where": "laptop (AYUSH)"
+ },
+ "params": {
+  "encoder": "microsoft/wavlm-base-plus",
+  "max_seconds": 4.0,
+  "asvspoof_hf": true,
+  "max_train": 600,
+  "max_val": 300,
+  "max_test": 600,
+  "max_itw": 300,
+  "train_bona_frac": 0.3,
+  "no_own_train": false,
+  "augment": 0.5,
+  "epochs": 60,
+  "patience": 8,
+  "hidden": 256,
+  "dropout": 0.3,
+  "lr": 0.001,
+  "weight_decay": 0.001,
+  "batch_size": 128,
+  "embed_batch": 16,
+  "primary": null,
+  "compare_v1": true,
+  "custom": null,
+  "smoke": true,
+  "device": null
+ },
+ "data": {
+  "sources": [
+   {
+    "kind": "real",
+    "name": "ASVspoof 2019 LA / train",
+    "where": "huggingface (streamed)",
+    "rows": 600,
+    "fraud_rows": 579,
+    "fingerprint": "asvspoof2019la:train:600:0.3"
+   },
+   {
+    "kind": "real",
+    "name": "ASVspoof 2019 LA / validation",
+    "where": "huggingface (streamed)",
+    "rows": 300,
+    "fraud_rows": 225,
+    "fingerprint": "asvspoof2019la:validation:300:None"
+   },
+   {
+    "kind": "real",
+    "name": "ASVspoof 2019 LA / test",
+    "where": "huggingface (streamed)",
+    "rows": 600,
+    "fraud_rows": 542,
+    "fingerprint": "asvspoof2019la:test:600:None"
+   },
+   {
+    "kind": "own_generated",
+    "name": "FraudShield voice clones + bonafide",
+    "rows": 166,
+    "held_out_cells": [
+     "script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer"
+    ],
+    "fingerprint": "own_voice:166"
+   }
+  ],
+  "splits": {},
+  "features": [],
+  "preview": {},
+  "samples": {},
+  "notes": [
+   "Primary (registered, frozen) test set: asvspoof_eval. Thresholds are picked on the validation set (320 clips) and applied unchanged to every test set.",
+   "Held-out voice cells (never trained on): script_type=family_emergency|urgency=low|voice_characteristics=cloned_customer"
+  ]
+ },
+ "curves": {},
+ "metrics": {},
+ "changes": [
+  {
+   "at": "01:17:00",
+   "text": "telephony/modulation augmentation on 50% of training clips: telephone_8k, mulaw, noise, gain, modulation"
+  }
+ ],
+ "diff_vs_previous": {
+  "previous_run": "20261210-223852-voice__smoke-f4de31",
+  "params_changed": {
+   "embed_batch": [
+    8,
+    16
+   ],
+   "max_itw": [
+    3000,
+    300
+   ],
+   "compare_v1": [
+    false,
+    true
+   ],
+   "epochs": [
+    40,
+    60
+   ]
+  },
+  "features_added": [],
+  "features_removed": [],
+  "sources_added": [],
+  "sources_removed": [],
+  "metrics": {
+   "pr_auc": [
+    0.992954328091111,
+    null
+   ],
+   "roc_auc": [
+    0.9433770199770963,
+    null
+   ],
+   "eer": [
+    0.10707469143656956,
+    null
+   ],
+   "recall_at_0.1pct_fpr": [
+    0.7693726937269373,
+    null
+   ],
+   "recall_at_1pct_fpr": [
+    0.7693726937269373,
+    null
+   ],
+   "adversarial_recall": [
+    0.025,
+    null
+   ]
+  }
+ },
+ "artifacts": {},
+ "version_id": null,
+ "decision": null,
+ "error": "Traceback (most recent call last):\n  File \"D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\v2\\train_voice_v2.py\", line 414, in main\n    enc = Encoder(args.encoder, args.device)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\defend\\v2\\train_voice_v2.py\", line 187, in __init__\n    self.model = AutoModel.from_pretrained(model_id).to(self.device).eval()\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\red\\Lib\\site-packages\\transformers\\models\\auto\\auto_factory.py\", line 372, in from_pretrained\n    return model_class.from_pretrained(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\red\\Lib\\site-packages\\transformers\\modeling_utils.py\", line 4109, in from_pretrained\n    load_info = cls._load_pretrained_model(model, state_dict, checkpoint_files, load_config)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\red\\Lib\\site-packages\\transformers\\modeling_utils.py\", line 4226, in _load_pretrained_model\n    merged_state_dict.update(load_state_dict(ckpt_file))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\red\\Lib\\site-packages\\transformers\\modeling_utils.py\", line 341, in load_state_dict\n    check_torch_load_is_safe()\n  File \"D:\\GITHUB\\red_hat_vs_blue_hat_attack\\backend\\red\\Lib\\site-packages\\transformers\\utils\\import_utils.py\", line 1253, in check_torch_load_is_safe\n    raise ValueError(\nValueError: Due to a serious vulnerability issue in `torch.load`, even with `weights_only=True`, we now require users to upgrade torch to at least v2.6 in order to use the function. This version restriction does not apply when loading files with safetensors.\nSee the vulnerability report here https://nvd.nist.gov/vuln/detail/CVE-2025-32434\n",
+ "notes": []
+}

@@ -1,0 +1,8 @@
+[run] 20261211-010031-paysim__smoke-b4b342 · smoke · paysim__smoke · lightgbm / v1_equiv
+=== paysim / v1_equiv / lightgbm: 10 features | train 182,111 (141 fraud, 0 synthetic) | val 37,515 | test 80,374 | probes 0
+[200]	train's average_precision: 0.967121	val's average_precision: 0.62374
+[change] model family catboost -> lightgbm
+[change] feature set no_balance_artifacts -> v1_equiv
+[test] ROC-AUC 0.9403  PR-AUC 0.2418 (random 0.0003)  recall@0.1%FPR 0.3846  best_iter 86  2s
+[registry] paysim__smoke-20261211-010034-aea1: test set differs from the champion's (different data range or --nrows); not comparable, champion kept
+[run] 20261211-010031-paysim__smoke-b4b342 succeeded in 2.4s

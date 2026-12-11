@@ -1,0 +1,11 @@
+[run] 20261211-010318-ulb_card__smoke-880dbc · smoke · ulb_card__smoke · lightgbm / pca_only
+=== ulb_card / pca_only / lightgbm: 28 features | train 199,364 (384 fraud, 0 synthetic) | val 42,722 | test 42,721 | probes 0
+[200]	train's average_precision: 0.99841	val's average_precision: 0.858486
+[400]	train's average_precision: 1	val's average_precision: 0.858663
+[600]	train's average_precision: 1	val's average_precision: 0.859713
+[800]	train's average_precision: 1	val's average_precision: 0.861086
+[1000]	train's average_precision: 1	val's average_precision: 0.862112
+[change] feature set full -> pca_only
+[test] ROC-AUC 0.9809  PR-AUC 0.7661 (random 0.0012)  recall@0.1%FPR 0.7692  best_iter 889  14s
+[registry] ulb_card__smoke-20261211-010333-10b1: kept champion: PR-AUC -0.0004, recall@0.1%FPR +0.0192 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)
+[run] 20261211-010318-ulb_card__smoke-880dbc succeeded in 15.0s

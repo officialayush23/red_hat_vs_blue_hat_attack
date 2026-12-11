@@ -1,0 +1,7 @@
+[run] 20261211-004815-media-06c4dd · acquire · media · download media datasets
+[ok] asvspoof already in D:\GITHUB\red_hat_vs_blue_hat_attack\data\raw\voice\asvspoof2019_la
+[get] faces140k -> D:\GITHUB\red_hat_vs_blue_hat_attack\data\raw\faces_140k
+[change] downloaded faces140k: 140,003 files, 4.04 GB into data\raw\faces_140k
+[get] sms_spam -> D:\GITHUB\red_hat_vs_blue_hat_attack\data\raw\sms_spam
+[change] downloaded sms_spam: 1 files, 0.00 GB into data\raw\sms_spam
+[run] 20261211-004815-media-06c4dd succeeded in 715.6s

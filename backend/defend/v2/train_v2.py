@@ -176,8 +176,11 @@ def run_one(dom: domains.DomainData, feature_set: str, family: str, args) -> dic
         if dom.raw_preview is not None:
             run.preview("raw input rows", dom.raw_preview)
 
-        if y[va].sum() == 0 or y[te].sum() == 0:
-            raise SystemExit("validation or test period has no positives -- use more rows")
+        if len(va) == 0 or len(te) == 0 or y[va].sum() == 0 or y[te].sum() == 0:
+            # RuntimeError, not SystemExit: the run must be logged as FAILED with this reason
+            raise RuntimeError(f"split unusable: val {len(va):,} rows / {int(y[va].sum())} positives, "
+                               f"test {len(te):,} rows / {int(y[te].sum())} positives -- the time range is too "
+                               f"short (use more rows; --nrows now samples across the whole period)")
         base_params = domains.LGBM_PARAMS.get(dom.name, domains.LGBM_PARAMS["default"])
         t0 = time.time()
         predict, best, importance, save, used_params = FIT[family](

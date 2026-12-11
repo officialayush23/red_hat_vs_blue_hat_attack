@@ -1,0 +1,11 @@
+[run] 20261211-010400-elliptic__smoke-72c04f · smoke · elliptic__smoke · lightgbm / local_plus_graph
+=== elliptic / local_plus_graph / lightgbm: 115 features | train 26,905 (2,954 fraud, 0 synthetic) | val 2,989 | test 16,670 | probes 0
+[200]	train's average_precision: 0.999929	val's average_precision: 0.992403
+[400]	train's average_precision: 1	val's average_precision: 0.993525
+[600]	train's average_precision: 1	val's average_precision: 0.993976
+[800]	train's average_precision: 1	val's average_precision: 0.994138
+[1000]	train's average_precision: 1	val's average_precision: 0.994232
+[change] feature set full -> local_plus_graph
+[test] ROC-AUC 0.9288  PR-AUC 0.7950 (random 0.0650)  recall@0.1%FPR 0.6777  best_iter 916  9s
+[registry] elliptic__smoke-20261211-010409-03f8: kept champion: PR-AUC -0.0005, recall@0.1%FPR -0.0157 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)
+[run] 20261211-010400-elliptic__smoke-72c04f succeeded in 9.0s

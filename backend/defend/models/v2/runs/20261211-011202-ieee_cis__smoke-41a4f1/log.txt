@@ -1,0 +1,19 @@
+[run] 20261211-011202-ieee_cis__smoke-41a4f1 · smoke · ieee_cis__smoke · lightgbm / full
+=== ieee_cis / full / lightgbm: 448 features | train 215,249 (11,589 fraud, 5,249 synthetic) | val 45,000 | test 45,000 | probes 8,086
+[200]	train's average_precision: 0.977499	val's average_precision: 0.670704
+[400]	train's average_precision: 0.999275	val's average_precision: 0.681046
+[600]	train's average_precision: 0.999984	val's average_precision: 0.683001
+[800]	train's average_precision: 1	val's average_precision: 0.68469
+[1000]	train's average_precision: 1	val's average_precision: 0.687371
+[1200]	train's average_precision: 1	val's average_precision: 0.688008
+[1400]	train's average_precision: 1	val's average_precision: 0.688762
+[1600]	train's average_precision: 1	val's average_precision: 0.689819
+[1800]	train's average_precision: 1	val's average_precision: 0.690127
+[2000]	train's average_precision: 1	val's average_precision: 0.690267
+[2200]	train's average_precision: 1	val's average_precision: 0.690247
+[change] added 5,249 red-team training rows from rounds 1..3 and scored 8,086 frozen probe rows separately
+[change] adaptive loop round 3: bandit-targeted red-team batch added to training
+[test] ROC-AUC 0.9180  PR-AUC 0.6263 (random 0.0390)  recall@0.1%FPR 0.3460  best_iter 2061  176s
+   red-team probes @0.1%FPR: recall 0.884 (train cells 0.8785578747628083, held-out 0.9392655367231638)
+[registry] ieee_cis__smoke-20261211-011513-510a: test set differs from the champion's (different data range or --nrows); not comparable, champion kept
+[run] 20261211-011202-ieee_cis__smoke-41a4f1 succeeded in 189.4s

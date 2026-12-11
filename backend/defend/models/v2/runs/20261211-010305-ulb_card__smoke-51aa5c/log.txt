@@ -1,0 +1,9 @@
+[run] 20261211-010305-ulb_card__smoke-51aa5c · smoke · ulb_card__smoke · lightgbm / full
+=== ulb_card / full / lightgbm: 33 features | train 199,364 (384 fraud, 0 synthetic) | val 42,722 | test 42,721 | probes 0
+[200]	train's average_precision: 0.999346	val's average_precision: 0.850328
+[400]	train's average_precision: 1	val's average_precision: 0.853232
+[600]	train's average_precision: 1	val's average_precision: 0.855622
+[800]	train's average_precision: 1	val's average_precision: 0.85542
+[test] ROC-AUC 0.9823  PR-AUC 0.7666 (random 0.0012)  recall@0.1%FPR 0.7500  best_iter 610  10s
+[registry] ulb_card__smoke-20261211-010318-21f6: first version for this domain
+[run] 20261211-010305-ulb_card__smoke-51aa5c succeeded in 11.1s

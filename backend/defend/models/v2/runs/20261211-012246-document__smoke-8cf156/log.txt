@@ -1,0 +1,23 @@
+[run] 20261211-012246-document__smoke-8cf156 · smoke · document__smoke · forensics_lgbm+content (invoice tampering)
+   features 50/62
+[change] vendor master built from 62 TRAINING-split genuine invoices: 10 beneficiaries, 56 accounts on file
+train 150 val 86 test 150; computing features ...
+   features 50/150
+   features 100/150
+   features 150/150
+   features 50/86
+   features 50/150
+   features 100/150
+   features 150/150
+   features 50/150
+   features 100/150
+   features 150/150
+   features 50/150
+   features 100/150
+[run] FAILED: OpenCV(4.10.0) D:\a\opencv-python\opencv-python\opencv\modules\objdetect\src\qrcode.cpp:2951: error: (-2:Unspecified error) in function 'class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl cv::ImplContour::decode(const class cv::_InputArray &,const class cv::_InputArray &,const class cv::_OutputArray &) const'
+> Invalid QR code source points (expected: 'contourArea(src_points) > 0.0'), where
+>     'contourArea(src_points)' is 0
+> must be greater than
+>     '0.0' is 0
+
+[run] 20261211-012246-document__smoke-8cf156 failed in 1578.6s
