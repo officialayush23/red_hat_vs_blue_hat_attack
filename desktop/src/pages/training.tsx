@@ -14,6 +14,10 @@ const FEATURE_SETS: Record<string, string[]> = {
   ibm_aml: ["full", "no_account_history"],
 }
 
+// datasets this form trains (train_v2.py). Voice, face, text, document, KYC and the graph
+// transformers are trained in the "Deepfake and media detectors" card below.
+const TABULAR_TRAIN = ["behaviour", "paysim", "ieee_cis", "ulb_card", "baf", "elliptic", "ibm_aml"]
+
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return <label className="flex flex-col gap-1.5 text-[13px]"><span className="text-ink-3">{label}</span>{children}</label>
 }
@@ -61,11 +65,11 @@ export function TrainingPage() {
       <ErrorNote error={datasets.error} />
       {err ? <Note tone="warn">{err}</Note> : null}
       <div className="grid gap-(--space-grid) xl:grid-cols-2">
-        <Card title="Train one dataset" subtitle="Leave the feature set empty to run every ablation for that dataset.">
+        <Card title="Train one dataset" subtitle="Transaction datasets. Leave the feature set empty to run every ablation. Voice, face, text, documents, video-KYC and the graph transformer are in the Deepfake and media card below.">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Dataset">
               <select className={inputCls} value={domain} onChange={(e) => { setDomain(e.target.value); setFs("") }}>
-                {Object.keys(DOMAIN_LABEL).map((d) => <option key={d} value={d} disabled={!present.has(d)}>{DOMAIN_LABEL[d]}{present.has(d) ? "" : " (not downloaded)"}</option>)}
+                {TABULAR_TRAIN.map((d) => <option key={d} value={d} disabled={!present.has(d)}>{DOMAIN_LABEL[d]}{present.has(d) ? "" : d === "behaviour" ? " (generate it first: Red team)" : " (not downloaded)"}</option>)}
               </select>
             </Field>
             <Field label="Feature set">

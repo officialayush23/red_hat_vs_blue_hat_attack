@@ -87,11 +87,9 @@ export function EpisodesPage() {
 export function SystemPage() {
   const { state, version, ping } = useEngine()
   const [msg, setMsg] = React.useState<string>()
-  const [ollama, setOllama] = React.useState<{ ok: boolean; models: string[] }>()
-  React.useEffect(() => {
-    fetch("http://127.0.0.1:11434/api/tags").then((r) => r.json()).then((j) => setOllama({ ok: true, models: (j.models ?? []).map((m: { name: string }) => m.name) }))
-      .catch(() => setOllama({ ok: false, models: [] }))
-  }, [])
+  // asked through the engine: the app window itself is blocked from calling Ollama directly (CORS)
+  const llm = useApi<{ ok: boolean; models: string[]; model: string | null; host: string; error: string | null }>("/v2/llm/status", 8000)
+  const ollama = llm.data
   const [api, setApi] = React.useState(API_BASE)
   const ws = WORKSPACES.system
   return (
@@ -112,8 +110,8 @@ export function SystemPage() {
         </Card>
         <Card title="Local language model (Ollama)" subtitle="Used only by the evidence-locked investigator. Models live on D:.">
           {ollama?.ok ? (
-            <div className="flex flex-wrap gap-2">{ollama.models.length ? ollama.models.map((m) => <Chip key={m} tone="pass">{m}</Chip>) : <Chip tone="review">Running, no models pulled</Chip>}</div>
-          ) : <Note tone="warn">Ollama is not running. Install it to D:\Ollama, set OLLAMA_MODELS=D:\Ollama\models, then <span className="ee-mono">ollama pull qwen2.5:1.5b</span>.</Note>}
+            <div className="flex flex-wrap gap-2">{ollama.models.length ? ollama.models.map((m) => <Chip key={m} tone={m === ollama.model ? "pass" : "nc"}>{m}{m === ollama.model ? " · in use" : ""}</Chip>) : <Chip tone="review">Running, no models pulled: ollama pull qwen2.5:1.5b</Chip>}</div>
+          ) : <Note tone="warn">The engine cannot reach Ollama at {ollama?.host ?? "127.0.0.1:11434"} ({ollama?.error ?? "checking"}). Start the Ollama app (or run <span className="ee-mono">ollama serve</span>). Install it to D:\Ollama, set OLLAMA_MODELS=D:\Ollama\models, then <span className="ee-mono">ollama pull qwen2.5:1.5b</span>.</Note>}
         </Card>
       </div>
     </>

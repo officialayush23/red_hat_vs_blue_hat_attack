@@ -240,11 +240,35 @@ def _numbers(text: str) -> set[str]:
     return {n.lstrip("+-").rstrip(".").lstrip("0") or "0" for n in re.findall(r"[-+]?\d[\d,]*\.?\d*", text.replace(",", ""))}
 
 
-def _ollama(prompt: str, timeout: float = 120.0) -> tuple[str | None, str | None]:
+def _host() -> str:
     host = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
+    if host.startswith("0.0.0.0"):
+        host = host.replace("0.0.0.0", "127.0.0.1")
     if not host.startswith("http"):
         host = "http://" + host
-    model = os.environ.get("FS_LLM_MODEL", "qwen2.5:1.5b")
+    return host.replace("//0.0.0.0", "//127.0.0.1")
+
+
+def llm_status() -> dict:
+    """Is Ollama reachable from the engine, which models are pulled, which one we will use."""
+    host = _host()
+    try:
+        with urllib.request.urlopen(host + "/api/tags", timeout=4) as r:
+            models = [m["name"] for m in json.loads(r.read().decode()).get("models", [])]
+    except Exception as e:
+        why = "Ollama is not running: open the Ollama app or run  ollama serve" if "refused" in str(e).lower() else f"{type(e).__name__}: {e}"
+        return {"ok": False, "host": host, "models": [], "model": None, "error": why}
+    want = os.environ.get("FS_LLM_MODEL", "qwen2.5:1.5b")
+    model = want if want in models else next((m for m in models if m.startswith(want.split(":")[0])), models[0] if models else None)
+    return {"ok": True, "host": host, "models": models, "model": model,
+            "error": None if model else "Ollama runs but no model is pulled: run  ollama pull qwen2.5:1.5b"}
+
+
+def _ollama(prompt: str, timeout: float = 180.0) -> tuple[str | None, str | None]:
+    st = llm_status()
+    if not st["ok"] or not st["model"]:
+        return None, st["error"]
+    host, model = st["host"], st["model"]
     try:
         req = urllib.request.Request(host + "/api/generate", data=json.dumps(
             {"model": model, "prompt": prompt, "stream": False, "options": {"temperature": 0.1, "num_predict": 700}}).encode(),

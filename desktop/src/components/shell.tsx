@@ -158,13 +158,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <TopBar />
           <ScopeBanner />
           <div className="mx-auto flex max-w-[1600px] flex-col gap-(--space-section) px-(--space-content-x) pt-(--space-content-y) pb-12">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={loc.pathname} className="flex flex-col gap-(--space-section)"
-                initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -4 }}
-                transition={{ duration: 0.22, ease: [0.22, 0.9, 0.3, 1] }}>
-                {children}
-              </motion.div>
-            </AnimatePresence>
+            <div key={loc.pathname} className="flex flex-col gap-(--space-section)">
+              {children}
+            </div>
           </div>
         </main>
       </div>

@@ -149,6 +149,9 @@ def datasets():
         p = REPO / "data" / "generated" / d
         out.append({"domain": d, "label": label, "present": p.exists(),
                     "files": [{"name": f"{sum(1 for _ in p.rglob('*.json'))} cases", "bytes": sum(f.stat().st_size for f in p.rglob('*') if f.is_file())}] if p.exists() else []})
+    beh = REPO / "data" / "generated" / "behaviour_v2" / "transactions.parquet"
+    out.append({"domain": "behaviour", "label": "Behaviour red-team customer histories (generated on this PC)", "present": beh.exists(),
+                "files": [{"name": beh.name, "bytes": beh.stat().st_size}] if beh.exists() else []})
     syn = REPO / "data" / "generated" / "redteam_v2"
     out.append({"domain": "redteam_v2", "label": "Red-team synthetic attacks (v2)", "present": syn.exists(),
                 "files": [{"name": str(f.relative_to(syn)), "bytes": f.stat().st_size}
@@ -762,3 +765,22 @@ def run_context(run_id: str):
             "decision": r.get("decision"), "registry_domain": reg_key, "pipeline_stage": stage, "story_step": step,
             "has_episodes": (RUNS / run_id / "episodes.json").exists(), "is_adaptive": r.get("kind") == "adaptive",
             "history": r.get("history"), "miss_analysis": r.get("miss_analysis")}
+
+
+# ------------------------------------------------------------------ local LLM + investigator
+@router.get("/llm/status")
+def llm_status_route():
+    """Checked by the ENGINE (no browser CORS issue): is Ollama up, which models, which one is used."""
+    from improvement_story import llm_status
+    return llm_status()
+
+
+@router.get("/runs/{run_id}/episodes/{scenario_id}/investigate")
+def investigate_episode(run_id: str, scenario_id: str):
+    from investigator import investigate
+    if ".." in run_id or not (RUNS / run_id / "episodes.json").exists():
+        raise HTTPException(404, "this run has no episodes")
+    try:
+        return investigate(run_id, scenario_id)
+    except KeyError:
+        raise HTTPException(404, "unknown episode")

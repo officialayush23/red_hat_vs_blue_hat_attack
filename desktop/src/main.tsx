@@ -8,13 +8,13 @@ import { DashboardPage } from "@/pages/dashboard"
 import { ModelLabPage } from "@/pages/model-lab"
 import { TrainingPage } from "@/pages/training"
 import { AdaptiveLoopPage, BlindSpotPage } from "@/pages/redteam"
-import { DatasetsPage, DetectorsPage, EpisodesPage, SystemPage } from "@/pages/other"
+import { DatasetsPage, DetectorsPage, SystemPage } from "@/pages/other"
 import { RunDetailPage, RunsPage } from "@/pages/runs"
 import { DataPickerPage } from "@/pages/data-picker"
 import { PipelinePage } from "@/pages/pipeline"
 import { AuditPage, ImprovementPage } from "@/pages/audit"
 import { CoveragePage } from "@/pages/coverage"
-import { SimulationsPage } from "@/pages/simulations"
+import { ScamEpisodesPage, SimulationsPage } from "@/pages/simulations"
 
 if (localStorage.getItem("fs.theme") === "dark") document.documentElement.classList.add("dark")
 
@@ -37,7 +37,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           <Route path="/detectors" element={<DetectorsPage />} />
           <Route path="/loop" element={<AdaptiveLoopPage />} />
           <Route path="/blindspots" element={<BlindSpotPage />} />
-          <Route path="/episodes" element={<EpisodesPage />} />
+          <Route path="/episodes" element={<ScamEpisodesPage />} />
           <Route path="/data" element={<DatasetsPage />} />
           <Route path="/system" element={<SystemPage />} />
           <Route path="*" element={<DashboardPage />} />

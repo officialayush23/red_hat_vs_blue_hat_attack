@@ -1,11 +1,11 @@
 import * as React from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { motion, AnimatePresence } from "motion/react"
-import { PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon, SwordIcon, ShieldIcon, ArrowRightIcon } from "lucide-react"
+import { SparklesIcon, PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon, SwordIcon, ShieldIcon, ArrowRightIcon } from "lucide-react"
 
 import { Button, Card, Chip, Empty, ErrorNote, Note, PageHeader, Segmented, Skeleton, cn, type Tone } from "@/components/ui"
 import { WORKSPACES } from "@/components/shell"
-import { domainLabel, pct, useApi } from "@/lib/api"
+import { api, domainLabel, pct, useApi } from "@/lib/api"
 import { useScope, type AdaptiveRound } from "@/lib/scope"
 
 /* ------------------------------------------------------------------ types */
@@ -65,6 +65,42 @@ export function SimulationsPage() {
                   <span className="text-[13px] font-medium">{s.name}</span>
                   <span className="text-xs text-ink-3">{domainLabel(s.domain)} · {s.started_at?.replace("T", " ").slice(0, 16)}</span>
                   <span className="ml-auto text-xs text-ink-2">{s.n_episodes ? `${s.n_episodes} attack chains` : ""}{s.rounds ? `${s.rounds} rounds` : ""}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </Card>
+      )}
+    </>
+  )
+}
+
+/* ================================================== scam episodes (investigate) */
+export function ScamEpisodesPage() {
+  const ws = WORKSPACES.investigate
+  const { runId, ctx, setRun } = useScope()
+  const sims = useApi<SimRun[]>("/v2/simulations", 15000)
+  const llm = useApi<{ ok: boolean; model: string | null; models: string[]; error: string | null }>("/v2/llm/status", 10000)
+  const scored = (sims.data ?? []).filter((s) => s.has_episodes && s.kind !== "redteam")
+  return (
+    <>
+      <PageHeader eyebrow={ws.heading} color={ws.color} title="Scam episodes"
+        subtitle="One attack = one episode: every step of the chain with the detector's verdict, and a case report written by the local model from the recorded facts only." />
+      <div className="flex flex-wrap items-center gap-2 text-[13px]">
+        <span className="text-ink-3">Investigator:</span>
+        {llm.data?.ok && llm.data.model ? <Chip tone="pass">Ollama · {llm.data.model}</Chip> : <Chip tone="review">{llm.data?.error ?? "checking Ollama…"}</Chip>}
+        {llm.data && !llm.data.model ? <span className="text-xs text-ink-3">Reports fall back to the rule-based text until a model answers.</span> : null}
+      </div>
+      <Note>Episodes are behaviour chains (card fraud, account takeover, synthetic identity, mule networks). SMS, call and document steps join an episode once the cross-modal episode generator exists; that part is not built yet.</Note>
+      {runId && ctx?.has_episodes && ctx.kind !== "redteam" ? <EpisodeReplay runId={runId} /> : (
+        <Card title="Pick a scored run" subtitle="Behaviour trainings save their test-period attack chains with the detector's score per step.">
+          {sims.loading ? <Skeleton className="h-40" /> : !scored.length ? <Empty>No scored episodes yet. Run: setup_and_run.ps1 -Only behaviour -Force</Empty> : (
+            <div className="divide-y divide-(--line)">
+              {scored.map((s) => (
+                <button key={s.run_id} onClick={() => setRun(s.run_id)} className="flex w-full flex-wrap items-center gap-3 px-2 py-3 text-left hover:bg-(--row-hover)">
+                  <Chip tone="blue">{s.kind}</Chip><span className="text-[13px] font-medium">{s.name}</span>
+                  <span className="text-xs text-ink-3">{s.started_at?.replace("T", " ").slice(0, 16)}</span>
+                  <span className="ml-auto text-xs text-ink-2">{s.n_episodes} chains</span>
                 </button>
               ))}
             </div>
@@ -156,7 +192,7 @@ export function EpisodeReplay({ runId }: { runId: string }) {
             ))}
           </div>
         </Card>
-        {cur ? <EpisodeView key={cur.scenario_id} e={cur} threshold={f.data.threshold} /> : <Empty>Pick a chain.</Empty>}
+        {cur ? <EpisodeView key={cur.scenario_id} e={cur} threshold={f.data.threshold} runId={runId} /> : <Empty>Pick a chain.</Empty>}
       </div>
     </>
   )
@@ -166,7 +202,7 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: "pa
   return <div className="rounded-3xl bg-card p-4"><div className="text-xs text-ink-3">{label}</div><div className={cn("mt-1 text-2xl font-semibold tabular-nums", tone === "pass" && "text-pass", tone === "fail" && "text-fail")}>{value}</div></div>
 }
 
-function EpisodeView({ e, threshold }: { e: Episode; threshold: number | null }) {
+function EpisodeView({ e, threshold, runId }: { e: Episode; threshold: number | null; runId: string }) {
   const [pos, setPos] = React.useState(e.steps.length)       // how many steps are revealed
   const [playing, setPlaying] = React.useState(false)
   React.useEffect(() => {
@@ -192,6 +228,7 @@ function EpisodeView({ e, threshold }: { e: Episode; threshold: number | null })
           <span className="ml-2 text-xs text-ink-3">step {pos} of {e.steps.length}</span>
         </div>
       </Card>
+      <CaseReport runId={runId} sid={e.scenario_id} />
       <Card title="Step by step" subtitle={`Left: what the red team did. Right: the blue team's score for that step${threshold != null ? ` (flag at ≥ ${threshold.toFixed(4)})` : ""}.`}>
         <ol className="space-y-2">
           <AnimatePresence initial={false}>
@@ -201,6 +238,31 @@ function EpisodeView({ e, threshold }: { e: Episode; threshold: number | null })
         {!shown.length ? <Empty>Press Replay.</Empty> : null}
       </Card>
     </div>
+  )
+}
+
+interface Report { source: "llm" | "rules"; text: string; model?: string; llm_unavailable?: string; llm_rejected?: string }
+function CaseReport({ runId, sid }: { runId: string; sid: string }) {
+  const [r, setR] = React.useState<Report>()
+  const [busy, setBusy] = React.useState(false)
+  const [err, setErr] = React.useState<string>()
+  const go = async () => {
+    setBusy(true); setErr(undefined)
+    try { setR(await api<Report>(`/v2/runs/${runId}/episodes/${encodeURIComponent(sid)}/investigate`)) } catch (x) { setErr((x as Error).message) } finally { setBusy(false) }
+  }
+  return (
+    <Card title="Case report" subtitle="Written by the local model from this chain's recorded facts only. It never scores or decides; if it invents a number, its text is discarded."
+      actions={<Button size="sm" onClick={go} disabled={busy}><SparklesIcon />{busy ? "Writing… (first call loads the model)" : r ? "Write again" : "Write case report"}</Button>}>
+      {err ? <Note tone="warn">{err}</Note> : null}
+      {r ? (<>
+        <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
+          <Chip tone={r.source === "llm" ? "pass" : "nc"}>{r.source === "llm" ? `local LLM · ${r.model}` : "rule-based (from the records)"}</Chip>
+          {r.llm_unavailable ? <span className="text-ink-3">Ollama: {r.llm_unavailable}</span> : null}
+          {r.llm_rejected ? <span className="text-review">{r.llm_rejected}</span> : null}
+        </div>
+        <pre className="text-[13px] leading-relaxed whitespace-pre-wrap font-[inherit]">{r.text}</pre>
+      </>) : !err ? <p className="text-[13px] text-ink-3">Press the button to have the investigator write up this chain.</p> : null}
+    </Card>
   )
 }
 
