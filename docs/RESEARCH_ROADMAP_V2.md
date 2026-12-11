@@ -302,3 +302,14 @@ streams the episode timeline live.
   - **Finding:** harder variants of the *seen* cells help the unseen one only a little. The likely missing signal is the attacker's device/location behaving like the victim's while the payee is new, i.e. features about the payee (new, just added, then the target of a ramp).
 - **Registry fix:** when the data itself changes (different source fingerprints), the first version on the new test set starts a new lineage, labelled as a new baseline, not an improvement. Before this, a regenerated dataset could never be promoted again.
 - **`build_app.ps1`:** stops the running app, deletes old installers and exes (`dist_app`, bundle, old exe, web build), rebuilds and copies one installer plus `FraudShield.exe`. The app version is bumped to 0.3.0.
+
+## Pass 11 (2026-12-11): time-unit bug, and graph-pattern trees beat our GNN on IBM AML
+
+- **Bug:** pandas 3 parses datetimes as `datetime64[us]`, so `.astype("int64") // 10**9` gave thousandths of a second. IBM AML's 18 days collapsed into ~25 minutes. This affected everything time-based on IBM AML: hour features, 1-day graph windows, the GNN's lookback and temporal decay, and red-team placement. Fixed with `common.epoch_seconds()` in `domains.py` and `train_gnn_v2.py`. **All IBM AML results before this fix are invalid**, including the first full GNN run (test PR-AUC 0.636, minority F1 0.661) and its LightGBM baseline (test ROC-AUC 0.49).
+- **Second cause of the 0.49:** all-history counts (`src_out_n` etc.) drift: train ROC-AUC 0.48 vs test 0.30, and the medians differ 5×. IBM HI-Small's test period also has 2.3× the fraud rate of training (1.77 vs 0.76 per mille). The GNN-script baseline now uses windowed graph patterns + behaviour drift instead.
+- **Graph-pattern trees on HI-Small (fixed time, chronological 60/20/20, cloud CPU, single run):**
+  - LightGBM, no class weighting, 31 leaves, min_child_samples 200, λ 5: validation PR-AUC 0.599, **test PR-AUC 0.711, ROC-AUC 0.990, minority F1 0.708** at the validation-best-F1 threshold.
+  - With scale_pos_weight 5: test PR-AUC 0.618, F1 0.661. With 50: early-stopped at iteration 2, test PR-AUC 0.48.
+  - Literature on the same protocol (different code): GFP + XGBoost 64.8 (Blanuša et al.), Multi-FraudGT 76.1 (Lin et al.).
+  - The GNN must be rerun with the time fix before the two can be compared.
+- **Behaviour adaptive loop on the laptop** (3,000 customers): held-out recall 0.911 → 0.919 → 0.921 → 0.919; the weakest cell (account takeover, trusted location, gradual ramp) 64.8% → 68.9% → 68.0%. The gains are small and not promoted.

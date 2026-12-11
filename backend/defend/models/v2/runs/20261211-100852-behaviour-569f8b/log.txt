@@ -1,0 +1,4 @@
+[run] 20261211-100852-behaviour-569f8b · redteam · behaviour · behaviour red team: adaptive round 1
+[change] adaptive round 1: 60 scenarios in 6 targeted cells (evasion levels [0.25]), training period only
+wrote D:\GITHUB\red_hat_vs_blue_hat_attack\data\generated\behaviour_v2\extra_round_1.parquet: 926 rows, 337 fraud
+[run] 20261211-100852-behaviour-569f8b succeeded in 0.2s

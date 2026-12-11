@@ -1825,3 +1825,52 @@ What the system changed:
 | roc_auc | 0.9872 | 0.9863 | -0.0009 |
 | recall_at_0.1pct_fpr | 0.6932 | 0.6771 | -0.0161 |
 
+
+## v2 ledger — behaviour-20261211-100849-8c88 (2026-12-11T10:08:49)
+
+Domain `behaviour`, feature set `full`, frozen time-based test n=69,445 (1,441 positive). **first version for this domain**
+
+PR-AUC 0.9945 (random 0.0208) · ROC-AUC 0.9998 · recall@0.1%FPR 0.9695
+
+
+## v2 ledger — behaviour-20261211-100914-8216 (2026-12-11T10:09:15)
+
+Domain `behaviour`, feature set `full`, frozen time-based test n=69,445 (1,441 positive). **kept champion: PR-AUC +0.0005, recall@0.1%FPR +0.0028, adversarial-probe recall +0.0083 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)**
+
+PR-AUC 0.9950 (random 0.0208) · ROC-AUC 0.9998 · recall@0.1%FPR 0.9722
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.9945 | 0.9950 | 0.0005 |
+| roc_auc | 0.9998 | 0.9998 | 0.0000 |
+| recall_at_0.1pct_fpr | 0.9695 | 0.9722 | 0.0028 |
+| adversarial_probe_recall | 0.9112 | 0.9194 | 0.0083 |
+
+
+## v2 ledger — behaviour-20261211-100940-4f01 (2026-12-11T10:09:40)
+
+Domain `behaviour`, feature set `full`, frozen time-based test n=69,445 (1,441 positive). **kept champion: PR-AUC +0.0001, recall@0.1%FPR +0.0042, adversarial-probe recall +0.0103 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)**
+
+PR-AUC 0.9946 (random 0.0208) · ROC-AUC 0.9998 · recall@0.1%FPR 0.9736
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.9945 | 0.9946 | 0.0001 |
+| roc_auc | 0.9998 | 0.9998 | 0.0000 |
+| recall_at_0.1pct_fpr | 0.9695 | 0.9736 | 0.0042 |
+| adversarial_probe_recall | 0.9112 | 0.9215 | 0.0103 |
+
+
+## v2 ledger — behaviour-20261211-101007-b533 (2026-12-11T10:10:07)
+
+Domain `behaviour`, feature set `full`, frozen time-based test n=69,445 (1,441 positive). **kept champion: PR-AUC -0.0011, recall@0.1%FPR +0.0035, adversarial-probe recall +0.0083 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)**
+
+PR-AUC 0.9934 (random 0.0208) · ROC-AUC 0.9998 · recall@0.1%FPR 0.9729
+
+| Metric | Champion | This run | Δ |
+|---|---:|---:|---:|
+| pr_auc | 0.9945 | 0.9934 | -0.0011 |
+| roc_auc | 0.9998 | 0.9998 | -0.0000 |
+| recall_at_0.1pct_fpr | 0.9695 | 0.9729 | 0.0035 |
+| adversarial_probe_recall | 0.9112 | 0.9194 | 0.0083 |
+

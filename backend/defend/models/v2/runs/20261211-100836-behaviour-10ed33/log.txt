@@ -1,0 +1,7 @@
+[run] 20261211-100836-behaviour-10ed33 · train · behaviour · lightgbm / full
+=== behaviour / full / lightgbm: 55 features | train 257,930 (4,055 fraud, 0 synthetic) | val 68,218 | test 69,445 | probes 0
+[200]	train's average_precision: 1	val's average_precision: 0.99967
+[test] ROC-AUC 0.9998  PR-AUC 0.9945 (random 0.0208)  recall@0.1%FPR 0.9695  best_iter 179  8s
+   red-team probes @0.1%FPR: recall 0.911 (train cells None, held-out 0.9111570247933884)
+[registry] behaviour-20261211-100849-8c88: first version for this domain
+[run] 20261211-100836-behaviour-10ed33 succeeded in 10.0s

@@ -19418,5 +19418,2070 @@
         "status": "challenger"
       }
     ]
+  },
+  "behaviour": {
+    "champion": "behaviour-20261211-100849-8c88",
+    "versions": [
+      {
+        "version_id": "behaviour-20261211-100849-8c88",
+        "domain": "behaviour",
+        "dataset_domain": "behaviour",
+        "smoke": false,
+        "run_id": "20261211-100836-behaviour-10ed33",
+        "model_family": "lightgbm",
+        "feature_set": "full",
+        "created_at": "2026-12-11T10:08:49",
+        "sources": [
+          {
+            "kind": "synthetic",
+            "name": "behaviour red team v2 (data/generated/behaviour_v2)",
+            "rows": 395593,
+            "fraud_rows": 6475
+          }
+        ],
+        "features": [
+          "log_amount",
+          "hour",
+          "weekday",
+          "txn_type",
+          "channel",
+          "country",
+          "merchant_category",
+          "foreign",
+          "new_device_for_customer",
+          "new_beneficiary_for_customer",
+          "new_country_for_customer",
+          "new_city_for_customer",
+          "customer_devices_so_far",
+          "customer_n_prev",
+          "customer_age_s",
+          "device_customers_so_far",
+          "beneficiary_payers_so_far",
+          "beneficiary_n_prev",
+          "beneficiary_age_s",
+          "g_src_fanout_w",
+          "g_src_fanin_w",
+          "g_dst_fanin_w",
+          "g_dst_fanout_w",
+          "g_src_gather_scatter",
+          "g_dst_gather_scatter",
+          "g_scatter_gather_paths",
+          "g_cycle2",
+          "g_cycle3",
+          "g_src_out_sum_w",
+          "g_src_out_mean_w",
+          "g_src_out_max_w",
+          "g_dst_in_sum_w",
+          "g_dst_in_mean_w",
+          "g_src_in_sum_w",
+          "g_passthrough_ratio",
+          "g_secs_since_src_received",
+          "g_amt_over_src_out_mean_w",
+          "d_amount_drift",
+          "d_regime_shift",
+          "d_own_amount_z",
+          "d_log_gap",
+          "d_gap_vs_usual",
+          "d_velocity_shift",
+          "d_hour_deviation",
+          "d_n_prior",
+          "d_new_counterparty",
+          "r_amount_drift",
+          "r_regime_shift",
+          "r_own_amount_z",
+          "r_log_gap",
+          "r_gap_vs_usual",
+          "r_velocity_shift",
+          "r_hour_deviation",
+          "r_n_prior",
+          "r_new_counterparty"
+        ],
+        "params": {
+          "objective": "binary",
+          "learning_rate": 0.05,
+          "num_leaves": 63,
+          "min_child_samples": 100,
+          "feature_fraction": 0.8,
+          "bagging_fraction": 0.8,
+          "bagging_freq": 1,
+          "lambda_l2": 1.0,
+          "max_bin": 255,
+          "verbose": -1,
+          "seed": 42,
+          "metric": "average_precision",
+          "num_threads": 0
+        },
+        "n_train": 257930,
+        "n_train_fraud": 4055,
+        "n_synthetic_train": 0,
+        "n_val": 68218,
+        "best_iteration": 179,
+        "train_seconds": 7.9,
+        "test_fingerprint": {
+          "n": 69445,
+          "n_pos": 1441,
+          "t_min": 6480000.459490403,
+          "t_max": 7775854.36891079
+        },
+        "time_cutoffs": [
+          5184000.0,
+          6480000.0
+        ],
+        "test": {
+          "n_test": 69445,
+          "n_test_positive": 1441,
+          "test_fraud_rate": 0.020750233998128014,
+          "roc_auc": 0.9998405816925247,
+          "pr_auc": 0.994519739109008,
+          "brier_calibrated": 0.001353441940517608,
+          "pr_auc_random_baseline": 0.020750233998128014,
+          "operating_points": {
+            "best_f1_on_val": {
+              "threshold": 0.2963067987000811,
+              "precision": 0.9962602842183994,
+              "recall": 0.9243580846634282,
+              "f1": 0.958963282937365,
+              "false_positive_rate": 7.352508675960238e-05,
+              "tp": 1332,
+              "fp": 5,
+              "fn": 109,
+              "tn": 67999
+            },
+            "fpr_1pct_on_val": {
+              "threshold": 0.00014211510929177645,
+              "precision": 0.6914175506268081,
+              "recall": 0.9951422623178349,
+              "f1": 0.815931721194879,
+              "false_positive_rate": 0.009411211105229104,
+              "tp": 1434,
+              "fp": 640,
+              "fn": 7,
+              "tn": 67364
+            },
+            "fpr_0.1pct_on_val": {
+              "threshold": 0.006976997622405046,
+              "precision": 0.9601374570446736,
+              "recall": 0.9694656488549618,
+              "f1": 0.9647790055248618,
+              "false_positive_rate": 0.0008528910064113875,
+              "tp": 1397,
+              "fp": 58,
+              "fn": 44,
+              "tn": 67946
+            }
+          }
+        },
+        "segment_axis": "attack family | cell",
+        "segments": {
+          "account_takeover | location=trusted|velocity=high": {
+            "n_fraud": 26,
+            "recall": 0.9615384615384616
+          },
+          "mule_network | hop_count=4_plus|shared_device=yes|timing_gaps=long_irregular": {
+            "n_fraud": 47,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 14,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=4_plus|shared_device=yes|timing_gaps=short": {
+            "n_fraud": 86,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 33,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=4_plus|shared_device=no|timing_gaps=long_irregular [held-out]": {
+            "n_fraud": 209,
+            "recall": 1.0
+          },
+          "synthetic_identity | behavior_pattern=gradual_ramp_relationship_building": {
+            "n_fraud": 3,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=no|timing_gaps=short": {
+            "n_fraud": 38,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=normal|velocity=high": {
+            "n_fraud": 23,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 10,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=no|timing_gaps=long_irregular": {
+            "n_fraud": 21,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=business_hours|velocity=low [held-out]": {
+            "n_fraud": 17,
+            "recall": 1.0
+          },
+          "account_takeover | location=new|velocity=gradual_ramp": {
+            "n_fraud": 30,
+            "recall": 1.0
+          },
+          "account_takeover | location=trusted|velocity=gradual_ramp [held-out]": {
+            "n_fraud": 122,
+            "recall": 0.6475409836065574
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=low [held-out]": {
+            "n_fraud": 21,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 17,
+            "recall": 1.0
+          },
+          "synthetic_identity | behavior_pattern=normal_then_abnormal [held-out]": {
+            "n_fraud": 115,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=normal|velocity=high": {
+            "n_fraud": 11,
+            "recall": 1.0
+          },
+          "account_takeover | location=new|velocity=high": {
+            "n_fraud": 14,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 10,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 16,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=normal|velocity=high": {
+            "n_fraud": 77,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=normal|velocity=low": {
+            "n_fraud": 5,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 19,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 13,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=normal|velocity=high": {
+            "n_fraud": 17,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=yes|timing_gaps=short": {
+            "n_fraud": 23,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 10,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 12,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=normal|velocity=high": {
+            "n_fraud": 33,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 3,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 8,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=yes|timing_gaps=long_irregular": {
+            "n_fraud": 34,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 31,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 26,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 12,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 19,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 1,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 20,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=normal|velocity=low": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 8,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 25,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 1,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=normal|velocity=low": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 23,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 26,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=normal|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=normal|velocity=low": {
+            "n_fraud": 5,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 3,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 9,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 15,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=4_plus|shared_device=no|timing_gaps=short": {
+            "n_fraud": 12,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=high": {
+            "n_fraud": 14,
+            "recall": 1.0
+          }
+        },
+        "adversarial": {
+          "threshold": "fpr_0.1pct_on_val",
+          "source": "held-out cells in the test period",
+          "n_probe_fraud_rows": 484,
+          "recall_at_fpr_0.1pct": 0.9111570247933884,
+          "recall_held_out_cells": 0.9111570247933884,
+          "recall_train_cells": null,
+          "per_cell": {
+            "mule_network | hop_count=4_plus|shared_device=no|timing_gaps=long_irregular [held-out]": {
+              "n": 209,
+              "recall": 1.0
+            },
+            "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=business_hours|velocity=low [held-out]": {
+              "n": 17,
+              "recall": 1.0
+            },
+            "account_takeover | location=trusted|velocity=gradual_ramp [held-out]": {
+              "n": 122,
+              "recall": 0.6475409836065574
+            },
+            "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=low [held-out]": {
+              "n": 21,
+              "recall": 1.0
+            },
+            "synthetic_identity | behavior_pattern=normal_then_abnormal [held-out]": {
+              "n": 115,
+              "recall": 1.0
+            }
+          }
+        },
+        "top_features": [
+          {
+            "feature": "beneficiary_n_prev",
+            "gain": 71824.89776796661
+          },
+          {
+            "feature": "log_amount",
+            "gain": 44070.03132230684
+          },
+          {
+            "feature": "txn_type",
+            "gain": 30630.515488669276
+          },
+          {
+            "feature": "g_src_fanout_w",
+            "gain": 30559.898025930277
+          },
+          {
+            "feature": "d_velocity_shift",
+            "gain": 21364.4284262702
+          },
+          {
+            "feature": "r_own_amount_z",
+            "gain": 19732.91213546763
+          },
+          {
+            "feature": "channel",
+            "gain": 19154.191225647926
+          },
+          {
+            "feature": "device_customers_so_far",
+            "gain": 15274.334649788245
+          },
+          {
+            "feature": "d_log_gap",
+            "gain": 14084.16450811037
+          },
+          {
+            "feature": "r_n_prior",
+            "gain": 12536.314406126272
+          },
+          {
+            "feature": "d_amount_drift",
+            "gain": 10962.373651027272
+          },
+          {
+            "feature": "new_beneficiary_for_customer",
+            "gain": 8698.03674034361
+          },
+          {
+            "feature": "r_log_gap",
+            "gain": 8617.554751294381
+          },
+          {
+            "feature": "beneficiary_payers_so_far",
+            "gain": 7939.951047301409
+          },
+          {
+            "feature": "r_hour_deviation",
+            "gain": 6335.755778903149
+          }
+        ],
+        "note": "",
+        "artifacts": {
+          "model": "behaviour\\behaviour-20261211-100849-8c88.lgbm.txt"
+        },
+        "status": "champion"
+      },
+      {
+        "version_id": "behaviour-20261211-100914-8216",
+        "domain": "behaviour",
+        "dataset_domain": "behaviour",
+        "smoke": false,
+        "run_id": "20261211-100901-behaviour-f9f497",
+        "model_family": "lightgbm",
+        "feature_set": "full",
+        "created_at": "2026-12-11T10:09:14",
+        "sources": [
+          {
+            "kind": "synthetic",
+            "name": "behaviour red team v2 (data/generated/behaviour_v2)",
+            "rows": 395593,
+            "fraud_rows": 6475
+          },
+          {
+            "kind": "synthetic",
+            "name": "adaptive round 1 (training period only)",
+            "rows": 926,
+            "fraud_rows": 337
+          }
+        ],
+        "features": [
+          "log_amount",
+          "hour",
+          "weekday",
+          "txn_type",
+          "channel",
+          "country",
+          "merchant_category",
+          "foreign",
+          "new_device_for_customer",
+          "new_beneficiary_for_customer",
+          "new_country_for_customer",
+          "new_city_for_customer",
+          "customer_devices_so_far",
+          "customer_n_prev",
+          "customer_age_s",
+          "device_customers_so_far",
+          "beneficiary_payers_so_far",
+          "beneficiary_n_prev",
+          "beneficiary_age_s",
+          "g_src_fanout_w",
+          "g_src_fanin_w",
+          "g_dst_fanin_w",
+          "g_dst_fanout_w",
+          "g_src_gather_scatter",
+          "g_dst_gather_scatter",
+          "g_scatter_gather_paths",
+          "g_cycle2",
+          "g_cycle3",
+          "g_src_out_sum_w",
+          "g_src_out_mean_w",
+          "g_src_out_max_w",
+          "g_dst_in_sum_w",
+          "g_dst_in_mean_w",
+          "g_src_in_sum_w",
+          "g_passthrough_ratio",
+          "g_secs_since_src_received",
+          "g_amt_over_src_out_mean_w",
+          "d_amount_drift",
+          "d_regime_shift",
+          "d_own_amount_z",
+          "d_log_gap",
+          "d_gap_vs_usual",
+          "d_velocity_shift",
+          "d_hour_deviation",
+          "d_n_prior",
+          "d_new_counterparty",
+          "r_amount_drift",
+          "r_regime_shift",
+          "r_own_amount_z",
+          "r_log_gap",
+          "r_gap_vs_usual",
+          "r_velocity_shift",
+          "r_hour_deviation",
+          "r_n_prior",
+          "r_new_counterparty"
+        ],
+        "params": {
+          "objective": "binary",
+          "learning_rate": 0.05,
+          "num_leaves": 63,
+          "min_child_samples": 100,
+          "feature_fraction": 0.8,
+          "bagging_fraction": 0.8,
+          "bagging_freq": 1,
+          "lambda_l2": 1.0,
+          "max_bin": 255,
+          "verbose": -1,
+          "seed": 42,
+          "metric": "average_precision",
+          "num_threads": 0
+        },
+        "n_train": 258856,
+        "n_train_fraud": 4392,
+        "n_synthetic_train": 926,
+        "n_val": 68218,
+        "best_iteration": 239,
+        "train_seconds": 7.5,
+        "test_fingerprint": {
+          "n": 69445,
+          "n_pos": 1441,
+          "t_min": 6480000.459490403,
+          "t_max": 7775854.36891079
+        },
+        "time_cutoffs": [
+          5184000.0,
+          6480000.0
+        ],
+        "test": {
+          "n_test": 69445,
+          "n_test_positive": 1441,
+          "test_fraud_rate": 0.020750233998128014,
+          "roc_auc": 0.9998490924381679,
+          "pr_auc": 0.9950134220211552,
+          "brier_calibrated": 0.0012975373055025758,
+          "pr_auc_random_baseline": 0.020750233998128014,
+          "operating_points": {
+            "best_f1_on_val": {
+              "threshold": 0.6663311527838277,
+              "precision": 1.0,
+              "recall": 0.9111727966689799,
+              "f1": 0.953522149600581,
+              "false_positive_rate": 0.0,
+              "tp": 1313,
+              "fp": 0,
+              "fn": 128,
+              "tn": 68004
+            },
+            "fpr_1pct_on_val": {
+              "threshold": 8.702470322982692e-05,
+              "precision": 0.6876199616122841,
+              "recall": 0.9944482997918113,
+              "f1": 0.8130496453900709,
+              "false_positive_rate": 0.00957296629610023,
+              "tp": 1433,
+              "fp": 651,
+              "fn": 8,
+              "tn": 67353
+            },
+            "fpr_0.1pct_on_val": {
+              "threshold": 0.004912892589862202,
+              "precision": 0.9615648592999314,
+              "recall": 0.9722414989590562,
+              "f1": 0.9668737060041408,
+              "false_positive_rate": 0.0008234809717075466,
+              "tp": 1401,
+              "fp": 56,
+              "fn": 40,
+              "tn": 67948
+            }
+          }
+        },
+        "segment_axis": "attack family | cell",
+        "segments": {
+          "account_takeover | location=trusted|velocity=high": {
+            "n_fraud": 26,
+            "recall": 0.9615384615384616
+          },
+          "mule_network | hop_count=4_plus|shared_device=yes|timing_gaps=long_irregular": {
+            "n_fraud": 47,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 14,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=4_plus|shared_device=yes|timing_gaps=short": {
+            "n_fraud": 86,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 33,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=4_plus|shared_device=no|timing_gaps=long_irregular [held-out]": {
+            "n_fraud": 209,
+            "recall": 1.0
+          },
+          "synthetic_identity | behavior_pattern=gradual_ramp_relationship_building": {
+            "n_fraud": 3,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=no|timing_gaps=short": {
+            "n_fraud": 38,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=normal|velocity=high": {
+            "n_fraud": 23,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 10,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=no|timing_gaps=long_irregular": {
+            "n_fraud": 21,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=business_hours|velocity=low [held-out]": {
+            "n_fraud": 17,
+            "recall": 1.0
+          },
+          "account_takeover | location=new|velocity=gradual_ramp": {
+            "n_fraud": 30,
+            "recall": 1.0
+          },
+          "account_takeover | location=trusted|velocity=gradual_ramp [held-out]": {
+            "n_fraud": 122,
+            "recall": 0.680327868852459
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=low [held-out]": {
+            "n_fraud": 21,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 17,
+            "recall": 1.0
+          },
+          "synthetic_identity | behavior_pattern=normal_then_abnormal [held-out]": {
+            "n_fraud": 115,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=normal|velocity=high": {
+            "n_fraud": 11,
+            "recall": 1.0
+          },
+          "account_takeover | location=new|velocity=high": {
+            "n_fraud": 14,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 10,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 16,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=normal|velocity=high": {
+            "n_fraud": 77,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=normal|velocity=low": {
+            "n_fraud": 5,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 19,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 13,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=normal|velocity=high": {
+            "n_fraud": 17,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=yes|timing_gaps=short": {
+            "n_fraud": 23,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 10,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 12,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=normal|velocity=high": {
+            "n_fraud": 33,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 3,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 8,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=yes|timing_gaps=long_irregular": {
+            "n_fraud": 34,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 31,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 26,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 12,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 19,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 1,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 20,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=normal|velocity=low": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 8,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 25,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 1,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=normal|velocity=low": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 23,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 26,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=normal|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=normal|velocity=low": {
+            "n_fraud": 5,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 3,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 9,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 15,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=4_plus|shared_device=no|timing_gaps=short": {
+            "n_fraud": 12,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=high": {
+            "n_fraud": 14,
+            "recall": 1.0
+          }
+        },
+        "adversarial": {
+          "threshold": "fpr_0.1pct_on_val",
+          "source": "held-out cells in the test period",
+          "n_probe_fraud_rows": 484,
+          "recall_at_fpr_0.1pct": 0.9194214876033058,
+          "recall_held_out_cells": 0.9194214876033058,
+          "recall_train_cells": null,
+          "per_cell": {
+            "mule_network | hop_count=4_plus|shared_device=no|timing_gaps=long_irregular [held-out]": {
+              "n": 209,
+              "recall": 1.0
+            },
+            "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=business_hours|velocity=low [held-out]": {
+              "n": 17,
+              "recall": 1.0
+            },
+            "account_takeover | location=trusted|velocity=gradual_ramp [held-out]": {
+              "n": 122,
+              "recall": 0.680327868852459
+            },
+            "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=low [held-out]": {
+              "n": 21,
+              "recall": 1.0
+            },
+            "synthetic_identity | behavior_pattern=normal_then_abnormal [held-out]": {
+              "n": 115,
+              "recall": 1.0
+            }
+          }
+        },
+        "top_features": [
+          {
+            "feature": "beneficiary_n_prev",
+            "gain": 86697.21471558746
+          },
+          {
+            "feature": "log_amount",
+            "gain": 46118.35933541106
+          },
+          {
+            "feature": "d_velocity_shift",
+            "gain": 41743.82121545937
+          },
+          {
+            "feature": "txn_type",
+            "gain": 28616.231328320457
+          },
+          {
+            "feature": "channel",
+            "gain": 24301.138319149613
+          },
+          {
+            "feature": "d_log_gap",
+            "gain": 21162.305016357954
+          },
+          {
+            "feature": "r_log_gap",
+            "gain": 16747.92358145
+          },
+          {
+            "feature": "r_own_amount_z",
+            "gain": 16358.994390802942
+          },
+          {
+            "feature": "r_n_prior",
+            "gain": 13589.958873689466
+          },
+          {
+            "feature": "device_customers_so_far",
+            "gain": 13288.567102597604
+          },
+          {
+            "feature": "d_amount_drift",
+            "gain": 11956.665309083322
+          },
+          {
+            "feature": "g_src_fanout_w",
+            "gain": 7655.630057424878
+          },
+          {
+            "feature": "beneficiary_payers_so_far",
+            "gain": 7070.806015295151
+          },
+          {
+            "feature": "r_hour_deviation",
+            "gain": 5491.853602575451
+          },
+          {
+            "feature": "g_dst_in_sum_w",
+            "gain": 4160.738850782622
+          }
+        ],
+        "note": "",
+        "artifacts": {
+          "model": "behaviour\\behaviour-20261211-100914-8216.lgbm.txt"
+        },
+        "status": "challenger"
+      },
+      {
+        "version_id": "behaviour-20261211-100940-4f01",
+        "domain": "behaviour",
+        "dataset_domain": "behaviour",
+        "smoke": false,
+        "run_id": "20261211-100928-behaviour-b98efe",
+        "model_family": "lightgbm",
+        "feature_set": "full",
+        "created_at": "2026-12-11T10:09:40",
+        "sources": [
+          {
+            "kind": "synthetic",
+            "name": "behaviour red team v2 (data/generated/behaviour_v2)",
+            "rows": 395593,
+            "fraud_rows": 6475
+          },
+          {
+            "kind": "synthetic",
+            "name": "adaptive round 1 (training period only)",
+            "rows": 926,
+            "fraud_rows": 337
+          },
+          {
+            "kind": "synthetic",
+            "name": "adaptive round 2 (training period only)",
+            "rows": 1284,
+            "fraud_rows": 370
+          }
+        ],
+        "features": [
+          "log_amount",
+          "hour",
+          "weekday",
+          "txn_type",
+          "channel",
+          "country",
+          "merchant_category",
+          "foreign",
+          "new_device_for_customer",
+          "new_beneficiary_for_customer",
+          "new_country_for_customer",
+          "new_city_for_customer",
+          "customer_devices_so_far",
+          "customer_n_prev",
+          "customer_age_s",
+          "device_customers_so_far",
+          "beneficiary_payers_so_far",
+          "beneficiary_n_prev",
+          "beneficiary_age_s",
+          "g_src_fanout_w",
+          "g_src_fanin_w",
+          "g_dst_fanin_w",
+          "g_dst_fanout_w",
+          "g_src_gather_scatter",
+          "g_dst_gather_scatter",
+          "g_scatter_gather_paths",
+          "g_cycle2",
+          "g_cycle3",
+          "g_src_out_sum_w",
+          "g_src_out_mean_w",
+          "g_src_out_max_w",
+          "g_dst_in_sum_w",
+          "g_dst_in_mean_w",
+          "g_src_in_sum_w",
+          "g_passthrough_ratio",
+          "g_secs_since_src_received",
+          "g_amt_over_src_out_mean_w",
+          "d_amount_drift",
+          "d_regime_shift",
+          "d_own_amount_z",
+          "d_log_gap",
+          "d_gap_vs_usual",
+          "d_velocity_shift",
+          "d_hour_deviation",
+          "d_n_prior",
+          "d_new_counterparty",
+          "r_amount_drift",
+          "r_regime_shift",
+          "r_own_amount_z",
+          "r_log_gap",
+          "r_gap_vs_usual",
+          "r_velocity_shift",
+          "r_hour_deviation",
+          "r_n_prior",
+          "r_new_counterparty"
+        ],
+        "params": {
+          "objective": "binary",
+          "learning_rate": 0.05,
+          "num_leaves": 63,
+          "min_child_samples": 100,
+          "feature_fraction": 0.8,
+          "bagging_fraction": 0.8,
+          "bagging_freq": 1,
+          "lambda_l2": 1.0,
+          "max_bin": 255,
+          "verbose": -1,
+          "seed": 42,
+          "metric": "average_precision",
+          "num_threads": 0
+        },
+        "n_train": 260140,
+        "n_train_fraud": 4762,
+        "n_synthetic_train": 2210,
+        "n_val": 68218,
+        "best_iteration": 221,
+        "train_seconds": 7.2,
+        "test_fingerprint": {
+          "n": 69445,
+          "n_pos": 1441,
+          "t_min": 6480000.459490403,
+          "t_max": 7775854.36891079
+        },
+        "time_cutoffs": [
+          5184000.0,
+          6480000.0
+        ],
+        "test": {
+          "n_test": 69445,
+          "n_test_positive": 1441,
+          "test_fraud_rate": 0.020750233998128014,
+          "roc_auc": 0.9998407041492967,
+          "pr_auc": 0.994641516782451,
+          "brier_calibrated": 0.001353480555254053,
+          "pr_auc_random_baseline": 0.020750233998128014,
+          "operating_points": {
+            "best_f1_on_val": {
+              "threshold": 0.361443515538307,
+              "precision": 0.9969992498124531,
+              "recall": 0.9222761970853574,
+              "f1": 0.9581831290555155,
+              "false_positive_rate": 5.88200694076819e-05,
+              "tp": 1329,
+              "fp": 4,
+              "fn": 112,
+              "tn": 68000
+            },
+            "fpr_1pct_on_val": {
+              "threshold": 0.00010315148808463754,
+              "precision": 0.6892736892736893,
+              "recall": 0.9944482997918113,
+              "f1": 0.8142045454545455,
+              "false_positive_rate": 0.009499441209340627,
+              "tp": 1433,
+              "fp": 646,
+              "fn": 8,
+              "tn": 67358
+            },
+            "fpr_0.1pct_on_val": {
+              "threshold": 0.005490426816916421,
+              "precision": 0.9589883800410116,
+              "recall": 0.9736294240111034,
+              "f1": 0.9662534435261708,
+              "false_positive_rate": 0.0008823010411152286,
+              "tp": 1403,
+              "fp": 60,
+              "fn": 38,
+              "tn": 67944
+            }
+          }
+        },
+        "segment_axis": "attack family | cell",
+        "segments": {
+          "account_takeover | location=trusted|velocity=high": {
+            "n_fraud": 26,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=4_plus|shared_device=yes|timing_gaps=long_irregular": {
+            "n_fraud": 47,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 14,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=4_plus|shared_device=yes|timing_gaps=short": {
+            "n_fraud": 86,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 33,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=4_plus|shared_device=no|timing_gaps=long_irregular [held-out]": {
+            "n_fraud": 209,
+            "recall": 1.0
+          },
+          "synthetic_identity | behavior_pattern=gradual_ramp_relationship_building": {
+            "n_fraud": 3,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=no|timing_gaps=short": {
+            "n_fraud": 38,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=normal|velocity=high": {
+            "n_fraud": 23,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 10,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=no|timing_gaps=long_irregular": {
+            "n_fraud": 21,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=business_hours|velocity=low [held-out]": {
+            "n_fraud": 17,
+            "recall": 1.0
+          },
+          "account_takeover | location=new|velocity=gradual_ramp": {
+            "n_fraud": 30,
+            "recall": 1.0
+          },
+          "account_takeover | location=trusted|velocity=gradual_ramp [held-out]": {
+            "n_fraud": 122,
+            "recall": 0.6885245901639344
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=low [held-out]": {
+            "n_fraud": 21,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 17,
+            "recall": 1.0
+          },
+          "synthetic_identity | behavior_pattern=normal_then_abnormal [held-out]": {
+            "n_fraud": 115,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=normal|velocity=high": {
+            "n_fraud": 11,
+            "recall": 1.0
+          },
+          "account_takeover | location=new|velocity=high": {
+            "n_fraud": 14,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 10,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 16,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=normal|velocity=high": {
+            "n_fraud": 77,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=normal|velocity=low": {
+            "n_fraud": 5,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 19,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 13,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=normal|velocity=high": {
+            "n_fraud": 17,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=yes|timing_gaps=short": {
+            "n_fraud": 23,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 10,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 12,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=normal|velocity=high": {
+            "n_fraud": 33,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 3,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 8,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=yes|timing_gaps=long_irregular": {
+            "n_fraud": 34,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 31,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 26,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 12,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 19,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 1,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 20,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=normal|velocity=low": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 8,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 25,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 1,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=normal|velocity=low": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 23,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 26,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=normal|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=normal|velocity=low": {
+            "n_fraud": 5,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 3,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 9,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 15,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=4_plus|shared_device=no|timing_gaps=short": {
+            "n_fraud": 12,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=high": {
+            "n_fraud": 14,
+            "recall": 1.0
+          }
+        },
+        "adversarial": {
+          "threshold": "fpr_0.1pct_on_val",
+          "source": "held-out cells in the test period",
+          "n_probe_fraud_rows": 484,
+          "recall_at_fpr_0.1pct": 0.9214876033057852,
+          "recall_held_out_cells": 0.9214876033057852,
+          "recall_train_cells": null,
+          "per_cell": {
+            "mule_network | hop_count=4_plus|shared_device=no|timing_gaps=long_irregular [held-out]": {
+              "n": 209,
+              "recall": 1.0
+            },
+            "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=business_hours|velocity=low [held-out]": {
+              "n": 17,
+              "recall": 1.0
+            },
+            "account_takeover | location=trusted|velocity=gradual_ramp [held-out]": {
+              "n": 122,
+              "recall": 0.6885245901639344
+            },
+            "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=low [held-out]": {
+              "n": 21,
+              "recall": 1.0
+            },
+            "synthetic_identity | behavior_pattern=normal_then_abnormal [held-out]": {
+              "n": 115,
+              "recall": 1.0
+            }
+          }
+        },
+        "top_features": [
+          {
+            "feature": "beneficiary_n_prev",
+            "gain": 96799.77724456726
+          },
+          {
+            "feature": "log_amount",
+            "gain": 53834.49149196708
+          },
+          {
+            "feature": "g_src_fanout_w",
+            "gain": 33040.74697822705
+          },
+          {
+            "feature": "channel",
+            "gain": 27270.726544439793
+          },
+          {
+            "feature": "txn_type",
+            "gain": 26954.034257663065
+          },
+          {
+            "feature": "r_velocity_shift",
+            "gain": 26397.01695189855
+          },
+          {
+            "feature": "r_hour_deviation",
+            "gain": 24649.07321657015
+          },
+          {
+            "feature": "r_n_prior",
+            "gain": 15382.068652516231
+          },
+          {
+            "feature": "r_log_gap",
+            "gain": 13379.396878598243
+          },
+          {
+            "feature": "customer_age_s",
+            "gain": 11421.276991860424
+          },
+          {
+            "feature": "d_log_gap",
+            "gain": 10926.727756626546
+          },
+          {
+            "feature": "device_customers_so_far",
+            "gain": 10865.479543772206
+          },
+          {
+            "feature": "d_amount_drift",
+            "gain": 7446.504145487364
+          },
+          {
+            "feature": "g_dst_in_sum_w",
+            "gain": 6711.9617213374295
+          },
+          {
+            "feature": "beneficiary_payers_so_far",
+            "gain": 4364.487867364864
+          }
+        ],
+        "note": "",
+        "artifacts": {
+          "model": "behaviour\\behaviour-20261211-100940-4f01.lgbm.txt"
+        },
+        "status": "challenger"
+      },
+      {
+        "version_id": "behaviour-20261211-101007-b533",
+        "domain": "behaviour",
+        "dataset_domain": "behaviour",
+        "smoke": false,
+        "run_id": "20261211-100954-behaviour-c32d22",
+        "model_family": "lightgbm",
+        "feature_set": "full",
+        "created_at": "2026-12-11T10:10:07",
+        "sources": [
+          {
+            "kind": "synthetic",
+            "name": "behaviour red team v2 (data/generated/behaviour_v2)",
+            "rows": 395593,
+            "fraud_rows": 6475
+          },
+          {
+            "kind": "synthetic",
+            "name": "adaptive round 1 (training period only)",
+            "rows": 926,
+            "fraud_rows": 337
+          },
+          {
+            "kind": "synthetic",
+            "name": "adaptive round 2 (training period only)",
+            "rows": 1284,
+            "fraud_rows": 370
+          },
+          {
+            "kind": "synthetic",
+            "name": "adaptive round 3 (training period only)",
+            "rows": 1284,
+            "fraud_rows": 233
+          }
+        ],
+        "features": [
+          "log_amount",
+          "hour",
+          "weekday",
+          "txn_type",
+          "channel",
+          "country",
+          "merchant_category",
+          "foreign",
+          "new_device_for_customer",
+          "new_beneficiary_for_customer",
+          "new_country_for_customer",
+          "new_city_for_customer",
+          "customer_devices_so_far",
+          "customer_n_prev",
+          "customer_age_s",
+          "device_customers_so_far",
+          "beneficiary_payers_so_far",
+          "beneficiary_n_prev",
+          "beneficiary_age_s",
+          "g_src_fanout_w",
+          "g_src_fanin_w",
+          "g_dst_fanin_w",
+          "g_dst_fanout_w",
+          "g_src_gather_scatter",
+          "g_dst_gather_scatter",
+          "g_scatter_gather_paths",
+          "g_cycle2",
+          "g_cycle3",
+          "g_src_out_sum_w",
+          "g_src_out_mean_w",
+          "g_src_out_max_w",
+          "g_dst_in_sum_w",
+          "g_dst_in_mean_w",
+          "g_src_in_sum_w",
+          "g_passthrough_ratio",
+          "g_secs_since_src_received",
+          "g_amt_over_src_out_mean_w",
+          "d_amount_drift",
+          "d_regime_shift",
+          "d_own_amount_z",
+          "d_log_gap",
+          "d_gap_vs_usual",
+          "d_velocity_shift",
+          "d_hour_deviation",
+          "d_n_prior",
+          "d_new_counterparty",
+          "r_amount_drift",
+          "r_regime_shift",
+          "r_own_amount_z",
+          "r_log_gap",
+          "r_gap_vs_usual",
+          "r_velocity_shift",
+          "r_hour_deviation",
+          "r_n_prior",
+          "r_new_counterparty"
+        ],
+        "params": {
+          "objective": "binary",
+          "learning_rate": 0.05,
+          "num_leaves": 63,
+          "min_child_samples": 100,
+          "feature_fraction": 0.8,
+          "bagging_fraction": 0.8,
+          "bagging_freq": 1,
+          "lambda_l2": 1.0,
+          "max_bin": 255,
+          "verbose": -1,
+          "seed": 42,
+          "metric": "average_precision",
+          "num_threads": 0
+        },
+        "n_train": 261424,
+        "n_train_fraud": 4995,
+        "n_synthetic_train": 3494,
+        "n_val": 68218,
+        "best_iteration": 265,
+        "train_seconds": 8.4,
+        "test_fingerprint": {
+          "n": 69445,
+          "n_pos": 1441,
+          "t_min": 6480000.459490403,
+          "t_max": 7775854.36891079
+        },
+        "time_cutoffs": [
+          5184000.0,
+          6480000.0
+        ],
+        "test": {
+          "n_test": 69445,
+          "n_test_positive": 1441,
+          "test_fraud_rate": 0.020750233998128014,
+          "roc_auc": 0.9997967115540128,
+          "pr_auc": 0.993394562835526,
+          "brier_calibrated": 0.0012502808591694273,
+          "pr_auc_random_baseline": 0.020750233998128014,
+          "operating_points": {
+            "best_f1_on_val": {
+              "threshold": 0.4253005912590066,
+              "precision": 0.9977595220313666,
+              "recall": 0.9271339347675226,
+              "f1": 0.9611510791366906,
+              "false_positive_rate": 4.411505205576143e-05,
+              "tp": 1336,
+              "fp": 3,
+              "fn": 105,
+              "tn": 68001
+            },
+            "fpr_1pct_on_val": {
+              "threshold": 0.00011317693938148704,
+              "precision": 0.6791469194312796,
+              "recall": 0.9944482997918113,
+              "f1": 0.8070965925091522,
+              "false_positive_rate": 0.009955296747250162,
+              "tp": 1433,
+              "fp": 677,
+              "fn": 8,
+              "tn": 67327
+            },
+            "fpr_0.1pct_on_val": {
+              "threshold": 0.007833554294628464,
+              "precision": 0.963573883161512,
+              "recall": 0.9729354614850798,
+              "f1": 0.9682320441988951,
+              "false_positive_rate": 0.0007793659196517852,
+              "tp": 1402,
+              "fp": 53,
+              "fn": 39,
+              "tn": 67951
+            }
+          }
+        },
+        "segment_axis": "attack family | cell",
+        "segments": {
+          "account_takeover | location=trusted|velocity=high": {
+            "n_fraud": 26,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=4_plus|shared_device=yes|timing_gaps=long_irregular": {
+            "n_fraud": 47,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 14,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=4_plus|shared_device=yes|timing_gaps=short": {
+            "n_fraud": 86,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 33,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=4_plus|shared_device=no|timing_gaps=long_irregular [held-out]": {
+            "n_fraud": 209,
+            "recall": 1.0
+          },
+          "synthetic_identity | behavior_pattern=gradual_ramp_relationship_building": {
+            "n_fraud": 3,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=no|timing_gaps=short": {
+            "n_fraud": 38,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=normal|velocity=high": {
+            "n_fraud": 23,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 10,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=no|timing_gaps=long_irregular": {
+            "n_fraud": 21,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=business_hours|velocity=low [held-out]": {
+            "n_fraud": 17,
+            "recall": 1.0
+          },
+          "account_takeover | location=new|velocity=gradual_ramp": {
+            "n_fraud": 30,
+            "recall": 1.0
+          },
+          "account_takeover | location=trusted|velocity=gradual_ramp [held-out]": {
+            "n_fraud": 122,
+            "recall": 0.680327868852459
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=low [held-out]": {
+            "n_fraud": 21,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 17,
+            "recall": 1.0
+          },
+          "synthetic_identity | behavior_pattern=normal_then_abnormal [held-out]": {
+            "n_fraud": 115,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=normal|velocity=high": {
+            "n_fraud": 11,
+            "recall": 1.0
+          },
+          "account_takeover | location=new|velocity=high": {
+            "n_fraud": 14,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 10,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 16,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=normal|velocity=high": {
+            "n_fraud": 77,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=normal|velocity=low": {
+            "n_fraud": 5,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 19,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 13,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=normal|velocity=high": {
+            "n_fraud": 17,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=yes|timing_gaps=short": {
+            "n_fraud": 23,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 10,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 12,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=normal|velocity=high": {
+            "n_fraud": 33,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 3,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 8,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=2_3|shared_device=yes|timing_gaps=long_irregular": {
+            "n_fraud": 34,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 31,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 26,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 12,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=business_hours|velocity=moderate": {
+            "n_fraud": 19,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 1,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 20,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=normal|velocity=low": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 8,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 25,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=business_hours|velocity=low": {
+            "n_fraud": 1,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=normal|velocity=low": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 23,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=off_hours|velocity=high": {
+            "n_fraud": 26,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=normal|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=normal|velocity=low": {
+            "n_fraud": 5,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 4,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=off_hours|velocity=low": {
+            "n_fraud": 2,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=off_hours|velocity=moderate": {
+            "n_fraud": 6,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=mismatch|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 3,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=high|merchant_category=new|time_of_day=normal|velocity=moderate": {
+            "n_fraud": 9,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=low|merchant_category=new|time_of_day=business_hours|velocity=high": {
+            "n_fraud": 15,
+            "recall": 1.0
+          },
+          "mule_network | hop_count=4_plus|shared_device=no|timing_gaps=short": {
+            "n_fraud": 12,
+            "recall": 1.0
+          },
+          "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=high": {
+            "n_fraud": 14,
+            "recall": 1.0
+          }
+        },
+        "adversarial": {
+          "threshold": "fpr_0.1pct_on_val",
+          "source": "held-out cells in the test period",
+          "n_probe_fraud_rows": 484,
+          "recall_at_fpr_0.1pct": 0.9194214876033058,
+          "recall_held_out_cells": 0.9194214876033058,
+          "recall_train_cells": null,
+          "per_cell": {
+            "mule_network | hop_count=4_plus|shared_device=no|timing_gaps=long_irregular [held-out]": {
+              "n": 209,
+              "recall": 1.0
+            },
+            "transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=business_hours|velocity=low [held-out]": {
+              "n": 17,
+              "recall": 1.0
+            },
+            "account_takeover | location=trusted|velocity=gradual_ramp [held-out]": {
+              "n": 122,
+              "recall": 0.680327868852459
+            },
+            "transaction_fraud | amount=mid|merchant_category=new|time_of_day=normal|velocity=low [held-out]": {
+              "n": 21,
+              "recall": 1.0
+            },
+            "synthetic_identity | behavior_pattern=normal_then_abnormal [held-out]": {
+              "n": 115,
+              "recall": 1.0
+            }
+          }
+        },
+        "top_features": [
+          {
+            "feature": "beneficiary_n_prev",
+            "gain": 102663.8452374005
+          },
+          {
+            "feature": "log_amount",
+            "gain": 50442.29495837072
+          },
+          {
+            "feature": "d_velocity_shift",
+            "gain": 38976.61914680211
+          },
+          {
+            "feature": "r_hour_deviation",
+            "gain": 37351.97139762562
+          },
+          {
+            "feature": "txn_type",
+            "gain": 30053.490442656213
+          },
+          {
+            "feature": "channel",
+            "gain": 26539.875494465232
+          },
+          {
+            "feature": "d_log_gap",
+            "gain": 19776.784717416576
+          },
+          {
+            "feature": "r_n_prior",
+            "gain": 15742.27764973091
+          },
+          {
+            "feature": "d_amount_drift",
+            "gain": 13386.518521908143
+          },
+          {
+            "feature": "device_customers_so_far",
+            "gain": 13109.02672559704
+          },
+          {
+            "feature": "r_log_gap",
+            "gain": 11028.429567151055
+          },
+          {
+            "feature": "g_src_fanout_w",
+            "gain": 8102.708662375058
+          },
+          {
+            "feature": "customer_age_s",
+            "gain": 6150.266657736933
+          },
+          {
+            "feature": "beneficiary_age_s",
+            "gain": 5723.570912859555
+          },
+          {
+            "feature": "beneficiary_payers_so_far",
+            "gain": 4670.687073007342
+          }
+        ],
+        "note": "",
+        "artifacts": {
+          "model": "behaviour\\behaviour-20261211-101007-b533.lgbm.txt"
+        },
+        "status": "challenger"
+      }
+    ]
   }
 }

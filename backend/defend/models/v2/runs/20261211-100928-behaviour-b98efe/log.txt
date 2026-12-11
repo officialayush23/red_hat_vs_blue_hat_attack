@@ -1,0 +1,8 @@
+[run] 20261211-100928-behaviour-b98efe · train · behaviour · lightgbm / full
+=== behaviour / full / lightgbm: 55 features | train 260,140 (4,762 fraud, 2,210 synthetic) | val 68,218 | test 69,445 | probes 0
+[200]	train's average_precision: 1	val's average_precision: 0.999752
+[400]	train's average_precision: 1	val's average_precision: 0.999726
+[test] ROC-AUC 0.9998  PR-AUC 0.9946 (random 0.0208)  recall@0.1%FPR 0.9736  best_iter 221  7s
+   red-team probes @0.1%FPR: recall 0.921 (train cells None, held-out 0.9214876033057852)
+[registry] behaviour-20261211-100940-4f01: kept champion: PR-AUC +0.0001, recall@0.1%FPR +0.0042, adversarial-probe recall +0.0103 (rule: guardrails PR-AUC drop <= 0.005, recall drop <= 0.01, adversarial drop <= 0.02; gain PR-AUC >= +0.002 or adversarial >= +0.05)
+[run] 20261211-100928-behaviour-b98efe succeeded in 9.5s

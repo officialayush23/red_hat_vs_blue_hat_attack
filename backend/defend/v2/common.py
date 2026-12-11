@@ -212,3 +212,11 @@ def segment_recall(scores, y, segments, thr) -> dict:
         m = (seg == v) & (y == 1)
         out[str(v)] = {"n_fraud": int(m.sum()), "recall": float((scores[m] >= thr).mean())}
     return out
+
+
+def epoch_seconds(s) -> pd.Series:
+    """Datetimes -> int64 seconds since 1970, independent of the datetime unit. (pandas 3 parses
+    to datetime64[us], so the old `.astype("int64") // 10**9` silently gave thousandths of a
+    second: IBM AML's 18 days collapsed into ~25 minutes on 2026-12-11.)"""
+    s = pd.to_datetime(s)
+    return ((s - pd.Timestamp("1970-01-01")) // pd.Timedelta(seconds=1)).astype("int64")

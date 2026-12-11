@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from common import (REPO_ROOT, causal_count, causal_sum, causal_prev, causal_unique_count,
+from common import (REPO_ROOT, epoch_seconds, causal_count, causal_sum, causal_prev, causal_unique_count,
                     safe_ratio, time_cutoffs)
 import paysim_features
 import ieee_features
@@ -338,10 +338,10 @@ def load_ibm_aml(args) -> DomainData:
     import redteam_ibm
     df.columns = redteam_ibm.COLS
     sources = [dict(_file_fp(path), kind="real", rows=int(len(df)))]
-    t_real = (pd.to_datetime(df["Timestamp"], format="%Y/%m/%d %H:%M").astype("int64") // 10**9).to_numpy()
+    t_real = epoch_seconds(pd.to_datetime(df["Timestamp"], format="%Y/%m/%d %H:%M")).to_numpy()
     cut = time_cutoffs(t_real, None)
     df, *_ = _augment("ibm_aml", df, args, cut, float(t_real.min()), float(t_real.max()), sources, "Is Laundering")
-    df["t"] = pd.to_datetime(df["Timestamp"], format="%Y/%m/%d %H:%M").astype("int64") // 10**9
+    df["t"] = epoch_seconds(pd.to_datetime(df["Timestamp"], format="%Y/%m/%d %H:%M"))
     df = df.sort_values("t", kind="stable").reset_index(drop=True)
     real, adv, cells = _masks_after_sort(df)
     preview = _raw_preview(df, "Is Laundering")

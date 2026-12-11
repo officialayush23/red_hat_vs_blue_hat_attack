@@ -1,1 +1,6 @@
 [run] 20261211-100804-behaviour-18835d · redteam · behaviour · behaviour red team: customer histories with attacks inside
+[change] 3,000 customers (12 baselines from Supabase synthetic_customers, the rest sampled to the same shape); 90 days of legitimate history each, including legitimate 'occasional' behaviour
+[change] 984 attack scenarios over 68 cells in 4 families; held-out cells: transaction_fraud: amount=low|merchant_category=mismatch|time_of_day=business_hours|velocity=low, amount=mid|merchant_category=new|time_of_day=normal|velocity=low; account_takeover: location=trusted|velocity=gradual_ramp; synthetic_identity: behavior_pattern=normal_then_abnormal; mule_network: hop_count=4_plus|shared_device=no|timing_gaps=long_irregular
+wrote D:\GITHUB\red_hat_vs_blue_hat_attack\data\generated\behaviour_v2 -- 395,593 events, 6,475 fraud (386,170 legit before trimming)
+{"account_takeover": 504, "mule_network": 1559, "synthetic_identity": 232, "transaction_fraud": 4180}
+[run] 20261211-100804-behaviour-18835d succeeded in 15.2s

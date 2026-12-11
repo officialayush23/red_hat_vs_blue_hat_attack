@@ -1,0 +1,4 @@
+[run] 20261211-100943-behaviour-c2d123 · redteam · behaviour · behaviour red team: adaptive round 3
+[change] adaptive round 3: 60 scenarios in 6 targeted cells (evasion levels [0.5, 0.75]), training period only
+wrote D:\GITHUB\red_hat_vs_blue_hat_attack\data\generated\behaviour_v2\extra_round_3.parquet: 1,284 rows, 233 fraud
+[run] 20261211-100943-behaviour-c2d123 succeeded in 0.2s

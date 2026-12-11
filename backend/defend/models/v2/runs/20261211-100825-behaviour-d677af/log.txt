@@ -1,0 +1,22 @@
+[run] 20261211-100825-behaviour-d677af · adaptive · behaviour · adaptive red team vs behaviour model (3 rounds)
+
+=== round 0: train (--domain behaviour --model lightgbm --feature-set full)
+    round 0: test PR-AUC 0.994519739109008  held-out recall 0.9111570247933884  {'hop_count=4_plus|shared_device=no|timing': 1.0, 'amount=low|merchant_category=mismatch|ti': 1.0, 'location=trusted|velocity=gradual_ramp [': 0.648, 'amount=mid|merchant_category=new|time_of': 1.0, 'behavior_pattern=normal_then_abnormal [h': 1.0}
+[change] round 1 targets: transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=business_hours|velocity=low (evasion 0.25); account_takeover | location=trusted|velocity=high (evasion 0.25); synthetic_identity | behavior_pattern=gradual_ramp_relationship_building (evasion 0.25); mule_network | hop_count=4_plus|shared_device=yes|timing_gaps=short (evasion 0.25); transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=normal|velocity=high (evasion 0.25); transaction_fraud | amount=mid|merchant_category=new|time_of_day=business_hours|velocity=low (evasion 0.25)
+=== round 1: generate
+
+=== round 1: train (--domain behaviour --model lightgbm --feature-set full --augment-rounds 1)
+    round 1: test PR-AUC 0.9950134220211552  held-out recall 0.9194214876033058  {'hop_count=4_plus|shared_device=no|timing': 1.0, 'amount=low|merchant_category=mismatch|ti': 1.0, 'location=trusted|velocity=gradual_ramp [': 0.68, 'amount=mid|merchant_category=new|time_of': 1.0, 'behavior_pattern=normal_then_abnormal [h': 1.0}
+[change] round 2 targets: transaction_fraud | amount=mid|merchant_category=new|time_of_day=off_hours|velocity=high (evasion 0.25); account_takeover | location=trusted|velocity=high (evasion 0.50); synthetic_identity | behavior_pattern=gradual_ramp_relationship_building (evasion 0.50); mule_network | hop_count=4_plus|shared_device=yes|timing_gaps=short (evasion 0.50); transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=off_hours|velocity=low (evasion 0.25); transaction_fraud | amount=low|merchant_category=new|time_of_day=business_hours|velocity=low (evasion 0.25)
+=== round 2: generate
+
+=== round 2: train (--domain behaviour --model lightgbm --feature-set full --augment-rounds 2)
+    round 2: test PR-AUC 0.994641516782451  held-out recall 0.9214876033057852  {'hop_count=4_plus|shared_device=no|timing': 1.0, 'amount=low|merchant_category=mismatch|ti': 1.0, 'location=trusted|velocity=gradual_ramp [': 0.689, 'amount=mid|merchant_category=new|time_of': 1.0, 'behavior_pattern=normal_then_abnormal [h': 1.0}
+[change] round 3 targets: transaction_fraud | amount=mid|merchant_category=mismatch|time_of_day=business_hours|velocity=low (evasion 0.50); account_takeover | location=trusted|velocity=high (evasion 0.75); synthetic_identity | behavior_pattern=gradual_ramp_relationship_building (evasion 0.75); mule_network | hop_count=4_plus|shared_device=yes|timing_gaps=short (evasion 0.75); transaction_fraud | amount=low|merchant_category=mismatch|time_of_day=off_hours|velocity=low (evasion 0.50); transaction_fraud | amount=low|merchant_category=new|time_of_day=business_hours|velocity=low (evasion 0.50)
+=== round 3: generate
+
+=== round 3: train (--domain behaviour --model lightgbm --feature-set full --augment-rounds 3)
+    round 3: test PR-AUC 0.993394562835526  held-out recall 0.9194214876033058  {'hop_count=4_plus|shared_device=no|timing': 1.0, 'amount=low|merchant_category=mismatch|ti': 1.0, 'location=trusted|velocity=gradual_ramp [': 0.68, 'amount=mid|merchant_category=new|time_of': 1.0, 'behavior_pattern=normal_then_abnormal [h': 1.0}
+
+held-out recall by round: [(0, 0.911), (1, 0.919), (2, 0.921), (3, 0.919)]
+[run] 20261211-100825-behaviour-d677af succeeded in 100.3s
